@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build:
@@ -63,30 +62,6 @@ jobs:
         working-directory: client
         run: npm run build
 
-      - name: Set image name
-        id: image
-        shell: bash
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}/client" >> "$GITHUB_OUTPUT"
-
-      - name: Log in to GitHub Container Registry
-        if: github.event_name == 'workflow_dispatch'
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and optionally publish Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: client
-          push: ${{ github.event_name == 'workflow_dispatch' }}
-          secret-files: |
-            client_env=client/.env
-          tags: |
-            ${{ steps.image.outputs.name }}:latest
-            ${{ steps.image.outputs.name }}:${{ github.sha }}
-
   deploy:
     if: github.event_name == 'workflow_dispatch'
     needs: build
@@ -133,29 +108,21 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         env:
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GHCR_USERNAME: ${{ github.actor }}
-          COMPOSE_K3S_REGISTRY_PREFIX: ghcr.io/${{ github.repository }}
-          COMPOSE_K3S_REGISTRY_TAG: ${{ github.sha }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           port: ${{ secrets.DEPLOY_PORT || 22 }}
-          envs: DEPLOY_PATH,GHCR_TOKEN,GHCR_USERNAME,COMPOSE_K3S_REGISTRY_PREFIX,COMPOSE_K3S_REGISTRY_TAG
+          envs: DEPLOY_PATH
           script_stop: true
           command_timeout: 60m
           script: |
-            export DOCKER_CONFIG
-            DOCKER_CONFIG="$(mktemp -d)"
-            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
-            printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
-              --username "$GHCR_USERNAME" --password-stdin
             export COMPOSE_BAKE=0
             export BUILDX_NO_DEFAULT_ATTESTATIONS=1
             export TMPDIR=/tmp
             export COMPOSE_K3S_LOCK_WAIT="${COMPOSE_K3S_LOCK_WAIT:-300}"
             export COMPOSE_K3S_CLEAR_ORPHAN_LOCK=1
+            # Local docker build + k3s ctr import (no GHCR login / push / pull secret).
             stdbuf -oL -eL bash "$DEPLOY_PATH/scripts/compose-k3s-sync.sh" \
               --project-dir "$DEPLOY_PATH"
             bash "$DEPLOY_PATH/scripts/ensure-kafka-connect-topics.sh"

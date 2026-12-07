@@ -694,9 +694,16 @@ for row in "${sync_services[@]}"; do
   "${kube[@]}" patch deployment "$deployment" -n "$namespace" --type=json \
     -p='[{"op":"replace","path":"/spec/template/spec/nodeSelector","value":{"baxic.ru/workload-pool":"main"}}]' \
     >/dev/null
-  "${kube[@]}" patch deployment "$deployment" -n "$namespace" --type merge \
-    -p '{"spec":{"template":{"metadata":{"labels":{"baxic.ru/workload-pool":"main"}},"spec":{"imagePullSecrets":[{"name":"ghcr-pull"}],"topologySpreadConstraints":[{"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway","labelSelector":{"matchLabels":{"baxic.ru/workload-pool":"main"}}}]}}}}' \
-    >/dev/null
+  if [[ -n "$registry_prefix" ]]; then
+    "${kube[@]}" patch deployment "$deployment" -n "$namespace" --type merge \
+      -p '{"spec":{"template":{"metadata":{"labels":{"baxic.ru/workload-pool":"main"}},"spec":{"imagePullSecrets":[{"name":"ghcr-pull"}],"topologySpreadConstraints":[{"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway","labelSelector":{"matchLabels":{"baxic.ru/workload-pool":"main"}}}]}}}}' \
+      >/dev/null
+  else
+    # Local ctr import: no registry pull secret.
+    "${kube[@]}" patch deployment "$deployment" -n "$namespace" --type merge \
+      -p '{"spec":{"template":{"metadata":{"labels":{"baxic.ru/workload-pool":"main"}},"spec":{"imagePullSecrets":[],"topologySpreadConstraints":[{"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"ScheduleAnyway","labelSelector":{"matchLabels":{"baxic.ru/workload-pool":"main"}}}]}}}}' \
+      >/dev/null
+  fi
 
   hostport_patch=$(
     "${kube[@]}" get deployment "$deployment" -n "$namespace" -o json |
