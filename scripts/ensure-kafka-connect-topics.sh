@@ -22,6 +22,25 @@ kafka_pod=$(
 "${kube[@]}" wait -n "$namespace" \
   --for=condition=Ready "pod/$kafka_pod" --timeout=5m
 
+# A freshly rolled-out broker can be Ready before its Service name resolves
+# in cluster DNS, so wait until the bootstrap address actually answers.
+attempts=${KAFKA_BOOTSTRAP_ATTEMPTS:-40}
+delay=${KAFKA_BOOTSTRAP_RETRY_DELAY:-5}
+for ((attempt = 1; ; attempt++)); do
+  if "${kube[@]}" exec -n "$namespace" "$kafka_pod" -- \
+    /opt/kafka/bin/kafka-topics.sh \
+    --bootstrap-server "$bootstrap" \
+    --list >/dev/null 2>&1; then
+    break
+  fi
+  if ((attempt >= attempts)); then
+    echo "Kafka bootstrap $bootstrap not reachable from $kafka_pod after $attempts attempts" >&2
+    exit 1
+  fi
+  echo "Waiting for Kafka bootstrap $bootstrap (attempt $attempt/$attempts)..." >&2
+  sleep "$delay"
+done
+
 topics=(
   _galaxy_connect_offsets
   _galaxy_connect_configs
