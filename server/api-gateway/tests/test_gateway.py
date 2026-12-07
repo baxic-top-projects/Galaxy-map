@@ -6,7 +6,7 @@ import pytest
 
 from app import main as gateway
 from app.security import require_admin
-from app.service import asset_client_service, catalog_client_service, storm_client_service
+from app.service import asset_client_service, catalog_client_service, flag_client_service, storm_client_service
 
 
 @pytest.fixture()
@@ -85,6 +85,50 @@ def asset_backend():
             ],
             "planets": [],
             "features": [],
+        }
+
+    return backend
+
+
+@pytest.fixture()
+def flag_backend():
+    backend = FastAPI()
+
+    @backend.get("/health")
+    def health():
+        return {
+            "status": "ok",
+            "service": "flag-service",
+            "bucket": "galaxyflags",
+            "configured": True,
+            "bucketReachable": True,
+        }
+
+    @backend.get("/internal/v1/flags/manifest")
+    def manifest():
+        return {
+            "bucket": "galaxyflags",
+            "prefix": "state_symbols/",
+            "publicBaseUrl": "https://cdn.example/galaxyflags",
+            "presigned": False,
+            "flags": [
+                {
+                    "stem": "Miradin_Empire",
+                    "objectKey": "state_symbols/miradin_empire_coat_of_arms.png",
+                    "url": "https://cdn.example/galaxyflags/state_symbols/miradin_empire_coat_of_arms.png",
+                    "kind": "coat_of_arms",
+                }
+            ],
+        }
+
+    @backend.get("/internal/v1/flags/{stem}")
+    def resolve(stem: str):
+        return {
+            "stem": "Miradin_Empire",
+            "objectKey": "state_symbols/miradin_empire_coat_of_arms.png",
+            "url": "https://cdn.example/galaxyflags/state_symbols/miradin_empire_coat_of_arms.png",
+            "kind": "coat_of_arms",
+            "found": True,
         }
 
     return backend
@@ -181,32 +225,41 @@ def _backend_request(app: FastAPI, method: str, path: str, *, json=None):
         return client.request(method, path, json=json)
 
 
-def _patch_clients(monkeypatch, *, storm_backend, asset_backend, catalog_backend):
+def _patch_clients(monkeypatch, *, storm_backend, asset_backend, flag_backend, catalog_backend):
     async def storm_request(method: str, path: str, **_kwargs):
         return _backend_request(storm_backend, method, path)
 
     async def asset_request(method: str, path: str, **_kwargs):
         return _backend_request(asset_backend, method, path)
 
+    async def flag_request(method: str, path: str, **_kwargs):
+        return _backend_request(flag_backend, method, path)
+
     async def catalog_request(method: str, path: str, **kwargs):
         return _backend_request(catalog_backend, method, path, json=kwargs.get("json"))
 
     monkeypatch.setattr(storm_client_service.storm_client, "request", storm_request)
     monkeypatch.setattr(asset_client_service.asset_client, "request", asset_request)
+    monkeypatch.setattr(flag_client_service.flag_client, "request", flag_request)
     monkeypatch.setattr(catalog_client_service.catalog_client, "request", catalog_request)
     monkeypatch.setattr("app.controller.storm_controller.storm_client", storm_client_service.storm_client)
     monkeypatch.setattr("app.controller.asset_controller.asset_client", asset_client_service.asset_client)
+    monkeypatch.setattr("app.controller.flag_controller.flag_client", flag_client_service.flag_client)
     monkeypatch.setattr("app.controller.catalog_controller.catalog_client", catalog_client_service.catalog_client)
     monkeypatch.setattr("app.controller.health_controller.storm_client", storm_client_service.storm_client)
     monkeypatch.setattr("app.controller.health_controller.asset_client", asset_client_service.asset_client)
+    monkeypatch.setattr("app.controller.health_controller.flag_client", flag_client_service.flag_client)
     monkeypatch.setattr("app.controller.health_controller.catalog_client", catalog_client_service.catalog_client)
 
 
-def test_gateway_proxies_storm_asset_and_catalog(monkeypatch, storm_backend, asset_backend, catalog_backend):
+def test_gateway_proxies_storm_asset_and_catalog(
+    monkeypatch, storm_backend, asset_backend, flag_backend, catalog_backend
+):
     _patch_clients(
         monkeypatch,
         storm_backend=storm_backend,
         asset_backend=asset_backend,
+        flag_backend=flag_backend,
         catalog_backend=catalog_backend,
     )
 
@@ -216,6 +269,7 @@ def test_gateway_proxies_storm_asset_and_catalog(monkeypatch, storm_backend, ass
     assert health.json()["status"] == "ok"
     assert health.json()["stormService"]["body"]["service"] == "storm-service"
     assert health.json()["assetService"]["body"]["service"] == "asset-service"
+    assert health.json()["flagService"]["body"]["service"] == "flag-service"
     assert health.json()["catalogService"]["body"]["service"] == "catalog-service"
 
     storms = client.get("/api/v1/storms")
@@ -229,6 +283,14 @@ def test_gateway_proxies_storm_asset_and_catalog(monkeypatch, storm_backend, ass
     manifest = client.get("/api/v1/assets/manifest")
     assert manifest.status_code == 200
     assert manifest.json()["stars"][0]["key"] == "class_g"
+
+    flags = client.get("/api/v1/flags/manifest")
+    assert flags.status_code == 200
+    assert flags.json()["flags"][0]["stem"] == "Miradin_Empire"
+
+    one_flag = client.get("/api/v1/flags/Miradin_Empire")
+    assert one_flag.status_code == 200
+    assert one_flag.json()["found"] is True
 
     galaxy = client.get("/api/v1/galaxy")
     assert galaxy.status_code == 200

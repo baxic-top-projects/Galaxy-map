@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from app.dto.health import GatewayHealthDto
 from app.service.asset_client_service import asset_client
 from app.service.catalog_client_service import catalog_client
+from app.service.flag_client_service import flag_client
 from app.service.storm_client_service import storm_client
 
 router = APIRouter()
@@ -25,6 +26,15 @@ async def health() -> GatewayHealthDto:
         assets_ok = False
 
     try:
+        flags = await flag_client.request("GET", "/health")
+        flag_body = flags.json() if "application/json" in flags.headers.get("content-type", "") else {}
+        flag_payload = {"statusCode": flags.status_code, "body": flag_body}
+        flags_ok = flags.status_code == 200 and flag_body.get("status") in {"ok", "empty", "degraded"}
+    except Exception as exc:  # noqa: BLE001
+        flag_payload = {"statusCode": 0, "error": str(exc)}
+        flags_ok = False
+
+    try:
         catalog = await catalog_client.request("GET", "/health")
         catalog_body = catalog.json() if "application/json" in catalog.headers.get("content-type", "") else {}
         catalog_payload = {"statusCode": catalog.status_code, "body": catalog_body}
@@ -34,11 +44,12 @@ async def health() -> GatewayHealthDto:
         catalog_ok = False
 
     storm_ok = storm.status_code == 200
-    status = "ok" if storm_ok and assets_ok and catalog_ok else "degraded"
+    status = "ok" if storm_ok and assets_ok and flags_ok and catalog_ok else "degraded"
     return GatewayHealthDto(
         status=status,
         service="api-gateway",
         stormService={"statusCode": storm.status_code, "body": storm_body},
         assetService=asset_payload,
+        flagService=flag_payload,
         catalogService=catalog_payload,
     )

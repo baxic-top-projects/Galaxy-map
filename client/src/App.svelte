@@ -29,6 +29,8 @@
   import { connectStormSocket, stormForSystem } from './lib/galaxy/stormsApi.js'
   import { fetchAssetManifest } from './lib/galaxy/assetsApi.js'
   import { applyAssetManifest, mapTexturePath } from './lib/galaxy/modelCatalog.js'
+  import { fetchFlagManifest } from './lib/galaxy/flagsApi.js'
+  import { applyFlagManifest } from './lib/galaxy/flagCatalog.js'
   import { pageFromPath } from './lib/realms/realmCatalog.js'
   import {
     bootstrapSession,
@@ -59,6 +61,7 @@
   let user = $state(null)
   let authLoading = $state(true)
   let selected = $state(null)
+  let selectedPlanet = $state(null)
   let detail = $state(null)
   let polityFilter = $state('')
   let mode = $state('galaxy')
@@ -337,6 +340,11 @@
       .catch(() => {
         // Keep local /models fallbacks when asset-service is unavailable.
       })
+    fetchFlagManifest()
+      .then((manifest) => applyFlagManifest(manifest))
+      .catch(() => {
+        // Territory flags stay hidden when flag-service is unavailable.
+      })
     const authPromise = (async () => {
       try {
         if (authPage === 'callback') {
@@ -454,8 +462,10 @@
     const current = selected
     if (!current) {
       detail = null
+      selectedPlanet = null
       return
     }
+    selectedPlanet = null
     let cancelled = false
     loadSystemDetail(current)
       .then((data) => {
@@ -516,15 +526,21 @@
 
   function handleEnterSystem(system) {
     selected = system
+    selectedPlanet = null
     ownerError = ''
     bodiesPaused = false
     mode = 'system'
+  }
+
+  function handleSelectPlanet(planet) {
+    selectedPlanet = planet
   }
 
   async function handleSearchSelect(entry) {
     const system = galaxy?.byId.get(entry.id)
     if (!system) return
     selected = system
+    selectedPlanet = null
     ownerError = ''
     focusRequest = { id: system.id, enterSystem: true }
     mode = 'system'
@@ -684,10 +700,12 @@
           {bodiesPaused}
           onZoomOut={() => {
             mode = 'galaxy'
+            selectedPlanet = null
             bodiesPaused = false
             resetToken += 1
           }}
           onTravelTo={handleEnterSystem}
+          onSelectPlanet={handleSelectPlanet}
         />
       </section>
     {/if}
@@ -696,6 +714,7 @@
       galaxy={filteredGalaxy}
       {locale}
       {selected}
+      {selectedPlanet}
       {detail}
       {polityFilter}
       {mode}
@@ -711,6 +730,7 @@
       onPolityFilter={(value) => {
         polityFilter = value
         selected = null
+        selectedPlanet = null
         mode = 'galaxy'
       }}
       onOwnerChange={handleOwnerChange}
@@ -722,11 +742,14 @@
       onReset={() => {
         mode = 'galaxy'
         selected = null
+        selectedPlanet = null
         resetToken += 1
       }}
       onCloseSelected={() => {
         selected = null
+        selectedPlanet = null
       }}
+      onSelectPlanet={handleSelectPlanet}
       onEnterSystem={handleEnterSystem}
       {bodiesPaused}
       onBodiesPaused={(value) => {
@@ -734,6 +757,7 @@
       }}
       onBackToGalaxy={() => {
         mode = 'galaxy'
+        selectedPlanet = null
         bodiesPaused = false
       }}
     />

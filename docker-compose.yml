@@ -27,6 +27,8 @@ services:
         condition: service_healthy
       asset-service:
         condition: service_healthy
+      flag-service:
+        condition: service_healthy
       catalog-service:
         condition: service_healthy
       auth-service:
@@ -77,6 +79,29 @@ services:
         [
           "CMD-SHELL",
           "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health')\"",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - galaxy_net
+
+  flag-service:
+    build:
+      context: ./server/services/flag-service
+      dockerfile: Dockerfile
+    container_name: galaxy-flag-service
+    expose:
+      - "8005"
+    env_file:
+      - ./server/services/flag-service/.env
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8005/health')\"",
         ]
       interval: 15s
       timeout: 5s

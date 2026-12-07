@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     asset_service_url: str = "http://asset-service:8002"
     catalog_service_url: str = "http://catalog-service:8003"
     auth_service_url: str = "http://auth-service:8004"
+    flag_service_url: str = "http://flag-service:8005"
     internal_service_token: str = ""
     refresh_cookie_secure: bool = True
     refresh_cookie_domain: str = ""

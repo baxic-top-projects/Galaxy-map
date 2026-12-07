@@ -23,6 +23,7 @@ bash /tmp/k3s-import-images.sh \
   galaxy-map-catalog-service:latest \
   galaxy-map-auth-service:latest \
   galaxy-map-asset-service:latest \
+  galaxy-map-flag-service:latest \
   galaxy-map-storm-service:latest \
   galaxy-map-kafka-connect:latest \
   galaxy-map-api-gateway:latest \
@@ -44,6 +45,7 @@ make_secret() {
 make_secret galaxy-catalog-env "$ROOT/server/services/catalog-service/.env"
 make_secret galaxy-auth-env "$ROOT/server/services/auth-service/.env"
 make_secret galaxy-asset-env "$ROOT/server/services/asset-service/.env"
+make_secret galaxy-flag-env "$ROOT/server/services/flag-service/.env"
 make_secret galaxy-storm-env "$ROOT/server/services/storm-service/.env"
 make_secret galaxy-gateway-env "$ROOT/server/api-gateway/.env"
 make_secret galaxy-kafka-connect-env "$ROOT/kafka-connect/.env"
@@ -51,7 +53,7 @@ make_secret galaxy-kafka-connect-env "$ROOT/kafka-connect/.env"
 echo "Stopping galaxy docker-compose services..."
 cd "$ROOT"
 docker-compose stop \
-  client api-gateway storm-service asset-service catalog-service auth-service \
+  client api-gateway storm-service asset-service flag-service catalog-service auth-service \
   smtp-service-galaxy redis kafka kafka-connect || true
 
 kubectl apply -f /tmp/k3s-galaxy/galaxy-infra.yaml
@@ -60,7 +62,7 @@ kubectl apply -f /tmp/k3s-galaxy/galaxy-apps.yaml
 KAFKA_NAMESPACE="$NS" \
   bash "$ROOT/scripts/ensure-kafka-connect-topics.sh"
 
-for d in redis kafka smtp-service-galaxy catalog-service auth-service asset-service storm-service kafka-connect api-gateway client; do
+for d in redis kafka smtp-service-galaxy catalog-service auth-service asset-service flag-service storm-service kafka-connect api-gateway client; do
   kubectl -n "$NS" rollout status "deploy/$d" --timeout=300s || true
 done
 

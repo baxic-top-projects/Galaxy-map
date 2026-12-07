@@ -11,6 +11,7 @@
     onLabels = undefined,
     onZoomOut = undefined,
     onTravelTo = undefined,
+    onSelectPlanet = undefined,
   } = $props()
 
   let canvas = $state(null)
@@ -42,6 +43,7 @@
         },
         onZoomOut,
         onTravelTo,
+        onSelectPlanet,
       })
       if (cancelled) {
         next.dispose()

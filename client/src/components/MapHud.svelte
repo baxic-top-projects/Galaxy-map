@@ -1,5 +1,6 @@
 <script>
   import { filterSearch } from '../lib/galaxy/search.js'
+  import { flagUrlForStem } from '../lib/galaxy/flagCatalog.js'
   import { polityLabel, systemLabel, systemSignature } from '../lib/galaxy/loadGalaxy.js'
   import { createPanelDrag, loadPanelPos } from '../lib/ui/panelDrag.js'
   import UserMenu from './UserMenu.svelte'
@@ -10,6 +11,7 @@
     galaxy,
     locale = 'ru',
     selected = null,
+    selectedPlanet = null,
     detail = null,
     polityFilter = '',
     onLocale = undefined,
@@ -22,6 +24,7 @@
     onBackToGalaxy = undefined,
     onCloseSelected = undefined,
     onEnterSystem = undefined,
+    onSelectPlanet = undefined,
     onBodiesPaused = undefined,
     bodiesPaused = false,
     onPoliticalMap = undefined,
@@ -52,6 +55,7 @@
   const selectedPolity = $derived(
     selected?.stem ? galaxy.polityByStem.get(selected.stem) : null,
   )
+  const selectedFlagUrl = $derived(flagUrlForStem(selected?.stem))
   const canEditOwner = $derived(
     user?.role === 'ADMIN' && !!selected && selected.kind !== 'well',
   )
@@ -80,6 +84,10 @@
       overviewDismissed = false
       detailDismissed = false
     }
+  })
+
+  $effect(() => {
+    if (selectedPlanet) detailDismissed = false
   })
 
   // After a fresh selection the centered mobile panel sits over the star and
@@ -131,6 +139,10 @@
   })
 
   function handleClosePanel() {
+    if (selectedPlanet) {
+      onSelectPlanet?.(null)
+      return
+    }
     if (selected) {
       // Hide the dossier only. Leaving the system is a separate action.
       detailDismissed = true
@@ -145,6 +157,7 @@
 
   function openOverview() {
     if (mode === 'system' && selected) {
+      if (selectedPlanet) onSelectPlanet?.(null)
       detailDismissed = !detailDismissed
       return
     }
@@ -220,9 +233,11 @@
       aria-pressed={selected ? !detailDismissed : !overviewDismissed}
       onclick={openOverview}
     >
-      {mode === 'system' && selected
-        ? (locale === 'en' ? 'System info' : 'Описание системы')
-        : (locale === 'en' ? 'Galaxy overview' : 'Обзор галактики')}
+      {selectedPlanet
+        ? (locale === 'en' ? 'Planet info' : 'Описание планеты')
+        : mode === 'system' && selected
+          ? (locale === 'en' ? 'System info' : 'Описание системы')
+          : (locale === 'en' ? 'Galaxy overview' : 'Обзор галактики')}
     </button>
     {#if mode === 'galaxy'}
       <button
@@ -272,7 +287,9 @@
     onpointerdown={onTitleDragDown}
   >
     <h2>
-      {#if selected}
+      {#if selectedPlanet}
+        {locale === 'en' ? selectedPlanet.nameEn : selectedPlanet.nameRu}
+      {:else if selected}
         {systemLabel(selected, locale)}
       {:else}
         {locale === 'en' ? 'Galaxy overview' : 'Обзор галактики'}
@@ -288,155 +305,312 @@
     </button>
   </div>
   {#if selected}
-    <p class="meta">
-      {#if selected.kind !== 'junction' && systemSignature(selected)}
-        {systemSignature(selected)}
-      {/if}
-      {#if selectedPolity}
-        {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{polityLabel(selectedPolity, locale)}
-      {/if}
-    </p>
-    {#if mode === 'galaxy'}
-      <button type="button" class="primary enter-system" onclick={enterSelectedSystem}>
-        {locale === 'en' ? 'Enter system' : 'Войти в систему'}
-      </button>
-    {/if}
-    {#if canEditOwner}
-      <label class="owner">
-        <span>{locale === 'en' ? 'Owner polity' : 'Держава-владелец'}</span>
-        <select
-          value={selected.stem || ''}
-          disabled={ownerSaving}
-          onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
-          aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
-        >
-          {#if !selected.stem}
-            <option value="" disabled>
-              {locale === 'en' ? 'Not assigned' : 'Не назначена'}
-            </option>
-          {/if}
-          {#each galaxy?.polities || [] as polity}
-            <option value={polity.stem}>{polityLabel(polity, locale)}</option>
-          {/each}
-        </select>
-        {#if ownerSaving}
-          <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
-        {:else if ownerError}
-          <small class="error">{ownerError}</small>
+    {#if selectedPlanet}
+      <p class="meta">
+        {#if selectedPlanet.kind === 'satellite'}
+          {locale === 'en' ? 'Natural satellite' : 'Естественный спутник'}
+        {:else if selectedPlanet.inhabited}
+          {locale === 'en' ? 'Inhabited world' : 'Обитаемый мир'}
+        {:else}
+          {locale === 'en' ? 'Uninhabited planet' : 'Необитаемая планета'}
         {/if}
-      </label>
-    {/if}
-    {#if detail}
+        {#if selected}
+          · {systemLabel(selected, locale)}
+        {/if}
+      </p>
       <dl>
         <div>
-          <dt>{locale === 'en' ? 'Object' : 'Объект'}</dt>
-          <dd>
-            {#if detail.kind === 'black_hole'}
-              {locale === 'en' ? 'Black hole system' : 'Система чёрной дыры'}
-            {:else if detail.kind === 'well'}
-              {locale === 'en' ? 'Galactic core' : 'Галактическое ядро'}
-            {:else if detail.kind === 'junction'}
-              {locale === 'en' ? 'Hypercorridor junction' : 'Стык гиперкоридоров'}
-            {:else}
-              {locale === 'en' ? 'Star system' : 'Звёздная система'}
-            {/if}
-          </dd>
+          <dt>{locale === 'en' ? 'Planet type' : 'Тип планеты'}</dt>
+          <dd>{selectedPlanet.planetType || selectedPlanet.planetTypeKey || '—'}</dd>
         </div>
-        <div>
-          <dt>
-            {detail.kind === 'junction'
-              ? (locale === 'en' ? 'Node type' : 'Тип узла')
-              : (locale === 'en' ? 'Star / hole type' : 'Тип звезды / дыры')}
-          </dt>
-          <dd>{detail.starType}</dd>
-        </div>
-        {#if detail.sectorNameEn}
+        {#if selectedPlanet.role}
           <div>
-            <dt>{locale === 'en' ? 'Sector' : 'Сектор'}</dt>
-            <dd>{detail.sectorNameEn}</dd>
+            <dt>{locale === 'en' ? 'Role' : 'Роль'}</dt>
+            <dd>{selectedPlanet.role}</dd>
+          </div>
+        {/if}
+        {#if selectedPlanet.kind === 'satellite' && (selectedPlanet.parentNameEn || selectedPlanet.parentNameRu)}
+          <div>
+            <dt>{locale === 'en' ? 'Parent planet' : 'Родительская планета'}</dt>
+            <dd>
+              {locale === 'en' ? selectedPlanet.parentNameEn : selectedPlanet.parentNameRu}
+            </dd>
           </div>
         {/if}
         <div>
-          <dt>{locale === 'en' ? 'Inhabited worlds' : 'Обитаемые миры'}</dt>
-          <dd>{detail.worlds?.length || 0}</dd>
-        </div>
-        <div>
-          <dt>{locale === 'en' ? 'Uninhabited bodies' : 'Необитаемые тела'}</dt>
-          <dd>{detail.uninhabited?.length || 0}</dd>
+          <dt>{locale === 'en' ? 'Status' : 'Статус'}</dt>
+          <dd>
+            {selectedPlanet.inhabited
+              ? (locale === 'en' ? 'Inhabited' : 'Обитаема')
+              : (locale === 'en' ? 'Uninhabited' : 'Необитаема')}
+          </dd>
         </div>
       </dl>
-
-      {#if detail.worlds?.length}
-        <h3>{locale === 'en' ? 'Named worlds' : 'Именованные миры'}</h3>
-        <ul class="worlds">
-          {#each detail.worlds as world}
-            <li>
-              <strong>{locale === 'en' ? world.nameEn : world.nameRu}</strong>
-              <span>{world.planetType}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-
-      {#if detail.worlds?.some((world) => world.satellites?.length)}
+      {#if selectedPlanet.satellites?.length}
         <h3>{locale === 'en' ? 'Natural satellites' : 'Естественные спутники'}</h3>
         <ul class="worlds">
-          {#each detail.worlds as world}
-            {#each world.satellites || [] as satellite}
-              <li>
+          {#each selectedPlanet.satellites as satellite}
+            <li>
+              <button
+                type="button"
+                class="world-link"
+                onclick={() =>
+                  onSelectPlanet?.({
+                    id: `${selectedPlanet.id}:satellite:${satellite.token || satellite.nameEn}`,
+                    kind: 'satellite',
+                    inhabited: false,
+                    token: satellite.token || '',
+                    nameEn: satellite.nameEn,
+                    nameRu: satellite.nameRu,
+                    planetType: satellite.planetType,
+                    planetTypeKey: satellite.planetTypeKey || 'moon',
+                    role: satellite.role || '',
+                    parentId: selectedPlanet.id,
+                    parentNameEn: selectedPlanet.nameEn,
+                    parentNameRu: selectedPlanet.nameRu,
+                    satellites: [],
+                  })}
+              >
                 <strong>{locale === 'en' ? satellite.nameEn : satellite.nameRu}</strong>
                 <span>{satellite.planetType}</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+      <button type="button" class="ghost back-system" onclick={() => onSelectPlanet?.(null)}>
+        {locale === 'en' ? 'Back to system' : 'К системе'}
+      </button>
+      <p class="hint">
+        {locale === 'en'
+          ? 'Click empty space or Back to return to the system dossier.'
+          : 'Клик по пустому месту или «К системе» возвращает к карточке системы.'}
+      </p>
+    {:else}
+      <div class="polity-row">
+        {#if selectedFlagUrl}
+          <img
+            class="polity-flag"
+            src={selectedFlagUrl}
+            alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
+            loading="lazy"
+            decoding="async"
+          />
+        {/if}
+        <p class="meta">
+          {#if selected.kind !== 'junction' && systemSignature(selected)}
+            {systemSignature(selected)}
+          {/if}
+          {#if selectedPolity}
+            {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{polityLabel(selectedPolity, locale)}
+          {:else if selected.stem}
+            {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{selected.stem}
+          {/if}
+        </p>
+      </div>
+      {#if mode === 'galaxy'}
+        <button type="button" class="primary enter-system" onclick={enterSelectedSystem}>
+          {locale === 'en' ? 'Enter system' : 'Войти в систему'}
+        </button>
+      {/if}
+      {#if canEditOwner}
+        <label class="owner">
+          <span>{locale === 'en' ? 'Owner polity' : 'Держава-владелец'}</span>
+          <select
+            value={selected.stem || ''}
+            disabled={ownerSaving}
+            onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
+            aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+          >
+            {#if !selected.stem}
+              <option value="" disabled>
+                {locale === 'en' ? 'Not assigned' : 'Не назначена'}
+              </option>
+            {/if}
+            {#each galaxy?.polities || [] as polity}
+              <option value={polity.stem}>{polityLabel(polity, locale)}</option>
+            {/each}
+          </select>
+          {#if ownerSaving}
+            <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
+          {:else if ownerError}
+            <small class="error">{ownerError}</small>
+          {/if}
+        </label>
+      {/if}
+      {#if detail}
+        <dl>
+          <div>
+            <dt>{locale === 'en' ? 'Object' : 'Объект'}</dt>
+            <dd>
+              {#if detail.kind === 'black_hole'}
+                {locale === 'en' ? 'Black hole system' : 'Система чёрной дыры'}
+              {:else if detail.kind === 'well'}
+                {locale === 'en' ? 'Galactic core' : 'Галактическое ядро'}
+              {:else if detail.kind === 'junction'}
+                {locale === 'en' ? 'Hypercorridor junction' : 'Стык гиперкоридоров'}
+              {:else}
+                {locale === 'en' ? 'Star system' : 'Звёздная система'}
+              {/if}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              {detail.kind === 'junction'
+                ? (locale === 'en' ? 'Node type' : 'Тип узла')
+                : (locale === 'en' ? 'Star / hole type' : 'Тип звезды / дыры')}
+            </dt>
+            <dd>{detail.starType}</dd>
+          </div>
+          {#if detail.sectorNameEn}
+            <div>
+              <dt>{locale === 'en' ? 'Sector' : 'Сектор'}</dt>
+              <dd>{detail.sectorNameEn}</dd>
+            </div>
+          {/if}
+          <div>
+            <dt>{locale === 'en' ? 'Inhabited worlds' : 'Обитаемые миры'}</dt>
+            <dd>{detail.worlds?.length || 0}</dd>
+          </div>
+          <div>
+            <dt>{locale === 'en' ? 'Uninhabited bodies' : 'Необитаемые тела'}</dt>
+            <dd>{detail.uninhabited?.length || 0}</dd>
+          </div>
+        </dl>
+
+        {#if detail.worlds?.length}
+          <h3>{locale === 'en' ? 'Named worlds' : 'Именованные миры'}</h3>
+          <ul class="worlds">
+            {#each detail.worlds as world}
+              <li>
+                <button
+                  type="button"
+                  class="world-link"
+                  onclick={() =>
+                    onSelectPlanet?.({
+                      id: `world:${world.token || world.nameEn}`,
+                      kind: 'world',
+                      inhabited: true,
+                      token: world.token || '',
+                      nameEn: world.nameEn,
+                      nameRu: world.nameRu,
+                      planetType: world.planetType,
+                      planetTypeKey: world.planetTypeKey || 'continental',
+                      role: world.role || '',
+                      satellites: world.satellites || [],
+                    })}
+                >
+                  <strong>{locale === 'en' ? world.nameEn : world.nameRu}</strong>
+                  <span>{world.planetType}</span>
+                </button>
               </li>
             {/each}
-          {/each}
-        </ul>
-      {/if}
+          </ul>
+        {/if}
 
-      {#if detail.uninhabited?.length}
-        <h3>{locale === 'en' ? 'Uninhabited planets' : 'Необитаемые планеты'}</h3>
-        <ul class="worlds">
-          {#each detail.uninhabited as body}
-            <li>
-              <strong>{locale === 'en' ? body.nameEn : body.nameRu}</strong>
-              <span>{body.planetType}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
+        {#if detail.worlds?.some((world) => world.satellites?.length)}
+          <h3>{locale === 'en' ? 'Natural satellites' : 'Естественные спутники'}</h3>
+          <ul class="worlds">
+            {#each detail.worlds as world}
+              {#each world.satellites || [] as satellite}
+                <li>
+                  <button
+                    type="button"
+                    class="world-link"
+                    onclick={() =>
+                      onSelectPlanet?.({
+                        id: `world:${world.token || world.nameEn}:satellite:${satellite.token || satellite.nameEn}`,
+                        kind: 'satellite',
+                        inhabited: false,
+                        token: satellite.token || '',
+                        nameEn: satellite.nameEn,
+                        nameRu: satellite.nameRu,
+                        planetType: satellite.planetType,
+                        planetTypeKey: satellite.planetTypeKey || 'moon',
+                        role: satellite.role || '',
+                        parentId: `world:${world.token || world.nameEn}`,
+                        parentNameEn: world.nameEn,
+                        parentNameRu: world.nameRu,
+                        satellites: [],
+                      })}
+                  >
+                    <strong>{locale === 'en' ? satellite.nameEn : satellite.nameRu}</strong>
+                    <span>{satellite.planetType}</span>
+                  </button>
+                </li>
+              {/each}
+            {/each}
+          </ul>
+        {/if}
 
-      {#if detail.features?.length}
-        <h3>{locale === 'en' ? 'System features' : 'Особенности системы'}</h3>
-        <ul class="worlds">
-          {#each detail.features as feature}
-            <li>
-              <strong>{locale === 'en' ? feature.nameEn : feature.nameRu}</strong>
-              <span>{feature.feature}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
+        {#if detail.uninhabited?.length}
+          <h3>{locale === 'en' ? 'Uninhabited planets' : 'Необитаемые планеты'}</h3>
+          <ul class="worlds">
+            {#each detail.uninhabited as body}
+              <li>
+                <button
+                  type="button"
+                  class="world-link"
+                  onclick={() =>
+                    onSelectPlanet?.({
+                      id: `uninhabited:${body.token || body.nameEn}`,
+                      kind: 'uninhabited',
+                      inhabited: false,
+                      token: body.token || '',
+                      nameEn: body.nameEn,
+                      nameRu: body.nameRu,
+                      planetType: body.planetType,
+                      planetTypeKey: body.planetTypeKey || 'barren',
+                      role: body.role || '',
+                      satellites: body.satellites || [],
+                    })}
+                >
+                  <strong>{locale === 'en' ? body.nameEn : body.nameRu}</strong>
+                  <span>{body.planetType}</span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {/if}
 
-      {#if detail.kind === 'junction'}
-        <p class="hint">
-          {locale === 'en'
-            ? 'No star or planets: hypercorridors intersect here. Asteroid belts may be present.'
-            : 'Здесь нет звезды и планет: в этой точке стыкуются гиперкоридоры. Возможны астероидные пояса.'}
-        </p>
-      {:else if detail.kind === 'black_hole' || detail.kind === 'well'}
-        <p class="hint">
-          {locale === 'en'
-            ? 'This system has no counted worlds — only the black hole itself.'
-            : 'В этой системе нет учтённых миров — только сама чёрная дыра.'}
-        </p>
+        {#if detail.features?.length}
+          <h3>{locale === 'en' ? 'System features' : 'Особенности системы'}</h3>
+          <ul class="worlds">
+            {#each detail.features as feature}
+              <li>
+                <strong>{locale === 'en' ? feature.nameEn : feature.nameRu}</strong>
+                <span>{feature.feature}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+
+        {#if detail.kind === 'junction'}
+          <p class="hint">
+            {locale === 'en'
+              ? 'No star or planets: hypercorridors intersect here. Asteroid belts may be present.'
+              : 'Здесь нет звезды и планет: в этой точке стыкуются гиперкоридоры. Возможны астероидные пояса.'}
+          </p>
+        {:else if detail.kind === 'black_hole' || detail.kind === 'well'}
+          <p class="hint">
+            {locale === 'en'
+              ? 'This system has no counted worlds — only the black hole itself.'
+              : 'В этой системе нет учтённых миров — только сама чёрная дыра.'}
+          </p>
+        {/if}
+      {:else}
+        <p class="hint">{locale === 'en' ? 'Loading system dossier…' : 'Загрузка карточки системы…'}</p>
       {/if}
-    {:else}
-      <p class="hint">{locale === 'en' ? 'Loading system dossier…' : 'Загрузка карточки системы…'}</p>
+      <p class="hint">
+        {mode === 'system'
+          ? (locale === 'en'
+              ? 'Click a planet in the system view to open its dossier.'
+              : 'Кликните планету в виде системы, чтобы открыть её карточку.')
+          : (locale === 'en'
+              ? 'Double-tap a star, black hole, or junction to enter its system — or use Enter system.'
+              : 'Двойной тап по звезде, чёрной дыре или стыку открывает систему — или нажмите «Войти в систему».')}
+      </p>
     {/if}
-    <p class="hint">
-      {locale === 'en'
-        ? 'Double-tap a star, black hole, or junction to enter its system — or use Enter system.'
-        : 'Двойной тап по звезде, чёрной дыре или стыку открывает систему — или нажмите «Войти в систему».'}
-    </p>
   {:else}
     <p class="meta">
       {Number(galaxy?.meta?.systemCount) || (galaxy?.systems ?? []).length}
@@ -630,6 +804,28 @@
     margin: 0.55rem 0 0.15rem;
   }
 
+  .polity-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.15rem 0 0.1rem;
+  }
+
+  .polity-flag {
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    object-fit: contain;
+    border-radius: 0.35rem;
+    background: rgba(6, 10, 22, 0.55);
+    border: 1px solid rgba(170, 200, 255, 0.22);
+  }
+
+  .polity-row .meta {
+    margin: 0;
+    min-width: 0;
+  }
+
   .panel-head h2 {
     margin: 0;
     flex: 1;
@@ -725,6 +921,32 @@
     justify-content: space-between;
     gap: 0.75rem;
     font-size: 0.92rem;
+  }
+
+  .world-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.2rem 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .world-link:hover strong {
+    color: #d7ecff;
+    text-decoration: underline;
+  }
+
+  .back-system {
+    width: 100%;
+    margin-top: 0.75rem;
   }
 
   .sr-only {

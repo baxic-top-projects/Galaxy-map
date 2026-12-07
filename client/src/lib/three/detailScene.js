@@ -691,9 +691,10 @@ function collectBodies(detail) {
   const bodies = []
   for (const world of detail.worlds || []) {
     bodies.push({
-      id: `world:${world.token}`,
+      id: `world:${world.token || world.nameEn}`,
       kind: 'world',
       inhabited: true,
+      token: world.token || '',
       nameEn: world.nameEn,
       nameRu: world.nameRu,
       planetType: world.planetType,
@@ -704,14 +705,15 @@ function collectBodies(detail) {
   }
   for (const body of detail.uninhabited || []) {
     bodies.push({
-      id: `uninhabited:${body.nameEn}`,
+      id: `uninhabited:${body.token || body.nameEn}`,
       kind: 'uninhabited',
       inhabited: false,
+      token: body.token || '',
       nameEn: body.nameEn,
       nameRu: body.nameRu,
       planetType: body.planetType,
       planetTypeKey: body.planetTypeKey || 'barren',
-      role: '',
+      role: body.role || '',
       satellites: body.satellites || [],
     })
   }
@@ -1085,6 +1087,7 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
   const pickHelper = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
   const hyperlaneTargets = []
+  const planetTargets = []
   let pointerDown = null
   let arrowRadius = 8
   let bodiesPaused = false
@@ -1174,8 +1177,27 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
     return obj?.userData?.hyperlaneSystem || null
   }
 
+  function pickPlanet(clientX, clientY) {
+    if (!planetTargets.length) return null
+    setPointer({ clientX, clientY })
+    pickHelper.setFromCamera(pointer, camera)
+    const meshes = planetTargets.map((entry) => entry.mesh)
+    const hits = pickHelper.intersectObjects(meshes, true)
+    if (!hits.length) return null
+    let obj = hits[0].object
+    while (obj && !obj.userData?.planetBody) obj = obj.parent
+    return obj?.userData?.planetBody || null
+  }
+
   function onPointerDown(event) {
-    pointerDown = { x: event.clientX, y: event.clientY, id: pickHyperlane(event.clientX, event.clientY)?.id || null }
+    const planet = pickPlanet(event.clientX, event.clientY)
+    const system = planet ? null : pickHyperlane(event.clientX, event.clientY)
+    pointerDown = {
+      x: event.clientX,
+      y: event.clientY,
+      planetId: planet?.id || null,
+      hyperlaneId: system?.id || null,
+    }
   }
 
   function onPointerUp(event) {
@@ -1183,9 +1205,19 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
     const dx = event.clientX - pointerDown.x
     const dy = event.clientY - pointerDown.y
     const moved = dx * dx + dy * dy > 36
-    const system = !moved ? pickHyperlane(event.clientX, event.clientY) : null
     pointerDown = null
-    if (system) callbacks.onTravelTo?.(system)
+    if (moved) return
+    const planet = pickPlanet(event.clientX, event.clientY)
+    if (planet) {
+      callbacks.onSelectPlanet?.(planet)
+      return
+    }
+    const system = pickHyperlane(event.clientX, event.clientY)
+    if (system) {
+      callbacks.onTravelTo?.(system)
+      return
+    }
+    callbacks.onSelectPlanet?.(null)
   }
 
   window.addEventListener('keydown', onKeyDown)
@@ -1438,7 +1470,9 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
       const angle = (index / Math.max(planets.length, 1)) * Math.PI * 2
       // Horizontal XZ orbits around the textured host star.
       mesh.position.set(Math.cos(angle) * orbit, 0, Math.sin(angle) * orbit)
+      mesh.userData.planetBody = planet
       root.add(mesh)
+      planetTargets.push({ mesh, id: planet.id })
 
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(orbit - 0.02, orbit + 0.02, 128),
@@ -1450,6 +1484,7 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
         }),
       )
       ring.rotation.x = -Math.PI / 2
+      ring.raycast = () => {}
       root.add(ring)
 
       animated.push({
@@ -1481,6 +1516,21 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
             lightColor: systemLightColor,
           })
           if (disposed) return
+          const satelliteBody = {
+            id: `${planet.id}:satellite:${satellite.token || satellite.nameEn}`,
+            kind: 'satellite',
+            inhabited: false,
+            token: satellite.token || '',
+            nameEn: satellite.nameEn,
+            nameRu: satellite.nameRu,
+            planetType: satellite.planetType,
+            planetTypeKey: satellite.planetTypeKey || 'moon',
+            role: satellite.role || '',
+            parentId: planet.id,
+            parentNameEn: planet.nameEn,
+            parentNameRu: planet.nameRu,
+            satellites: [],
+          }
           const satelliteAngle =
             (satelliteIndex / Math.max(planet.satellites.length, 1)) * Math.PI * 2 + 0.65
           satelliteMesh.position.set(
@@ -1488,7 +1538,9 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
             0,
             Math.sin(satelliteAngle) * satelliteOrbit,
           )
+          satelliteMesh.userData.planetBody = satelliteBody
           mesh.add(satelliteMesh)
+          planetTargets.push({ mesh: satelliteMesh, id: satelliteBody.id })
 
           const satelliteRing = new THREE.Mesh(
             new THREE.RingGeometry(satelliteOrbit - 0.006, satelliteOrbit + 0.006, 96),
@@ -1511,7 +1563,7 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
             angle: satelliteAngle,
           })
           labelAnchors.push({
-            id: `${planet.id}:satellite:${satellite.nameEn}`,
+            id: satelliteBody.id,
             mesh: satelliteMesh,
             nameEn: satellite.nameEn,
             nameRu: satellite.nameRu,
