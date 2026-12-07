@@ -9,10 +9,14 @@ if ! command -v k3s >/dev/null 2>&1; then
   kube=(kubectl)
 fi
 
+# Right after a rollout the old broker pod may still be listed while it
+# terminates; pick the newest pod that is not being deleted.
 kafka_pod=$(
   "${kube[@]}" get pods -n "$namespace" \
     -l app=galaxy-map-kafka \
-    -o jsonpath='{.items[0].metadata.name}'
+    --sort-by=.metadata.creationTimestamp \
+    -o go-template='{{range .items}}{{if not .metadata.deletionTimestamp}}{{.metadata.name}}{{"\n"}}{{end}}{{end}}' |
+    tail -n 1
 )
 [[ -n "$kafka_pod" ]] || {
   echo "Kafka pod not found in namespace $namespace" >&2
