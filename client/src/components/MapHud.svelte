@@ -1,6 +1,10 @@
 <script>
   import { filterSearch } from '../lib/galaxy/search.js'
-  import { flagUrlForStem } from '../lib/galaxy/flagCatalog.js'
+  import {
+    flagUrlForStem,
+    getFlagCatalogRevision,
+    subscribeFlagCatalog,
+  } from '../lib/galaxy/flagCatalog.js'
   import { polityLabel, systemLabel, systemSignature } from '../lib/galaxy/loadGalaxy.js'
   import { createPanelDrag, loadPanelPos } from '../lib/ui/panelDrag.js'
   import UserMenu from './UserMenu.svelte'
@@ -52,10 +56,25 @@
     }),
   )
 
+  let flagRevision = $state(getFlagCatalogRevision())
+  let flagBroken = $state(false)
+
+  $effect(() => subscribeFlagCatalog(() => {
+    flagRevision = getFlagCatalogRevision()
+  }))
+
+  $effect(() => {
+    void selected?.stem
+    flagBroken = false
+  })
+
   const selectedPolity = $derived(
     selected?.stem ? galaxy.polityByStem.get(selected.stem) : null,
   )
-  const selectedFlagUrl = $derived(flagUrlForStem(selected?.stem))
+  const selectedFlagUrl = $derived.by(() => {
+    void flagRevision
+    return flagUrlForStem(selected?.stem)
+  })
   const canEditOwner = $derived(
     user?.role === 'ADMIN' && !!selected && selected.kind !== 'well',
   )
@@ -388,13 +407,16 @@
       </p>
     {:else}
       <div class="polity-row">
-        {#if selectedFlagUrl}
+        {#if selectedFlagUrl && !flagBroken}
           <img
             class="polity-flag"
             src={selectedFlagUrl}
             alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
             loading="lazy"
             decoding="async"
+            onerror={() => {
+              flagBroken = true
+            }}
           />
         {/if}
         <p class="meta">
@@ -415,7 +437,21 @@
       {/if}
       {#if canEditOwner}
         <label class="owner">
-          <span>{locale === 'en' ? 'Owner polity' : 'Держава-владелец'}</span>
+          <span class="owner-label">
+            {#if selectedFlagUrl && !flagBroken}
+              <img
+                class="polity-flag polity-flag-inline"
+                src={selectedFlagUrl}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                onerror={() => {
+                  flagBroken = true
+                }}
+              />
+            {/if}
+            {locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+          </span>
           <select
             value={selected.stem || ''}
             disabled={ownerSaving}
@@ -813,12 +849,24 @@
 
   .polity-flag {
     flex: 0 0 auto;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 3.1rem;
+    height: 3.1rem;
     object-fit: contain;
-    border-radius: 0.35rem;
+    border-radius: 0.4rem;
     background: rgba(6, 10, 22, 0.55);
     border: 1px solid rgba(170, 200, 255, 0.22);
+  }
+
+  .polity-flag-inline {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 0.25rem;
+  }
+
+  .owner-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .polity-row .meta {

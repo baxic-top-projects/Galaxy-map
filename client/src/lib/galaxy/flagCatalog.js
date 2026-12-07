@@ -1,6 +1,16 @@
 /** @type {Map<string, { stem: string, url: string, kind: string }>} */
 let byStem = new Map()
 
+/** Bumps when the manifest is applied so UI can re-read URLs. */
+let revision = 0
+
+/** @type {Set<() => void>} */
+const listeners = new Set()
+
+const FLAGS_PUBLIC_BASE = String(
+  import.meta.env.VITE_FLAGS_BASE || 'https://storage.yandexcloud.net/galaxyflags',
+).replace(/\/$/, '')
+
 function stemSlug(stem) {
   return String(stem || '')
     .trim()
@@ -9,9 +19,33 @@ function stemSlug(stem) {
     .replace(/^_+|_+$/g, '')
 }
 
+function publicFlagUrl(stem) {
+  const slug = stemSlug(stem)
+  if (!slug || !FLAGS_PUBLIC_BASE) return null
+  return `${FLAGS_PUBLIC_BASE}/state_symbols/${slug}_coat_of_arms.png`
+}
+
+function notify() {
+  for (const listener of listeners) listener()
+}
+
+/**
+ * Subscribe to catalog updates (manifest applied). Returns unsubscribe.
+ * @param {() => void} listener
+ */
+export function subscribeFlagCatalog(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function getFlagCatalogRevision() {
+  return revision
+}
+
 /**
  * @param {{
  *   flags?: Array<{ stem?: string, url?: string, kind?: string }>,
+ *   publicBaseUrl?: string,
  * } | null | undefined} manifest
  */
 export function applyFlagManifest(manifest) {
@@ -24,16 +58,22 @@ export function applyFlagManifest(manifest) {
     byStem.set(stem, entry)
     byStem.set(stemSlug(stem), entry)
   }
+  revision += 1
+  notify()
 }
 
 /** @param {string | null | undefined} stem */
 export function flagUrlForStem(stem) {
   if (!stem) return null
-  return byStem.get(stem)?.url || byStem.get(stemSlug(stem))?.url || null
+  return byStem.get(stem)?.url || byStem.get(stemSlug(stem))?.url || publicFlagUrl(stem)
 }
 
 /** @param {string | null | undefined} stem */
 export function flagForStem(stem) {
   if (!stem) return null
-  return byStem.get(stem) || byStem.get(stemSlug(stem)) || null
+  const hit = byStem.get(stem) || byStem.get(stemSlug(stem))
+  if (hit) return hit
+  const url = publicFlagUrl(stem)
+  if (!url) return null
+  return { stem: String(stem), url, kind: 'coat_of_arms' }
 }
