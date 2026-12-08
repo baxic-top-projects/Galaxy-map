@@ -49,6 +49,18 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: hymn-service
+  namespace: galaxy
+spec:
+  selector:
+    app: hymn-service
+  ports:
+    - port: 8006
+      targetPort: 8006
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: storm-service
   namespace: galaxy
 spec:
@@ -235,6 +247,40 @@ spec:
             httpGet:
               path: /health
               port: 8005
+            initialDelaySeconds: 15
+            periodSeconds: 15
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hymn-service
+  namespace: galaxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hymn-service
+  template:
+    metadata:
+      labels:
+        app: hymn-service
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: worker-146
+      containers:
+        - name: hymn
+          image: galaxy-map-hymn-service:latest
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef:
+                name: galaxy-hymn-env
+                optional: true
+          ports:
+            - containerPort: 8006
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8006
             initialDelaySeconds: 15
             periodSeconds: 15
 ---

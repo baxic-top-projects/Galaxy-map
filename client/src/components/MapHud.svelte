@@ -42,6 +42,8 @@
     zoomInfo = null,
     onZoomNorm = undefined,
     onZoomStep = undefined,
+    soundMuted = false,
+    onSoundMuted = undefined,
   } = $props()
 
   const zoomNorm = $derived.by(() => {
@@ -253,6 +255,20 @@
 
     <button type="button" class="ghost" onclick={() => onLocale?.(locale === 'ru' ? 'en' : 'ru')}>
       {locale === 'ru' ? 'EN' : 'RU'}
+    </button>
+    <button
+      type="button"
+      class="ghost"
+      class:active={soundMuted}
+      aria-pressed={soundMuted}
+      aria-label={soundMuted
+        ? (locale === 'en' ? 'Unmute anthems' : 'Включить звук')
+        : (locale === 'en' ? 'Mute anthems' : 'Отключить звук')}
+      onclick={() => onSoundMuted?.(!soundMuted)}
+    >
+      {soundMuted
+        ? (locale === 'en' ? 'Sound: off' : 'Звук: выкл')
+        : (locale === 'en' ? 'Sound: on' : 'Звук: вкл')}
     </button>
     <button type="button" class="ghost" onclick={() => onReset?.()}>
       {locale === 'en' ? 'Reset view' : 'Сброс'}

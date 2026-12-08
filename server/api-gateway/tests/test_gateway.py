@@ -6,7 +6,13 @@ import pytest
 
 from app import main as gateway
 from app.security import require_admin
-from app.service import asset_client_service, catalog_client_service, flag_client_service, storm_client_service
+from app.service import (
+    asset_client_service,
+    catalog_client_service,
+    flag_client_service,
+    hymn_client_service,
+    storm_client_service,
+)
 
 
 @pytest.fixture()
@@ -135,6 +141,50 @@ def flag_backend():
 
 
 @pytest.fixture()
+def hymn_backend():
+    backend = FastAPI()
+
+    @backend.get("/health")
+    def health():
+        return {
+            "status": "ok",
+            "service": "hymn-service",
+            "bucket": "galaxyhymns",
+            "configured": True,
+            "bucketReachable": True,
+        }
+
+    @backend.get("/internal/v1/hymns/manifest")
+    def manifest():
+        return {
+            "bucket": "galaxyhymns",
+            "prefix": "music/",
+            "publicBaseUrl": "https://cdn.example/galaxyhymns",
+            "presigned": False,
+            "hymns": [
+                {
+                    "stem": "Miradin_Empire",
+                    "objectKey": "music/miradin_empire_hymn.wav",
+                    "url": "https://cdn.example/galaxyhymns/music/miradin_empire_hymn.wav",
+                    "kind": "hymn",
+                }
+            ],
+        }
+
+    @backend.get("/internal/v1/hymns/{stem}")
+    def resolve(stem: str):
+        return {
+            "stem": "Miradin_Empire",
+            "objectKey": "music/miradin_empire_hymn.wav",
+            "url": "https://cdn.example/galaxyhymns/music/miradin_empire_hymn.wav",
+            "kind": "hymn",
+            "found": True,
+        }
+
+    return backend
+
+
+@pytest.fixture()
 def catalog_backend():
     backend = FastAPI()
 
@@ -225,7 +275,9 @@ def _backend_request(app: FastAPI, method: str, path: str, *, json=None):
         return client.request(method, path, json=json)
 
 
-def _patch_clients(monkeypatch, *, storm_backend, asset_backend, flag_backend, catalog_backend):
+def _patch_clients(
+    monkeypatch, *, storm_backend, asset_backend, flag_backend, hymn_backend, catalog_backend
+):
     async def storm_request(method: str, path: str, **_kwargs):
         return _backend_request(storm_backend, method, path)
 
@@ -235,31 +287,38 @@ def _patch_clients(monkeypatch, *, storm_backend, asset_backend, flag_backend, c
     async def flag_request(method: str, path: str, **_kwargs):
         return _backend_request(flag_backend, method, path)
 
+    async def hymn_request(method: str, path: str, **_kwargs):
+        return _backend_request(hymn_backend, method, path)
+
     async def catalog_request(method: str, path: str, **kwargs):
         return _backend_request(catalog_backend, method, path, json=kwargs.get("json"))
 
     monkeypatch.setattr(storm_client_service.storm_client, "request", storm_request)
     monkeypatch.setattr(asset_client_service.asset_client, "request", asset_request)
     monkeypatch.setattr(flag_client_service.flag_client, "request", flag_request)
+    monkeypatch.setattr(hymn_client_service.hymn_client, "request", hymn_request)
     monkeypatch.setattr(catalog_client_service.catalog_client, "request", catalog_request)
     monkeypatch.setattr("app.controller.storm_controller.storm_client", storm_client_service.storm_client)
     monkeypatch.setattr("app.controller.asset_controller.asset_client", asset_client_service.asset_client)
     monkeypatch.setattr("app.controller.flag_controller.flag_client", flag_client_service.flag_client)
+    monkeypatch.setattr("app.controller.hymn_controller.hymn_client", hymn_client_service.hymn_client)
     monkeypatch.setattr("app.controller.catalog_controller.catalog_client", catalog_client_service.catalog_client)
     monkeypatch.setattr("app.controller.health_controller.storm_client", storm_client_service.storm_client)
     monkeypatch.setattr("app.controller.health_controller.asset_client", asset_client_service.asset_client)
     monkeypatch.setattr("app.controller.health_controller.flag_client", flag_client_service.flag_client)
+    monkeypatch.setattr("app.controller.health_controller.hymn_client", hymn_client_service.hymn_client)
     monkeypatch.setattr("app.controller.health_controller.catalog_client", catalog_client_service.catalog_client)
 
 
 def test_gateway_proxies_storm_asset_and_catalog(
-    monkeypatch, storm_backend, asset_backend, flag_backend, catalog_backend
+    monkeypatch, storm_backend, asset_backend, flag_backend, hymn_backend, catalog_backend
 ):
     _patch_clients(
         monkeypatch,
         storm_backend=storm_backend,
         asset_backend=asset_backend,
         flag_backend=flag_backend,
+        hymn_backend=hymn_backend,
         catalog_backend=catalog_backend,
     )
 
@@ -270,6 +329,7 @@ def test_gateway_proxies_storm_asset_and_catalog(
     assert health.json()["stormService"]["body"]["service"] == "storm-service"
     assert health.json()["assetService"]["body"]["service"] == "asset-service"
     assert health.json()["flagService"]["body"]["service"] == "flag-service"
+    assert health.json()["hymnService"]["body"]["service"] == "hymn-service"
     assert health.json()["catalogService"]["body"]["service"] == "catalog-service"
 
     storms = client.get("/api/v1/storms")
@@ -291,6 +351,14 @@ def test_gateway_proxies_storm_asset_and_catalog(
     one_flag = client.get("/api/v1/flags/Miradin_Empire")
     assert one_flag.status_code == 200
     assert one_flag.json()["found"] is True
+
+    hymns = client.get("/api/v1/hymns/manifest")
+    assert hymns.status_code == 200
+    assert hymns.json()["hymns"][0]["stem"] == "Miradin_Empire"
+
+    one_hymn = client.get("/api/v1/hymns/Miradin_Empire")
+    assert one_hymn.status_code == 200
+    assert one_hymn.json()["found"] is True
 
     galaxy = client.get("/api/v1/galaxy")
     assert galaxy.status_code == 200

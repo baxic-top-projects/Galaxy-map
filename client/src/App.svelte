@@ -31,6 +31,15 @@
   import { applyAssetManifest, mapTexturePath } from './lib/galaxy/modelCatalog.js'
   import { fetchFlagManifest } from './lib/galaxy/flagsApi.js'
   import { applyFlagManifest } from './lib/galaxy/flagCatalog.js'
+  import { fetchHymnManifest } from './lib/galaxy/hymnsApi.js'
+  import { applyHymnManifest } from './lib/galaxy/hymnCatalog.js'
+  import {
+    isHymnMuted,
+    playHymnForStem,
+    setHymnMuted,
+    stopHymn,
+    subscribeHymnPlayer,
+  } from './lib/galaxy/hymnPlayer.js'
   import { pageFromPath } from './lib/realms/realmCatalog.js'
   import {
     bootstrapSession,
@@ -74,6 +83,8 @@
   let zoomInfo = $state({ distance: 66, minDistance: 4, maxDistance: 110, zoom: 1 })
   let zoomCommand = $state(null)
   let zoomCommandSeq = 0
+  let soundMuted = $state(isHymnMuted())
+  let hymnMuteUnsub = null
   let stormSnapshot = $state(null)
   let stormStatus = $state('closed')
   let stormSocket = null
@@ -348,6 +359,14 @@
       .catch(() => {
         // Territory flags stay hidden when flag-service is unavailable.
       })
+    fetchHymnManifest()
+      .then((manifest) => applyHymnManifest(manifest))
+      .catch(() => {
+        // Public S3 fallback still plays hymns when hymn-service is down.
+      })
+    hymnMuteUnsub = subscribeHymnPlayer(() => {
+      soundMuted = isHymnMuted()
+    })
     const authPromise = (async () => {
       try {
         if (authPage === 'callback') {
@@ -457,6 +476,9 @@
 
   onDestroy(() => {
     window.removeEventListener('popstate', handleRouteChange)
+    hymnMuteUnsub?.()
+    hymnMuteUnsub = null
+    stopHymn()
     stormSocket?.close()
     stormSocket = null
   })
@@ -522,9 +544,16 @@
     }
   })
 
+  function playPolityHymn(system) {
+    const stem = system?.stem || null
+    if (stem) playHymnForStem(stem)
+    else stopHymn()
+  }
+
   function handleSelect(system) {
     selected = system
     ownerError = ''
+    playPolityHymn(system)
   }
 
   function handleEnterSystem(system) {
@@ -533,6 +562,7 @@
     ownerError = ''
     bodiesPaused = false
     mode = 'system'
+    playPolityHymn(system)
   }
 
   function handleSelectPlanet(planet) {
@@ -547,6 +577,7 @@
     ownerError = ''
     focusRequest = { id: system.id, enterSystem: true }
     mode = 'system'
+    playPolityHymn(system)
   }
 
   function applyOwnerLocally(systemId, stem, patch = {}) {
@@ -764,6 +795,7 @@
       {ownerError}
       {user}
       {zoomInfo}
+      {soundMuted}
       storm={selectedStorm}
       stormCount={stormSnapshot?.storms?.length || 0}
       {stormStatus}
@@ -774,6 +806,7 @@
         selected = null
         selectedPlanet = null
         mode = 'galaxy'
+        stopHymn()
       }}
       onOwnerChange={handleOwnerChange}
       onLogin={() => navigatePath('/login')}
@@ -783,15 +816,18 @@
       onSearchSelect={handleSearchSelect}
       onZoomNorm={handleZoomNorm}
       onZoomStep={handleZoomStep}
+      onSoundMuted={(value) => setHymnMuted(value)}
       onReset={() => {
         mode = 'galaxy'
         selected = null
         selectedPlanet = null
         resetToken += 1
+        stopHymn()
       }}
       onCloseSelected={() => {
         selected = null
         selectedPlanet = null
+        stopHymn()
       }}
       onSelectPlanet={handleSelectPlanet}
       onEnterSystem={handleEnterSystem}

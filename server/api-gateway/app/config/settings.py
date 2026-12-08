@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     catalog_service_url: str = "http://catalog-service:8003"
     auth_service_url: str = "http://auth-service:8004"
     flag_service_url: str = "http://flag-service:8005"
+    hymn_service_url: str = "http://hymn-service:8006"
     internal_service_token: str = ""
     refresh_cookie_secure: bool = True
     refresh_cookie_domain: str = ""

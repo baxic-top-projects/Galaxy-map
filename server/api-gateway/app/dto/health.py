@@ -9,4 +9,5 @@ class GatewayHealthDto(BaseModel):
     stormService: dict
     assetService: dict = Field(default_factory=dict)
     flagService: dict = Field(default_factory=dict)
+    hymnService: dict = Field(default_factory=dict)
     catalogService: dict = Field(default_factory=dict)

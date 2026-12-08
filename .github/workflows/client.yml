@@ -30,6 +30,7 @@ jobs:
           STORM_ENV: ${{ secrets.STORM_ENV }}
           ASSET_ENV: ${{ secrets.ASSET_ENV }}
           FLAG_ENV: ${{ secrets.FLAG_ENV }}
+          HYMN_ENV: ${{ secrets.HYMN_ENV }}
           CATALOG_ENV: ${{ secrets.CATALOG_ENV }}
           AUTH_ENV: ${{ secrets.AUTH_ENV }}
           KAFKA_CONNECT_ENV: ${{ secrets.KAFKA_CONNECT_ENV }}
@@ -39,6 +40,7 @@ jobs:
           printf '%s\n' "$STORM_ENV" > server/services/storm-service/.env
           printf '%s\n' "$ASSET_ENV" > server/services/asset-service/.env
           printf '%s\n' "$FLAG_ENV" > server/services/flag-service/.env
+          printf '%s\n' "$HYMN_ENV" > server/services/hymn-service/.env
           printf '%s\n' "$CATALOG_ENV" > server/services/catalog-service/.env
           printf '%s\n' "$AUTH_ENV" > server/services/auth-service/.env
           printf '%s\n' "$KAFKA_CONNECT_ENV" > kafka-connect/.env
@@ -80,6 +82,7 @@ jobs:
           STORM_ENV: ${{ secrets.STORM_ENV }}
           ASSET_ENV: ${{ secrets.ASSET_ENV }}
           FLAG_ENV: ${{ secrets.FLAG_ENV }}
+          HYMN_ENV: ${{ secrets.HYMN_ENV }}
           CATALOG_ENV: ${{ secrets.CATALOG_ENV }}
           AUTH_ENV: ${{ secrets.AUTH_ENV }}
           KAFKA_CONNECT_ENV: ${{ secrets.KAFKA_CONNECT_ENV }}
@@ -89,6 +92,7 @@ jobs:
           printf '%s\n' "$STORM_ENV" > server/services/storm-service/.env
           printf '%s\n' "$ASSET_ENV" > server/services/asset-service/.env
           printf '%s\n' "$FLAG_ENV" > server/services/flag-service/.env
+          printf '%s\n' "$HYMN_ENV" > server/services/hymn-service/.env
           printf '%s\n' "$CATALOG_ENV" > server/services/catalog-service/.env
           printf '%s\n' "$AUTH_ENV" > server/services/auth-service/.env
           printf '%s\n' "$KAFKA_CONNECT_ENV" > kafka-connect/.env
