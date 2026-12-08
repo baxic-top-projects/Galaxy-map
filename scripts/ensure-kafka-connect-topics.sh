@@ -4,7 +4,9 @@ set -euo pipefail
 namespace=${KAFKA_NAMESPACE:-galaxy-map}
 # Commands are exec'd inside the broker pod, so bootstrap over loopback rather
 # than depending on the cluster DNS name being resolvable at this moment.
-bootstrap=${KAFKA_BOOTSTRAP_SERVERS:-localhost:9092}
+# Use a script-specific override: a generic KAFKA_BOOTSTRAP_SERVERS inherited
+# from the deploy host's environment (e.g. kafka:9092) must not leak in here.
+bootstrap=${KAFKA_TOPICS_BOOTSTRAP:-localhost:9092}
 
 kube=(k3s kubectl --kubeconfig "${KUBECONFIG:-$HOME/.kube/config}")
 if ! command -v k3s >/dev/null 2>&1; then
