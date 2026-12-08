@@ -467,53 +467,48 @@
         </button>
       {/if}
       {#if canEditOwner || selected?.stem}
-        <div class="owner-block">
-          {#if selectedFlagUrl && !flagBroken}
-            <div class="polity-flag-frame">
-              <img
-                class="polity-flag"
-                src={selectedFlagUrl}
-                alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
-                loading="lazy"
-                decoding="async"
-                onerror={() => {
-                  flagBroken = true
-                }}
-              />
-            </div>
-          {/if}
-          {#if canEditOwner}
-            <label class="owner">
-              <span class="owner-label">
-                {locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+        <div class="owner">
+          <span class="owner-label">
+            {#if selectedFlagUrl && !flagBroken}
+              <span class="polity-flag-frame">
+                <img
+                  class="polity-flag"
+                  src={selectedFlagUrl}
+                  alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
+                  loading="lazy"
+                  decoding="async"
+                  onerror={() => {
+                    flagBroken = true
+                  }}
+                />
               </span>
-              <select
-                value={selected.stem || ''}
-                disabled={ownerSaving}
-                onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
-                aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
-              >
-                {#if !selected.stem}
-                  <option value="" disabled>
-                    {locale === 'en' ? 'Not assigned' : 'Не назначена'}
-                  </option>
-                {/if}
-                {#each galaxy?.polities || [] as polity}
-                  <option value={polity.stem}>{polityLabel(polity, locale)}</option>
-                {/each}
-              </select>
-              {#if ownerSaving}
-                <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
-              {:else if ownerError}
-                <small class="error">{ownerError}</small>
+            {/if}
+            {locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+          </span>
+          {#if canEditOwner}
+            <select
+              value={selected.stem || ''}
+              disabled={ownerSaving}
+              onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
+              aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+            >
+              {#if !selected.stem}
+                <option value="" disabled>
+                  {locale === 'en' ? 'Not assigned' : 'Не назначена'}
+                </option>
               {/if}
-            </label>
+              {#each galaxy?.polities || [] as polity}
+                <option value={polity.stem}>{polityLabel(polity, locale)}</option>
+              {/each}
+            </select>
+            {#if ownerSaving}
+              <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
+            {:else if ownerError}
+              <small class="error">{ownerError}</small>
+            {/if}
           {:else}
-            <div class="owner owner-readonly">
-              <span class="owner-label">{locale === 'en' ? 'Owner polity' : 'Держава-владелец'}</span>
-              <div class="owner-value">
-                {selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
-              </div>
+            <div class="owner-value">
+              {selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
             </div>
           {/if}
         </div>
@@ -941,21 +936,13 @@
     margin: 0.15rem 0 0.1rem;
   }
 
-  .owner-block {
-    display: flex;
-    align-items: stretch;
-    gap: 0.7rem;
-    margin: 0.75rem 0 0;
-  }
-
   .polity-flag-frame {
-    flex: 0 0 auto;
-    display: grid;
+    display: inline-grid;
     place-items: center;
-    align-self: stretch;
+    flex: 0 0 auto;
     margin: 0;
-    padding: 0.35rem;
-    border-radius: 0.55rem;
+    padding: 0.2rem;
+    border-radius: 0.4rem;
     border: 1px solid rgba(170, 200, 255, 0.28);
     background:
       linear-gradient(180deg, rgba(18, 28, 48, 0.92), rgba(8, 12, 24, 0.88)),
@@ -965,20 +952,13 @@
 
   .polity-flag {
     display: block;
-    width: 3.55rem;
+    width: 1.85rem;
     aspect-ratio: 2 / 3;
     height: auto;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 0.28rem;
-    border: 1px solid rgba(190, 210, 240, 0.25);
-    background: rgba(4, 8, 18, 0.75);
-  }
-
-  .owner-block .owner {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
+    object-fit: contain;
+    object-position: center center;
+    border-radius: 0.2rem;
+    background: transparent;
   }
 
   .owner-label {
@@ -987,7 +967,7 @@
     gap: 0.45rem;
   }
 
-  .owner-readonly .owner-value {
+  .owner-value {
     width: 100%;
     text-transform: none;
     letter-spacing: normal;

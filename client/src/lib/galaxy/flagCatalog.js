@@ -22,7 +22,8 @@ function stemSlug(stem) {
 function publicFlagUrl(stem) {
   const slug = stemSlug(stem)
   if (!slug || !FLAGS_PUBLIC_BASE) return null
-  return `${FLAGS_PUBLIC_BASE}/state_symbols/${slug}_coat_of_arms.png`
+  // Cache-bust after re-uploading transparent coats.
+  return `${FLAGS_PUBLIC_BASE}/state_symbols/${slug}_coat_of_arms.png?v=transparent1`
 }
 
 function notify() {

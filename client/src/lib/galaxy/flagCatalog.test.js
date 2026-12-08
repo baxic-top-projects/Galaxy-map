@@ -20,7 +20,7 @@ describe('flagCatalog', () => {
   test('falls back to public galaxyflags URL when stem is unknown in manifest', () => {
     applyFlagManifest({ flags: [] })
     expect(flagUrlForStem('Efol_Raih')).toBe(
-      'https://storage.yandexcloud.net/galaxyflags/state_symbols/efol_raih_coat_of_arms.png',
+      'https://storage.yandexcloud.net/galaxyflags/state_symbols/efol_raih_coat_of_arms.png?v=transparent1',
     )
   })
 })
