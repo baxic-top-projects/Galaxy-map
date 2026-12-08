@@ -1654,6 +1654,31 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
       }
     })
     callbacks.onLabels?.(labels)
+    callbacks.onZoomInfo?.(zoomInfo())
+  }
+
+  function zoomInfo() {
+    const distance = camera.position.distanceTo(controls.target)
+    return {
+      distance,
+      minDistance: controls.minDistance,
+      maxDistance: controls.maxDistance,
+      zoom: Math.max(0.4, 8 / Math.max(distance, 0.35)),
+    }
+  }
+
+  function setCameraDistance(distance) {
+    const min = controls.minDistance
+    const max = controls.maxDistance
+    if (!(max > min)) return zoomInfo()
+    const next = THREE.MathUtils.clamp(Number(distance), min, max)
+    const offset = camera.position.clone().sub(controls.target)
+    if (offset.lengthSq() < 1e-8) offset.set(0, 1, 0)
+    else offset.normalize()
+    camera.position.copy(controls.target).addScaledVector(offset, next)
+    controls.update()
+    emitLabels()
+    return zoomInfo()
   }
 
   function resize() {
@@ -1730,5 +1755,5 @@ export function createSystemDetailScene(canvas, detail, callbacks = {}) {
   build()
   raf = requestAnimationFrame(frame)
 
-  return { dispose, resize, setStorm, setBodiesPaused }
+  return { dispose, resize, setStorm, setBodiesPaused, getZoomInfo: zoomInfo, setCameraDistance }
 }

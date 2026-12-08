@@ -9,14 +9,17 @@
     storm = null,
     bodiesPaused = false,
     onLabels = undefined,
+    onZoomInfo = undefined,
     onZoomOut = undefined,
     onTravelTo = undefined,
     onSelectPlanet = undefined,
+    zoomCommand = null,
   } = $props()
 
   let canvas = $state(null)
   let api = $state(null)
   let labels = $state([])
+  let appliedZoomCommandSeq = $state(0)
   const starfieldUrl = $derived(mapTexturePath('system_starfield.png', 'v=2'))
 
   $effect(() => {
@@ -28,6 +31,7 @@
     previousApi?.dispose?.()
     api = null
     labels = []
+    appliedZoomCommandSeq = 0
     if (!current) return
 
     tick().then(async () => {
@@ -41,6 +45,7 @@
           labels = nextLabels
           onLabels?.(nextLabels)
         },
+        onZoomInfo,
         onZoomOut,
         onTravelTo,
         onSelectPlanet,
@@ -66,6 +71,13 @@
 
   $effect(() => {
     api?.setBodiesPaused?.(bodiesPaused)
+  })
+
+  $effect(() => {
+    const cmd = zoomCommand
+    if (!api || !cmd || cmd.seq === appliedZoomCommandSeq) return
+    appliedZoomCommandSeq = cmd.seq
+    api.setCameraDistance?.(cmd.distance)
   })
 
   onDestroy(() => {

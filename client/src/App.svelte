@@ -71,6 +71,9 @@
   let focusRequest = $state(null)
   let resetToken = $state(0)
   let zoom = $state(1)
+  let zoomInfo = $state({ distance: 66, minDistance: 4, maxDistance: 110, zoom: 1 })
+  let zoomCommand = $state(null)
+  let zoomCommandSeq = 0
   let stormSnapshot = $state(null)
   let stormStatus = $state('closed')
   let stormSocket = null
@@ -618,6 +621,40 @@
     zoom = nextZoom ?? estimateZoom(8)
   }
 
+  function handleZoomInfo(info) {
+    if (!info) return
+    zoomInfo = {
+      distance: Number(info.distance) || zoomInfo.distance,
+      minDistance: Number(info.minDistance) || zoomInfo.minDistance,
+      maxDistance: Number(info.maxDistance) || zoomInfo.maxDistance,
+      zoom: Number(info.zoom) || zoomInfo.zoom,
+    }
+    if (Number.isFinite(info.zoom)) zoom = info.zoom
+  }
+
+  function requestZoomDistance(distance) {
+    zoomCommandSeq += 1
+    zoomCommand = { seq: zoomCommandSeq, distance }
+  }
+
+  function handleZoomNorm(norm) {
+    const min = zoomInfo.minDistance
+    const max = zoomInfo.maxDistance
+    if (!(max > min)) return
+    const t = Math.min(1, Math.max(0, Number(norm) || 0))
+    // Slider top / high value = zoom in (closer camera).
+    requestZoomDistance(max - t * (max - min))
+  }
+
+  function handleZoomStep(direction) {
+    const min = zoomInfo.minDistance
+    const max = zoomInfo.maxDistance
+    if (!(max > min)) return
+    const span = max - min
+    const step = span * 0.08 * (direction < 0 ? 1 : -1)
+    requestZoomDistance(Math.min(max, Math.max(min, zoomInfo.distance + step)))
+  }
+
   async function handleLogout() {
     try {
       await logoutAccount()
@@ -669,9 +706,11 @@
           {showPoliticalMap}
           {locale}
           ownershipRevision={ownershipRevision}
+          {zoomCommand}
           onSelect={handleSelect}
           onEnterSystem={handleEnterSystem}
           onLabels={handleLabels}
+          onZoomInfo={handleZoomInfo}
           onViewportTiles={handleViewportTiles}
         />
       {/key}
@@ -698,6 +737,8 @@
           {locale}
           storm={selectedStorm}
           {bodiesPaused}
+          {zoomCommand}
+          onZoomInfo={handleZoomInfo}
           onZoomOut={() => {
             mode = 'galaxy'
             selectedPlanet = null
@@ -722,6 +763,7 @@
       {ownerSaving}
       {ownerError}
       {user}
+      {zoomInfo}
       storm={selectedStorm}
       stormCount={stormSnapshot?.storms?.length || 0}
       {stormStatus}
@@ -739,6 +781,8 @@
       onAdmin={() => navigatePath('/admin/roles')}
       onLogout={handleLogout}
       onSearchSelect={handleSearchSelect}
+      onZoomNorm={handleZoomNorm}
+      onZoomStep={handleZoomStep}
       onReset={() => {
         mode = 'galaxy'
         selected = null

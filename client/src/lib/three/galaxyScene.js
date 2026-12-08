@@ -782,8 +782,33 @@ export async function createGalaxyScene(canvas, galaxy, callbacks = {}) {
     return camera.position.distanceTo(controls.target)
   }
 
+  function zoomInfo() {
+    const distance = cameraDistance()
+    return {
+      distance,
+      minDistance: controls.minDistance,
+      maxDistance: controls.maxDistance,
+      zoom: estimateZoom(distance),
+    }
+  }
+
+  function setCameraDistance(distance) {
+    const min = controls.minDistance
+    const max = controls.maxDistance
+    if (!(max > min)) return zoomInfo()
+    const next = THREE.MathUtils.clamp(Number(distance), min, max)
+    const offset = camera.position.clone().sub(controls.target)
+    if (offset.lengthSq() < 1e-8) offset.set(0, -1, 0)
+    else offset.normalize()
+    camera.position.copy(controls.target).addScaledVector(offset, next)
+    controls.update()
+    emitLabels()
+    return zoomInfo()
+  }
+
   function emitLabels() {
-    const zoom = estimateZoom(cameraDistance())
+    const info = zoomInfo()
+    const zoom = info.zoom
     const labels = pickLabels(galaxy.systems, {
       zoom,
       selectedId,
@@ -800,6 +825,7 @@ export async function createGalaxyScene(canvas, galaxy, callbacks = {}) {
       }
     })
     callbacks.onLabels?.(labels, zoom)
+    callbacks.onZoomInfo?.(info)
   }
 
   function projectSystem(system) {
@@ -1188,6 +1214,8 @@ export async function createGalaxyScene(canvas, galaxy, callbacks = {}) {
     setEdges,
     rebuildPoliticalOwnership,
     resetView,
+    getZoomInfo: zoomInfo,
+    setCameraDistance,
     dispose,
   }
 }

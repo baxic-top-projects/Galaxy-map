@@ -9,16 +9,19 @@
     onHover = undefined,
     onEnterSystem = undefined,
     onLabels = undefined,
+    onZoomInfo = undefined,
     onViewportTiles = undefined,
     showPoliticalMap = true,
     locale = 'ru',
     focusRequest = null,
     resetToken = 0,
     ownershipRevision = 0,
+    zoomCommand = null,
   } = $props()
 
   let canvas = $state(null)
   let api = $state(null)
+  let appliedZoomCommandSeq = $state(0)
   let appliedOwnershipRevision = $state(0)
   let appliedSystemCount = $state(untrack(() => galaxy?.systems?.length ?? -1))
   let plateHydrated = $state(
@@ -43,6 +46,7 @@
         onHover,
         onEnterSystem,
         onLabels,
+        onZoomInfo,
         onViewportTiles,
         locale: bootLocale,
       })
@@ -74,6 +78,13 @@
     if (!api || !focusRequest) return
     const system = galaxy.byId.get(focusRequest.id)
     if (system) api.focusSystem(system, { enterSystem: !!focusRequest.enterSystem })
+  })
+
+  $effect(() => {
+    const cmd = zoomCommand
+    if (!api || !cmd || cmd.seq === appliedZoomCommandSeq) return
+    appliedZoomCommandSeq = cmd.seq
+    api.setCameraDistance?.(cmd.distance)
   })
 
   $effect(() => {

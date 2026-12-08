@@ -39,7 +39,19 @@
     onAdmin = undefined,
     onLogout = undefined,
     mode = 'galaxy',
+    zoomInfo = null,
+    onZoomNorm = undefined,
+    onZoomStep = undefined,
   } = $props()
+
+  const zoomNorm = $derived.by(() => {
+    const min = Number(zoomInfo?.minDistance)
+    const max = Number(zoomInfo?.maxDistance)
+    const distance = Number(zoomInfo?.distance)
+    if (!(max > min) || !Number.isFinite(distance)) return 0.35
+    return Math.min(1, Math.max(0, (max - distance) / (max - min)))
+  })
+  const zoomSliderValue = $derived(Math.round(zoomNorm * 1000))
 
   let query = $state('')
   let overviewDismissed = $state(false)
@@ -291,6 +303,39 @@
   </div>
 </header>
 
+<aside class="zoom-strip" aria-label={locale === 'en' ? 'Zoom' : 'Масштаб'}>
+  <button
+    type="button"
+    class="zoom-btn"
+    aria-label={locale === 'en' ? 'Zoom in' : 'Приблизить'}
+    onclick={() => onZoomStep?.(1)}
+  >
+    +
+  </button>
+  <input
+    class="zoom-range"
+    type="range"
+    min="0"
+    max="1000"
+    step="1"
+    value={zoomSliderValue}
+    aria-valuemin="0"
+    aria-valuemax="1000"
+    aria-valuenow={zoomSliderValue}
+    aria-orientation="vertical"
+    aria-label={locale === 'en' ? 'Zoom level' : 'Уровень зума'}
+    oninput={(event) => onZoomNorm?.(Number(event.currentTarget.value) / 1000)}
+  />
+  <button
+    type="button"
+    class="zoom-btn"
+    aria-label={locale === 'en' ? 'Zoom out' : 'Отдалить'}
+    onclick={() => onZoomStep?.(-1)}
+  >
+    −
+  </button>
+</aside>
+
 {#if panelVisible}
 <aside
   class="panel"
@@ -406,73 +451,72 @@
           : 'Клик по пустому месту или «К системе» возвращает к карточке системы.'}
       </p>
     {:else}
-      <div class="polity-row">
-        {#if selectedFlagUrl && !flagBroken}
-          <img
-            class="polity-flag"
-            src={selectedFlagUrl}
-            alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
-            loading="lazy"
-            decoding="async"
-            onerror={() => {
-              flagBroken = true
-            }}
-          />
+      <p class="meta polity-meta">
+        {#if selected.kind !== 'junction' && systemSignature(selected)}
+          {systemSignature(selected)}
         {/if}
-        <p class="meta">
-          {#if selected.kind !== 'junction' && systemSignature(selected)}
-            {systemSignature(selected)}
-          {/if}
-          {#if selectedPolity}
-            {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{polityLabel(selectedPolity, locale)}
-          {:else if selected.stem}
-            {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{selected.stem}
-          {/if}
-        </p>
-      </div>
+        {#if selectedPolity}
+          {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{polityLabel(selectedPolity, locale)}
+        {:else if selected.stem}
+          {selected.kind !== 'junction' && systemSignature(selected) ? ' · ' : ''}{selected.stem}
+        {/if}
+      </p>
       {#if mode === 'galaxy'}
         <button type="button" class="primary enter-system" onclick={enterSelectedSystem}>
           {locale === 'en' ? 'Enter system' : 'Войти в систему'}
         </button>
       {/if}
-      {#if canEditOwner}
-        <label class="owner">
-          <span class="owner-label">
-            {#if selectedFlagUrl && !flagBroken}
+      {#if canEditOwner || selected?.stem}
+        <div class="owner-block">
+          {#if selectedFlagUrl && !flagBroken}
+            <div class="polity-flag-frame">
               <img
-                class="polity-flag polity-flag-inline"
+                class="polity-flag"
                 src={selectedFlagUrl}
-                alt=""
+                alt={selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
                 loading="lazy"
                 decoding="async"
                 onerror={() => {
                   flagBroken = true
                 }}
               />
-            {/if}
-            {locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
-          </span>
-          <select
-            value={selected.stem || ''}
-            disabled={ownerSaving}
-            onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
-            aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
-          >
-            {#if !selected.stem}
-              <option value="" disabled>
-                {locale === 'en' ? 'Not assigned' : 'Не назначена'}
-              </option>
-            {/if}
-            {#each galaxy?.polities || [] as polity}
-              <option value={polity.stem}>{polityLabel(polity, locale)}</option>
-            {/each}
-          </select>
-          {#if ownerSaving}
-            <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
-          {:else if ownerError}
-            <small class="error">{ownerError}</small>
+            </div>
           {/if}
-        </label>
+          {#if canEditOwner}
+            <label class="owner">
+              <span class="owner-label">
+                {locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+              </span>
+              <select
+                value={selected.stem || ''}
+                disabled={ownerSaving}
+                onchange={(event) => onOwnerChange?.(selected, event.currentTarget.value)}
+                aria-label={locale === 'en' ? 'Owner polity' : 'Держава-владелец'}
+              >
+                {#if !selected.stem}
+                  <option value="" disabled>
+                    {locale === 'en' ? 'Not assigned' : 'Не назначена'}
+                  </option>
+                {/if}
+                {#each galaxy?.polities || [] as polity}
+                  <option value={polity.stem}>{polityLabel(polity, locale)}</option>
+                {/each}
+              </select>
+              {#if ownerSaving}
+                <small>{locale === 'en' ? 'Saving…' : 'Сохранение…'}</small>
+              {:else if ownerError}
+                <small class="error">{ownerError}</small>
+              {/if}
+            </label>
+          {:else}
+            <div class="owner owner-readonly">
+              <span class="owner-label">{locale === 'en' ? 'Owner polity' : 'Держава-владелец'}</span>
+              <div class="owner-value">
+                {selectedPolity ? polityLabel(selectedPolity, locale) : selected.stem}
+              </div>
+            </div>
+          {/if}
+        </div>
       {/if}
       {#if detail}
         <dl>
@@ -665,7 +709,8 @@
 
 <style>
   .hud-top,
-  .panel {
+  .panel,
+  .zoom-strip {
     position: absolute;
     z-index: 5;
     color: #e8eef8;
@@ -683,6 +728,58 @@
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+
+  .zoom-strip {
+    top: 50%;
+    left: 0.85rem;
+    z-index: 18;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(6, 10, 22, 0.72);
+    border: 1px solid rgba(170, 200, 255, 0.22);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+  }
+
+  .zoom-btn {
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(170, 200, 255, 0.28);
+    background: rgba(8, 14, 28, 0.92);
+    color: #d7e4ff;
+    font-size: 1.05rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zoom-btn:hover {
+    border-color: rgba(190, 220, 255, 0.6);
+    color: #fff;
+  }
+
+  .zoom-range {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+    width: 1.1rem;
+    height: min(38vh, 16rem);
+    padding: 0;
+    margin: 0;
+    accent-color: #7eb6ff;
+    cursor: pointer;
+    background: transparent;
   }
 
   .brand,
@@ -840,27 +937,48 @@
     margin: 0.55rem 0 0.15rem;
   }
 
-  .polity-row {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
+  .polity-meta {
     margin: 0.15rem 0 0.1rem;
   }
 
-  .polity-flag {
-    flex: 0 0 auto;
-    width: 3.1rem;
-    height: 3.1rem;
-    object-fit: contain;
-    border-radius: 0.4rem;
-    background: rgba(6, 10, 22, 0.55);
-    border: 1px solid rgba(170, 200, 255, 0.22);
+  .owner-block {
+    display: flex;
+    align-items: stretch;
+    gap: 0.7rem;
+    margin: 0.75rem 0 0;
   }
 
-  .polity-flag-inline {
-    width: 1.35rem;
-    height: 1.35rem;
-    border-radius: 0.25rem;
+  .polity-flag-frame {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    margin: 0;
+    padding: 0.35rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(170, 200, 255, 0.28);
+    background:
+      linear-gradient(180deg, rgba(18, 28, 48, 0.92), rgba(8, 12, 24, 0.88)),
+      rgba(6, 10, 22, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .polity-flag {
+    display: block;
+    width: 3.55rem;
+    aspect-ratio: 2 / 3;
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0.28rem;
+    border: 1px solid rgba(190, 210, 240, 0.25);
+    background: rgba(4, 8, 18, 0.75);
+  }
+
+  .owner-block .owner {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
   }
 
   .owner-label {
@@ -869,9 +987,15 @@
     gap: 0.45rem;
   }
 
-  .polity-row .meta {
-    margin: 0;
-    min-width: 0;
+  .owner-readonly .owner-value {
+    width: 100%;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #e8eef8;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1px solid rgba(170, 200, 255, 0.22);
+    background: rgba(8, 14, 28, 0.72);
   }
 
   .panel-head h2 {
@@ -1011,6 +1135,21 @@
   @media (max-width: 820px) {
     .hud-top {
       z-index: 20;
+    }
+
+    .zoom-strip {
+      left: 0.45rem;
+      padding: 0.35rem 0.25rem;
+      gap: 0.35rem;
+    }
+
+    .zoom-range {
+      height: min(30vh, 11rem);
+    }
+
+    .zoom-btn {
+      width: 1.5rem;
+      height: 1.5rem;
     }
 
     .panel {
