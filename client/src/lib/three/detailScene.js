@@ -690,10 +690,14 @@ async function prefetchBodyAsset(kind, typeKey) {
 function collectBodies(detail) {
   const bodies = []
   for (const world of detail.worlds || []) {
+    const destroyed = Boolean(world.destroyed)
     bodies.push({
       id: `world:${world.token || world.nameEn}`,
       kind: 'world',
-      inhabited: true,
+      inhabited: destroyed ? false : world.inhabited !== false,
+      destroyed,
+      destroyedYear: world.destroyedYear || null,
+      destroyedCause: world.destroyedCause || null,
       token: world.token || '',
       nameEn: world.nameEn,
       nameRu: world.nameRu,

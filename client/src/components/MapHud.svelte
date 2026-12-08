@@ -5,6 +5,7 @@
     getFlagCatalogRevision,
     subscribeFlagCatalog,
   } from '../lib/galaxy/flagCatalog.js'
+  import { isDestroyedWorld } from '../lib/galaxy/destroyedWorlds.js'
   import { polityLabel, systemLabel, systemSignature } from '../lib/galaxy/loadGalaxy.js'
   import { createPanelDrag, loadPanelPos } from '../lib/ui/panelDrag.js'
   import UserMenu from './UserMenu.svelte'
@@ -89,9 +90,21 @@
     void flagRevision
     return flagUrlForStem(selected?.stem)
   })
+  const selectedPlanetDestroyed = $derived(
+    Boolean(
+      selectedPlanet?.destroyed ||
+        isDestroyedWorld(selectedPlanet, selected?.stem || detail?.stem),
+    ),
+  )
   const canEditOwner = $derived(
     user?.role === 'ADMIN' && !!selected && selected.kind !== 'well',
   )
+
+  function worldDestroyed(world) {
+    return Boolean(
+      world?.destroyed || isDestroyedWorld(world, selected?.stem || detail?.stem),
+    )
+  }
   const panelVisible = $derived(selected ? !detailDismissed : !overviewDismissed)
   const panelTransform = $derived(
     narrowViewport && !selected
@@ -389,6 +402,8 @@
       <p class="meta">
         {#if selectedPlanet.kind === 'satellite'}
           {locale === 'en' ? 'Natural satellite' : 'Естественный спутник'}
+        {:else if selectedPlanetDestroyed}
+          {locale === 'en' ? 'Destroyed world' : 'Уничтоженный мир'}
         {:else if selectedPlanet.inhabited}
           {locale === 'en' ? 'Inhabited world' : 'Обитаемый мир'}
         {:else}
@@ -419,12 +434,29 @@
         {/if}
         <div>
           <dt>{locale === 'en' ? 'Status' : 'Статус'}</dt>
-          <dd>
-            {selectedPlanet.inhabited
-              ? (locale === 'en' ? 'Inhabited' : 'Обитаема')
-              : (locale === 'en' ? 'Uninhabited' : 'Необитаема')}
+          <dd class:destroyed={selectedPlanetDestroyed}>
+            {#if selectedPlanetDestroyed}
+              {locale === 'en' ? 'Destroyed' : 'Уничтожен'}
+              {#if selectedPlanet.destroyedYear}
+                · {selectedPlanet.destroyedYear} A.T.R.
+              {/if}
+            {:else if selectedPlanet.inhabited}
+              {locale === 'en' ? 'Inhabited' : 'Обитаема'}
+            {:else}
+              {locale === 'en' ? 'Uninhabited' : 'Необитаема'}
+            {/if}
           </dd>
         </div>
+        {#if selectedPlanetDestroyed}
+          <div>
+            <dt>{locale === 'en' ? 'Cause' : 'Причина'}</dt>
+            <dd>
+              {locale === 'en'
+                ? 'Miradin Planet-Killer Battery (Void beam via portal)'
+                : 'Батарея планетарного луча Мирадина (луч из Воида через портал)'}
+            </dd>
+          </div>
+        {/if}
       </dl>
       {#if selectedPlanet.satellites?.length}
         <h3>{locale === 'en' ? 'Natural satellites' : 'Естественные спутники'}</h3>
@@ -577,11 +609,15 @@
                 <button
                   type="button"
                   class="world-link"
+                  class:destroyed={worldDestroyed(world)}
                   onclick={() =>
                     onSelectPlanet?.({
                       id: `world:${world.token || world.nameEn}`,
                       kind: 'world',
-                      inhabited: true,
+                      inhabited: !worldDestroyed(world),
+                      destroyed: worldDestroyed(world),
+                      destroyedYear: world.destroyedYear || null,
+                      destroyedCause: world.destroyedCause || null,
                       token: world.token || '',
                       nameEn: world.nameEn,
                       nameRu: world.nameRu,
@@ -592,7 +628,11 @@
                     })}
                 >
                   <strong>{locale === 'en' ? world.nameEn : world.nameRu}</strong>
-                  <span>{world.planetType}</span>
+                  <span>
+                    {worldDestroyed(world)
+                      ? (locale === 'en' ? 'Destroyed' : 'Уничтожен')
+                      : world.planetType}
+                  </span>
                 </button>
               </li>
             {/each}
@@ -1110,6 +1150,18 @@
   .world-link:hover strong {
     color: #d7ecff;
     text-decoration: underline;
+  }
+
+  .world-link.destroyed strong,
+  .world-link.destroyed span,
+  dd.destroyed {
+    color: #ffb0b0;
+  }
+
+  .world-link.destroyed span {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78em;
   }
 
   .back-system {

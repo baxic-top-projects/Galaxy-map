@@ -281,6 +281,11 @@ def _enrich_world(stem: str, world: dict) -> dict:
     world["planetType"] = planet_type
     world["planetTypeKey"] = _type_key(planet_type, PLANET_TYPE_KEYS, "continental")
     world["role"] = role.group(1).strip() if role else ""
+    role_text = world["role"].lower()
+    world["destroyed"] = "destroyed" in role_text
+    if world["destroyed"]:
+        # Keep token in named worlds list, but mark as uninhabitable remnant.
+        world["inhabited"] = False
     satellites = []
     sat_block = text.split("## Natural satellites", 1)
     world["_satellitesRecorded"] = len(sat_block) > 1

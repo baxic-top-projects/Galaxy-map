@@ -31,6 +31,7 @@
   import { applyAssetManifest, mapTexturePath } from './lib/galaxy/modelCatalog.js'
   import { fetchFlagManifest } from './lib/galaxy/flagsApi.js'
   import { applyFlagManifest } from './lib/galaxy/flagCatalog.js'
+  import { annotateDestroyedWorlds } from './lib/galaxy/destroyedWorlds.js'
   import { fetchHymnManifest } from './lib/galaxy/hymnsApi.js'
   import { applyHymnManifest } from './lib/galaxy/hymnCatalog.js'
   import {
@@ -495,11 +496,14 @@
     loadSystemDetail(current)
       .then((data) => {
         if (!cancelled) {
-          detail = {
-            ...data,
-            canonicalStem: data.stem,
-            stem: current.stem,
-          }
+          detail = annotateDestroyedWorlds(
+            {
+              ...data,
+              canonicalStem: data.stem,
+              stem: current.stem,
+            },
+            current.stem,
+          )
         }
       })
       .catch(() => {
@@ -566,7 +570,15 @@
   }
 
   function handleSelectPlanet(planet) {
-    selectedPlanet = planet
+    if (!planet) {
+      selectedPlanet = null
+      return
+    }
+    const annotated = annotateDestroyedWorlds(
+      { stem: selected?.stem || detail?.stem, worlds: [planet] },
+      selected?.stem || detail?.stem,
+    ).worlds?.[0]
+    selectedPlanet = annotated || planet
   }
 
   async function handleSearchSelect(entry) {
