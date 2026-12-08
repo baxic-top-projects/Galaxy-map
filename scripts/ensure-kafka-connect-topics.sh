@@ -2,7 +2,9 @@
 set -euo pipefail
 
 namespace=${KAFKA_NAMESPACE:-galaxy-map}
-bootstrap=${KAFKA_BOOTSTRAP_SERVERS:-kafka:9092}
+# Commands are exec'd inside the broker pod, so bootstrap over loopback rather
+# than depending on the cluster DNS name being resolvable at this moment.
+bootstrap=${KAFKA_BOOTSTRAP_SERVERS:-localhost:9092}
 
 kube=(k3s kubectl --kubeconfig "${KUBECONFIG:-$HOME/.kube/config}")
 if ! command -v k3s >/dev/null 2>&1; then
@@ -26,24 +28,33 @@ kafka_pod=$(
 "${kube[@]}" wait -n "$namespace" \
   --for=condition=Ready "pod/$kafka_pod" --timeout=5m
 
-# A freshly rolled-out broker can be Ready before its Service name resolves
-# in cluster DNS, so wait until the bootstrap address actually answers.
+# A freshly rolled-out broker can be Ready before its advertised Service name
+# resolves reliably in cluster DNS, so retry every admin command.
 attempts=${KAFKA_BOOTSTRAP_ATTEMPTS:-40}
 delay=${KAFKA_BOOTSTRAP_RETRY_DELAY:-5}
-for ((attempt = 1; ; attempt++)); do
-  if "${kube[@]}" exec -n "$namespace" "$kafka_pod" -- \
-    /opt/kafka/bin/kafka-topics.sh \
-    --bootstrap-server "$bootstrap" \
-    --list >/dev/null 2>&1; then
-    break
-  fi
-  if ((attempt >= attempts)); then
-    echo "Kafka bootstrap $bootstrap not reachable from $kafka_pod after $attempts attempts" >&2
-    exit 1
-  fi
-  echo "Waiting for Kafka bootstrap $bootstrap (attempt $attempt/$attempts)..." >&2
-  sleep "$delay"
-done
+
+kafka_exec() {
+  local description=$1 output attempt
+  shift
+  for ((attempt = 1; ; attempt++)); do
+    if output=$("${kube[@]}" exec -n "$namespace" "$kafka_pod" -- "$@" 2>&1); then
+      [[ -z "$output" ]] || printf '%s\n' "$output"
+      return 0
+    fi
+    if ((attempt >= attempts)); then
+      printf '%s\n' "$output" >&2
+      echo "Kafka $description failed on $kafka_pod via $bootstrap after $attempts attempts" >&2
+      return 1
+    fi
+    echo "Retrying Kafka $description (attempt $attempt/$attempts)..." >&2
+    sleep "$delay"
+  done
+}
+
+kafka_exec "bootstrap check" \
+  /opt/kafka/bin/kafka-topics.sh \
+  --bootstrap-server "$bootstrap" \
+  --list >/dev/null
 
 topics=(
   _galaxy_connect_offsets
@@ -51,7 +62,7 @@ topics=(
   _galaxy_connect_status
 )
 for topic in "${topics[@]}"; do
-  "${kube[@]}" exec -n "$namespace" "$kafka_pod" -- \
+  kafka_exec "create topic $topic" \
     /opt/kafka/bin/kafka-topics.sh \
     --bootstrap-server "$bootstrap" \
     --create --if-not-exists \
@@ -61,7 +72,7 @@ for topic in "${topics[@]}"; do
     --config cleanup.policy=compact
 
   # Existing topics may have been auto-created with cleanup.policy=delete.
-  "${kube[@]}" exec -n "$namespace" "$kafka_pod" -- \
+  kafka_exec "configure topic $topic" \
     /opt/kafka/bin/kafka-configs.sh \
     --bootstrap-server "$bootstrap" \
     --alter \
