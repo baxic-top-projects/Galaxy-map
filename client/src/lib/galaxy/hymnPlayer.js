@@ -90,14 +90,21 @@ export function playHymnForStem(stem) {
   if (!url) return
 
   const el = ensureAudio()
-  if (el.src !== url) {
-    el.src = url
+  // Force a fresh load when switching polities or retrying the same stem.
+  el.pause()
+  if (el.getAttribute('src') !== url) {
+    el.setAttribute('src', url)
+    el.load()
   }
-  el.currentTime = 0
-  const playPromise = el.play()
-  if (playPromise?.catch) {
-    playPromise.catch(() => {
-      // Autoplay may be blocked until a user gesture; click already counts.
-    })
+  const start = () => {
+    el.currentTime = 0
+    const playPromise = el.play()
+    if (playPromise?.catch) {
+      playPromise.catch(() => {
+        // Autoplay may be blocked until a user gesture; map click already counts.
+      })
+    }
   }
+  if (el.readyState >= 2) start()
+  else el.addEventListener('canplay', start, { once: true })
 }
