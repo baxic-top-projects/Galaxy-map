@@ -7,6 +7,8 @@
  * - Token is the compact English name without spaces
  *   (CorvuthAltair ↔ "Corvuth Altair") and is always searchable.
  * - Deduplicate by id+kind+token, keep the best score.
+ * - Exact name/token hits are never truncated by the soft limit
+ *   (so every same-named world stays visible in the dropdown).
  *
  * @param {Array<{ id?: string, nameEn: string, nameRu: string, token: string, kind: string, stem: string|null }>} entries
  * @param {string} query
@@ -19,7 +21,7 @@ export function filterSearch(entries, query, options = {}) {
   const needle = normalize(query)
   if (!needle) return []
 
-  /** @type {Map<string, { entry: any, score: number, label: string }>} */
+  /** @type {Map<string, { entry: any, score: number, label: string, exact: boolean }>} */
   const bestByKey = new Map()
 
   for (const entry of entries) {
@@ -42,6 +44,7 @@ export function filterSearch(entries, query, options = {}) {
 
     let score = -1
     let matchedLabel = primary || secondary || token
+    let exact = false
     for (const { text, tier } of fields) {
       const hit = fieldScore(text, needle)
       if (hit < 0) continue
@@ -49,6 +52,7 @@ export function filterSearch(entries, query, options = {}) {
       if (score < 0 || ranked < score) {
         score = ranked
         matchedLabel = text
+        exact = hit === 0
       }
     }
     if (score < 0) continue
@@ -56,19 +60,23 @@ export function filterSearch(entries, query, options = {}) {
     const key = `${entry.id || ''}::${entry.kind || ''}::${entry.token || ''}`
     const prev = bestByKey.get(key)
     if (!prev || score < prev.score) {
-      bestByKey.set(key, { entry, score, label: matchedLabel })
+      bestByKey.set(key, { entry, score, label: matchedLabel, exact })
     }
   }
 
-  return Array.from(bestByKey.values())
-    .sort(
-      (a, b) =>
-        a.score - b.score ||
-        a.label.localeCompare(b.label, locale === 'ru' ? 'ru' : 'en') ||
-        (a.entry.token || '').localeCompare(b.entry.token || ''),
-    )
-    .slice(0, limit)
-    .map((item) => item.entry)
+  const ranked = Array.from(bestByKey.values()).sort(
+    (a, b) =>
+      Number(b.exact) - Number(a.exact) ||
+      a.score - b.score ||
+      a.label.localeCompare(b.label, locale === 'ru' ? 'ru' : 'en') ||
+      (a.entry.token || '').localeCompare(b.entry.token || '') ||
+      (a.entry.id || '').localeCompare(b.entry.id || ''),
+  )
+
+  const exactHits = ranked.filter((item) => item.exact)
+  const softHits = ranked.filter((item) => !item.exact)
+  const softBudget = Math.max(0, limit - exactHits.length)
+  return [...exactHits, ...softHits.slice(0, softBudget)].map((item) => item.entry)
 }
 
 function normalize(value) {
@@ -85,4 +93,3 @@ function fieldScore(field, needle) {
   if (field.includes(needle)) return 2
   return -1
 }
-

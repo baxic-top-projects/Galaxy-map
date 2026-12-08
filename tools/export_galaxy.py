@@ -165,7 +165,19 @@ def _star_path(stem: str | None, token: str, kind: str) -> Path | None:
         return CANON / "UNIVERSE" / "GALAXY" / "BLACK_HOLES" / "EN" / stem / f"{token}.md"
     if kind == "junction":
         return CANON / "UNIVERSE" / "GALAXY" / "JUNCTIONS" / "EN" / stem / f"{token}.md"
-    return CANON / "UNIVERSE" / "GALAXY" / "STARS" / "EN" / stem / "stars" / f"{token}.md"
+    stars_dir = CANON / "UNIVERSE" / "GALAXY" / "STARS" / "EN" / stem / "stars"
+    exact = stars_dir / f"{token}.md"
+    if exact.is_file():
+        return exact
+    # Uniquified lore files are Tokenluel / Tokenmyel while map ids stay bare.
+    for suffix in ("luel", "myel", "luis", "soum", "neel", "riis"):
+        candidate = stars_dir / f"{token}{suffix}.md"
+        if candidate.is_file():
+            return candidate
+    matches = sorted(stars_dir.glob(f"{token}*.md"))
+    if len(matches) == 1:
+        return matches[0]
+    return exact
 
 
 def _world_path(stem: str, token: str) -> Path:

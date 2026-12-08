@@ -499,6 +499,7 @@
           detail = annotateDestroyedWorlds(
             {
               ...data,
+              token: data.token || current.token,
               canonicalStem: data.stem,
               stem: current.stem,
             },
@@ -575,7 +576,11 @@
       return
     }
     const annotated = annotateDestroyedWorlds(
-      { stem: selected?.stem || detail?.stem, worlds: [planet] },
+      {
+        stem: selected?.stem || detail?.stem,
+        token: selected?.token || detail?.token,
+        worlds: [planet],
+      },
       selected?.stem || detail?.stem,
     ).worlds?.[0]
     selectedPlanet = annotated || planet
@@ -587,7 +592,10 @@
     selected = system
     selectedPlanet = null
     ownerError = ''
-    focusRequest = { id: system.id, enterSystem: true }
+    // Enter system mode directly. Do not leave focusRequest.enterSystem=true —
+    // GalaxyScene unmounts while mode==='system', and remounting on "back to
+    // galaxy" would re-fire enterSystem and bounce the user back into the system.
+    focusRequest = null
     mode = 'system'
     playPolityHymn(system)
   }
@@ -786,6 +794,7 @@
             mode = 'galaxy'
             selectedPlanet = null
             bodiesPaused = false
+            focusRequest = null
             resetToken += 1
           }}
           onTravelTo={handleEnterSystem}
@@ -851,6 +860,8 @@
         mode = 'galaxy'
         selectedPlanet = null
         bodiesPaused = false
+        focusRequest = null
+        resetToken += 1
       }}
     />
   </main>

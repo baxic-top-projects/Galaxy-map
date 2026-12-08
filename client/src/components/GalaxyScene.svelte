@@ -74,8 +74,12 @@
     api = null
   })
 
+  let appliedFocusKey = $state(null)
   $effect(() => {
     if (!api || !focusRequest) return
+    const key = `${focusRequest.id}:${focusRequest.enterSystem ? 1 : 0}:${focusRequest.seq ?? 0}`
+    if (key === appliedFocusKey) return
+    appliedFocusKey = key
     const system = galaxy.byId.get(focusRequest.id)
     if (system) api.focusSystem(system, { enterSystem: !!focusRequest.enterSystem })
   })

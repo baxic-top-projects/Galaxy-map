@@ -6,25 +6,39 @@ import {
 } from './destroyedWorlds.js'
 
 describe('destroyedWorlds', () => {
-  test('marks open Cold War Void-beam worlds for Koty/Zergs', () => {
-    expect(isDestroyedWorld({ token: 'UlnCrown' }, 'Koty')).toBe(true)
-    expect(isDestroyedWorld({ token: 'AshKiln' }, 'Zergs')).toBe(true)
-    expect(destroyedWorldEntry({ token: 'NarForge' }, 'Koty')?.year).toBe(5625)
+  test('marks API-hosted Void-beam worlds on Koty/Zergs systems', () => {
+    expect(
+      isDestroyedWorld({ id: 'Koty:Radiuth', token: 'IskHaven' }, 'Koty'),
+    ).toBe(true)
+    expect(
+      isDestroyedWorld({ id: 'Zergs:Vesperael', token: 'MirCrown' }, 'Zergs'),
+    ).toBe(true)
+    expect(destroyedWorldEntry({ id: 'Koty:Caldune', token: 'NarForge' })?.year).toBe(
+      5625,
+    )
   })
 
-  test('does not mark reused tokens under other polities', () => {
-    expect(isDestroyedWorld({ token: 'AshKiln' }, 'Miradin_Empire')).toBe(false)
-    expect(isDestroyedWorld({ token: 'BorHollow' }, 'Efol_Raih')).toBe(false)
-    expect(isDestroyedWorld({ token: 'RavHollow' }, 'Koty')).toBe(false)
+  test('does not mark old lore tokens or wrong hosts', () => {
+    expect(isDestroyedWorld({ id: 'Koty:Radiuth', token: 'UlnCrown' }, 'Koty')).toBe(
+      false,
+    )
+    expect(isDestroyedWorld({ id: 'Koty:Noxaros', token: 'IskHaven' }, 'Koty')).toBe(
+      false,
+    )
+    expect(
+      isDestroyedWorld({ id: 'Zergs:Daeloth', token: 'AshKiln' }, 'Zergs'),
+    ).toBe(false)
+    expect(isDestroyedWorld({ token: 'MirCrown' }, 'Miradin_Empire')).toBe(false)
   })
 
-  test('annotates system detail worlds', () => {
+  test('annotates system detail by host token', () => {
     const detail = annotateDestroyedWorlds(
       {
         stem: 'Koty',
+        token: 'Radiuth',
         worlds: [
-          { token: 'UlnCrown', nameEn: 'UlnCrown', nameRu: 'УлнКраун', inhabited: true },
-          { token: 'OtherWorld', nameEn: 'OtherWorld', inhabited: true },
+          { token: 'IskHaven', nameEn: 'IskHaven', nameRu: 'ИскХейвен', inhabited: true },
+          { token: 'DraWatch', nameEn: 'DraWatch', inhabited: true },
         ],
       },
       'Koty',

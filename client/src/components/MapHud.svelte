@@ -66,10 +66,33 @@
   let results = $derived(
     filterSearch(galaxy?.search || [], query, {
       locale,
-      limit: 12,
+      // Soft cap for fuzzy hits; every exact same-name world is kept.
+      limit: 40,
       stem: polityFilter || null,
     }),
   )
+
+  function searchEntryMeta(entry) {
+    const kindLabel =
+      entry.kind === 'world'
+        ? locale === 'en'
+          ? 'world'
+          : 'мир'
+        : locale === 'en'
+          ? 'system'
+          : 'система'
+    const polity = entry.stem ? galaxy?.polityByStem?.get(entry.stem) : null
+    const polityName = polity
+      ? polityLabel(polity, locale)
+      : entry.stem || ''
+    const host = String(entry.id || '').includes(':')
+      ? String(entry.id).split(':').slice(1).join(':')
+      : ''
+    const destroyed =
+      entry.kind === 'world' &&
+      isDestroyedWorld(entry, entry.stem || null, host || null)
+    return { kindLabel, polityName, host, destroyed }
+  }
 
   let flagRevision = $state(getFlagCatalogRevision())
   let flagBroken = $state(false)
@@ -93,7 +116,11 @@
   const selectedPlanetDestroyed = $derived(
     Boolean(
       selectedPlanet?.destroyed ||
-        isDestroyedWorld(selectedPlanet, selected?.stem || detail?.stem),
+        isDestroyedWorld(
+          selectedPlanet,
+          selected?.stem || detail?.stem,
+          selected?.token || detail?.token || null,
+        ),
     ),
   )
   const canEditOwner = $derived(
@@ -102,7 +129,12 @@
 
   function worldDestroyed(world) {
     return Boolean(
-      world?.destroyed || isDestroyedWorld(world, selected?.stem || detail?.stem),
+      world?.destroyed ||
+        isDestroyedWorld(
+          world,
+          selected?.stem || detail?.stem,
+          selected?.token || detail?.token || null,
+        ),
     )
   }
   const panelVisible = $derived(selected ? !detailDismissed : !overviewDismissed)
@@ -244,10 +276,26 @@
       {#if results.length}
         <ul class="results">
           {#each results as entry}
+            {@const meta = searchEntryMeta(entry)}
             <li>
-              <button type="button" onclick={() => onSearchSelect?.(entry)}>
+              <button
+                type="button"
+                class:destroyed={meta.destroyed}
+                onclick={() => onSearchSelect?.(entry)}
+              >
                 <strong>{locale === 'en' ? entry.nameEn : entry.nameRu}</strong>
-                <span>{entry.kind === 'world' ? (locale === 'en' ? 'world' : 'мир') : (locale === 'en' ? 'system' : 'система')}</span>
+                <span>
+                  {meta.kindLabel}
+                  {#if meta.destroyed}
+                    · {locale === 'en' ? 'destroyed' : 'уничтожен'}
+                  {/if}
+                  {#if meta.polityName}
+                    · {meta.polityName}
+                  {/if}
+                  {#if meta.host}
+                    · {meta.host}
+                  {/if}
+                </span>
               </button>
             </li>
           {/each}
@@ -1154,6 +1202,8 @@
 
   .world-link.destroyed strong,
   .world-link.destroyed span,
+  .results button.destroyed strong,
+  .results button.destroyed span,
   dd.destroyed {
     color: #ffb0b0;
   }

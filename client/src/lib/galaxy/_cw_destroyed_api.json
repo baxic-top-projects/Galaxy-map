@@ -1,0 +1,83 @@
+[
+  {
+    "token": "IskHaven",
+    "stem": "Koty",
+    "systemToken": "Radiuth",
+    "year": 5500,
+    "nameEn": "IskHaven",
+    "nameRu": "ИскХейвен",
+    "replaced": "UlnCrown"
+  },
+  {
+    "token": "YorDelta",
+    "stem": "Koty",
+    "systemToken": "Saphune",
+    "year": 5680,
+    "nameEn": "YorDelta",
+    "nameRu": "ЙорДельта",
+    "replaced": "DorHollow"
+  },
+  {
+    "token": "XanRidge",
+    "stem": "Koty",
+    "systemToken": "Tyror",
+    "year": 5955,
+    "nameEn": "XanRidge",
+    "nameRu": "КсанРидж",
+    "replaced": "WyrRidge"
+  },
+  {
+    "token": "MirCrown",
+    "stem": "Zergs",
+    "systemToken": "Vesperael",
+    "year": 5875,
+    "nameEn": "MirCrown",
+    "nameRu": "МирКраун",
+    "replaced": "AshKiln"
+  },
+  {
+    "token": "ArWatch",
+    "stem": "Zergs",
+    "systemToken": "Vesperiel",
+    "year": 5700,
+    "nameEn": "ArWatch",
+    "nameRu": "АрВотч",
+    "replaced": "BorHollow"
+  },
+  {
+    "token": "LorForge",
+    "stem": "Zergs",
+    "systemToken": "Xelium",
+    "year": 5800,
+    "nameEn": "LorForge",
+    "nameRu": "ЛорФордж",
+    "replaced": "RavHollow"
+  },
+  {
+    "token": "HalHollow",
+    "stem": "Koty",
+    "systemToken": "Umbess",
+    "year": 5560,
+    "nameEn": "HalHollow",
+    "nameRu": "ХалХоллоу",
+    "replaced": null
+  },
+  {
+    "token": "NarForge",
+    "stem": "Koty",
+    "systemToken": "Caldune",
+    "year": 5625,
+    "nameEn": "NarForge",
+    "nameRu": "НарФордж",
+    "replaced": null
+  },
+  {
+    "token": "TorForge",
+    "stem": "Koty",
+    "systemToken": "Daelyx",
+    "year": 5920,
+    "nameEn": "TorForge",
+    "nameRu": "ТорФордж",
+    "replaced": null
+  }
+]

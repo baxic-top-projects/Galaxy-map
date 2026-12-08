@@ -1,25 +1,26 @@
 /**
  * Worlds erased by Miradin Planet-Killer Battery (Void → portal beam).
- * Tokens like AshKiln / BorHollow / RavHollow are reused across polities —
- * match by polity stem when listed.
+ * Tokens are the inhabited worlds that exist on live API systems with
+ * stem Koty/Zergs (map id `Polity:systemToken`).
  */
 
-/** @typedef {{ token: string, stem: string, year: number, nameEn: string, nameRu: string, cause?: string }} DestroyedWorld */
+/** @typedef {{ token: string, stem: string, systemToken: string, year: number, nameEn: string, nameRu: string, cause?: string }} DestroyedWorld */
 
 /** @type {DestroyedWorld[]} */
 export const VOID_BEAM_DESTROYED_WORLDS = [
-  // Open Cold War narrative (STORIES)
   {
-    token: 'UlnCrown',
+    token: 'IskHaven',
     stem: 'Koty',
+    systemToken: 'Radiuth',
     year: 5500,
-    nameEn: 'UlnCrown',
-    nameRu: 'УлнКраун',
+    nameEn: 'IskHaven',
+    nameRu: 'ИскХейвен',
     cause: 'void_beam',
   },
   {
     token: 'HalHollow',
     stem: 'Koty',
+    systemToken: 'Umbess',
     year: 5560,
     nameEn: 'HalHollow',
     nameRu: 'ХалХоллоу',
@@ -28,74 +29,64 @@ export const VOID_BEAM_DESTROYED_WORLDS = [
   {
     token: 'NarForge',
     stem: 'Koty',
+    systemToken: 'Caldune',
     year: 5625,
     nameEn: 'NarForge',
     nameRu: 'НарФордж',
     cause: 'void_beam',
   },
   {
-    token: 'AshKiln',
+    token: 'YorDelta',
+    stem: 'Koty',
+    systemToken: 'Saphune',
+    year: 5680,
+    nameEn: 'YorDelta',
+    nameRu: 'ЙорДельта',
+    cause: 'void_beam',
+  },
+  {
+    token: 'ArWatch',
     stem: 'Zergs',
+    systemToken: 'Vesperiel',
+    year: 5700,
+    nameEn: 'ArWatch',
+    nameRu: 'АрВотч',
+    cause: 'void_beam',
+  },
+  {
+    token: 'LorForge',
+    stem: 'Zergs',
+    systemToken: 'Xelium',
+    year: 5800,
+    nameEn: 'LorForge',
+    nameRu: 'ЛорФордж',
+    cause: 'void_beam',
+  },
+  {
+    token: 'MirCrown',
+    stem: 'Zergs',
+    systemToken: 'Vesperael',
     year: 5875,
-    nameEn: 'AshKiln',
-    nameRu: 'АшКилм',
+    nameEn: 'MirCrown',
+    nameRu: 'МирКраун',
     cause: 'void_beam',
   },
   {
     token: 'TorForge',
     stem: 'Koty',
+    systemToken: 'Daelyx',
     year: 5920,
     nameEn: 'TorForge',
     nameRu: 'ТорФордж',
     cause: 'void_beam',
   },
-  // Classified Cold War shelf (STATES / VoidFortress)
   {
-    token: 'DorHollow',
+    token: 'XanRidge',
     stem: 'Koty',
-    year: 5680,
-    nameEn: 'DorHollow',
-    nameRu: 'ДорХоллоу',
-    cause: 'void_beam',
-  },
-  {
-    token: 'BorHollow',
-    stem: 'Zergs',
-    year: 5700,
-    nameEn: 'BorHollow',
-    nameRu: 'БорХоллоу',
-    cause: 'void_beam',
-  },
-  {
-    token: 'RavHollow',
-    stem: 'Zergs',
-    year: 5800,
-    nameEn: 'RavHollow',
-    nameRu: 'РавХоллоу',
-    cause: 'void_beam',
-  },
-  {
-    token: 'WyrRidge',
-    stem: 'Koty',
+    systemToken: 'Tyror',
     year: 5955,
-    nameEn: 'WyrRidge',
-    nameRu: 'ВирРидж',
-    cause: 'void_beam',
-  },
-  {
-    token: 'ZergVarWatch',
-    stem: 'Zergs',
-    year: 5700,
-    nameEn: 'ZergVarWatch',
-    nameRu: 'ZergВарВотч',
-    cause: 'void_beam',
-  },
-  {
-    token: 'ZergArKiln',
-    stem: 'Zergs',
-    year: 5800,
-    nameEn: 'ZergArKiln',
-    nameRu: 'ZergАрКилм',
+    nameEn: 'XanRidge',
+    nameRu: 'КсанРидж',
     cause: 'void_beam',
   },
 ]
@@ -108,29 +99,71 @@ function norm(value) {
     .replace(/^_+|_+$/g, '')
 }
 
+function stemsForWorld(world, fallbackStem = null) {
+  const stems = []
+  const push = (value) => {
+    const next = norm(value)
+    if (next && !stems.includes(next)) stems.push(next)
+  }
+  const id = String(world?.id || '')
+  if (id.includes(':')) push(id.split(':', 1)[0])
+  push(world?.canonStem)
+  push(world?.systemStem)
+  push(world?.stem)
+  push(fallbackStem)
+  return stems
+}
+
+function systemTokenForWorld(world, fallbackSystemToken = null) {
+  const id = String(world?.id || world?.systemId || '')
+  if (id.includes(':')) {
+    const tok = id.split(':').slice(1).join(':')
+    if (tok) return norm(tok)
+  }
+  const direct = world?.systemToken || world?.hostToken || world?.starToken
+  if (direct) return norm(direct)
+  if (fallbackSystemToken) return norm(fallbackSystemToken)
+  return ''
+}
+
+function systemTokenMatches(rowToken, worldToken) {
+  const row = norm(rowToken)
+  const world = norm(worldToken)
+  if (!row || !world) return false
+  if (world === row) return true
+  return world.startsWith(row)
+}
+
 /**
- * @param {{ token?: string, nameEn?: string, stem?: string, systemStem?: string, role?: string } | null | undefined} world
+ * @param {{ token?: string, nameEn?: string, stem?: string, role?: string, id?: string } | null | undefined} world
  * @param {string | null | undefined} [fallbackStem]
+ * @param {string | null | undefined} [fallbackSystemToken]
  */
-export function destroyedWorldEntry(world, fallbackStem = null) {
+export function destroyedWorldEntry(world, fallbackStem = null, fallbackSystemToken = null) {
   if (!world) return null
   const token = norm(world.token || world.nameEn)
   if (!token) return null
-  const stem = norm(world.stem || world.systemStem || fallbackStem)
+  const stems = stemsForWorld(world, fallbackStem)
+  const sysTok = systemTokenForWorld(world, fallbackSystemToken)
   const role = String(world.role || '').toLowerCase()
 
   const hit = VOID_BEAM_DESTROYED_WORLDS.find((row) => {
     if (norm(row.token) !== token) return false
-    if (!stem) return true
-    return norm(row.stem) === stem
+    if (stems.length && !stems.includes(norm(row.stem))) return false
+    if (sysTok) return systemTokenMatches(row.systemToken, sysTok)
+    if (fallbackSystemToken) return systemTokenMatches(row.systemToken, fallbackSystemToken)
+    return false
   })
   if (hit) return hit
 
-  // Fallback: STATES role already says destroyed (any polity).
-  if (role.includes('destroyed')) {
+  if (
+    role.includes('destroyed') &&
+    (sysTok || fallbackSystemToken || stems.includes('koty') || stems.includes('zergs'))
+  ) {
     return {
       token: world.token || world.nameEn || '',
-      stem: world.stem || fallbackStem || '',
+      stem: stems[0] || world.stem || fallbackStem || '',
+      systemToken: sysTok || fallbackSystemToken || '',
       year: 0,
       nameEn: world.nameEn || world.token || '',
       nameRu: world.nameRu || world.nameEn || world.token || '',
@@ -140,25 +173,17 @@ export function destroyedWorldEntry(world, fallbackStem = null) {
   return null
 }
 
-/**
- * @param {{ token?: string, nameEn?: string, stem?: string, role?: string } | null | undefined} world
- * @param {string | null | undefined} [fallbackStem]
- */
-export function isDestroyedWorld(world, fallbackStem = null) {
-  return Boolean(destroyedWorldEntry(world, fallbackStem))
+export function isDestroyedWorld(world, fallbackStem = null, fallbackSystemToken = null) {
+  return Boolean(destroyedWorldEntry(world, fallbackStem, fallbackSystemToken))
 }
 
-/**
- * Annotate system detail worlds with destroyed metadata for the HUD.
- * @param {any} detail
- * @param {string | null | undefined} systemStem
- */
 export function annotateDestroyedWorlds(detail, systemStem = null) {
   if (!detail || typeof detail !== 'object') return detail
   const stem = systemStem || detail.stem || null
+  const systemToken = detail.token || null
   const mark = (world) => {
     if (!world || typeof world !== 'object') return world
-    const entry = destroyedWorldEntry(world, stem)
+    const entry = destroyedWorldEntry(world, stem, systemToken)
     if (!entry) return { ...world, destroyed: false }
     return {
       ...world,

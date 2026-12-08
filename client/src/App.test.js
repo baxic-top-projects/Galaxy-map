@@ -36,6 +36,20 @@ describe('search', () => {
     expect(filterSearch(rows, 'корвут', { locale: 'ru' })[0].nameRu).toBe('Корвут Альтаир')
     expect(filterSearch(rows, 'altair', { locale: 'en' })[0].nameEn).toBe('Corvuth Altair')
   })
+
+  test('keeps every exact same-named world even beyond soft limit', () => {
+    const rows = Array.from({ length: 20 }, (_, index) => ({
+      id: `P${index}:Star`,
+      kind: 'world',
+      token: 'UlnCrown',
+      nameEn: 'UlnCrown',
+      nameRu: 'УлнКраун',
+      stem: `Polity_${index}`,
+    }))
+    const hits = filterSearch(rows, 'ulncrown', { locale: 'en', limit: 5 })
+    expect(hits).toHaveLength(20)
+    expect(new Set(hits.map((row) => row.id)).size).toBe(20)
+  })
 })
 
 describe('label LOD', () => {
