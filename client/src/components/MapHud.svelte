@@ -1,5 +1,5 @@
 <script>
-  import { filterSearch } from '../lib/galaxy/search.js'
+  import { filterSearch, searchResultLabel } from '../lib/galaxy/search.js'
   import {
     flagUrlForStem,
     getFlagCatalogRevision,
@@ -283,7 +283,7 @@
                 class:destroyed={meta.destroyed}
                 onclick={() => onSearchSelect?.(entry)}
               >
-                <strong>{locale === 'en' ? entry.nameEn : entry.nameRu}</strong>
+                <strong>{searchResultLabel(entry, query, locale)}</strong>
                 <span>
                   {meta.kindLabel}
                   {#if meta.destroyed}

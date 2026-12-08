@@ -79,6 +79,20 @@ export function filterSearch(entries, query, options = {}) {
   return [...exactHits, ...softHits.slice(0, softBudget)].map((item) => item.entry)
 }
 
+/**
+ * Show the canonical token when it is what matched the query. This also makes
+ * old cached search rows safe: previous clients replaced duplicate world
+ * display names with generated names while keeping the real token.
+ */
+export function searchResultLabel(entry, query, locale = 'ru') {
+  const needle = normalize(query)
+  const token = String(entry?.token || '').trim()
+  if (needle && normalize(token).includes(needle)) return token
+  return locale === 'en'
+    ? entry?.nameEn || token
+    : entry?.nameRu || entry?.nameEn || token
+}
+
 function normalize(value) {
   return String(value || '')
     .trim()

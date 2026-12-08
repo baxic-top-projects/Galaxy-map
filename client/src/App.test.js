@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { filterSearch } from './lib/galaxy/search.js'
+import { filterSearch, searchResultLabel } from './lib/galaxy/search.js'
 import { estimateZoom, pickLabels } from './lib/galaxy/labelLod.js'
 import { buildSpatialIndex } from './lib/galaxy/spatialIndex.js'
 import { resolveStarTypeKey, starColor } from './lib/galaxy/modelCatalog.js'
@@ -49,6 +49,16 @@ describe('search', () => {
     const hits = filterSearch(rows, 'ulncrown', { locale: 'en', limit: 5 })
     expect(hits).toHaveLength(20)
     expect(new Set(hits.map((row) => row.id)).size).toBe(20)
+  })
+
+  test('shows matched token instead of a stale generated world name', () => {
+    const row = {
+      kind: 'world',
+      token: 'UlnCrown',
+      nameEn: 'Aelmiris',
+      nameRu: 'Аэльмирис',
+    }
+    expect(searchResultLabel(row, 'ulncrown', 'ru')).toBe('UlnCrown')
   })
 })
 
