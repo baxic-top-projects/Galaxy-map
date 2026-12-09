@@ -126,7 +126,7 @@ describe('loadGalaxy API client', () => {
     expect(galaxy.search[0].stem).toBe('Remar_Federation')
   })
 
-  test('qualifies repeated world names with their unique system', async () => {
+  test('preserves canonical names for repeated worlds', async () => {
     const payload = {
       meta: {},
       polities: [],
@@ -151,9 +151,10 @@ describe('loadGalaxy API client', () => {
 
     const galaxy = await loadGalaxy('http://gateway.test')
     expect(galaxy.search[0].nameRu).toBe('Двойник')
-    expect(galaxy.search[1].nameRu).not.toBe('Двойник')
-    expect(galaxy.search[1].nameRu).not.toContain('(')
-    expect(new Set(galaxy.search.map((entry) => entry.nameRu)).size).toBe(2)
+    expect(galaxy.search[1].nameRu).toBe('Двойник')
+    expect(galaxy.search[0].nameEn).toBe('Twin')
+    expect(galaxy.search[1].nameEn).toBe('Twin')
+    expect(new Set(galaxy.search.map((entry) => entry.id)).size).toBe(2)
   })
 
   test('labels prefer locale', () => {
