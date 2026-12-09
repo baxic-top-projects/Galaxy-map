@@ -69,6 +69,39 @@ export function applyJunctionCanonNames(systems) {
   })
 }
 
+/**
+ * Repeated world names are qualified with the real name of the system they
+ * belong to (e.g. "Twin — Beta"), never replaced with generated names.
+ */
+function qualifyRepeatedWorldNames(search, byId) {
+  const usedEn = new Set()
+  const usedRu = new Set()
+  return search.map((entry) => {
+    if (entry.kind !== 'world') return entry
+    const key = (value) => String(value || '').toLocaleLowerCase()
+    let nameEn = entry.nameEn || entry.token || ''
+    let nameRu = entry.nameRu || entry.nameEn || entry.token || ''
+    if (usedEn.has(key(nameEn)) || usedRu.has(key(nameRu))) {
+      const system = byId.get(entry.id)
+      const systemEn = system?.nameEn || system?.token || entry.id
+      const systemRu = system?.nameRu || systemEn
+      const baseEn = `${nameEn} — ${systemEn}`
+      const baseRu = `${nameRu} — ${systemRu}`
+      nameEn = baseEn
+      nameRu = baseRu
+      for (let n = 2; usedEn.has(key(nameEn)) || usedRu.has(key(nameRu)); n += 1) {
+        nameEn = `${baseEn} ${n}`
+        nameRu = `${baseRu} ${n}`
+      }
+    }
+    usedEn.add(key(nameEn))
+    usedRu.add(key(nameRu))
+    return nameEn === entry.nameEn && nameRu === entry.nameRu
+      ? entry
+      : { ...entry, nameEn, nameRu }
+  })
+}
+
 function assembleGalaxy(data) {
   const systems = applyJunctionCanonNames(data.systems || [])
   const byId = new Map(systems.map((system) => [system.id, system]))
@@ -80,7 +113,7 @@ function assembleGalaxy(data) {
     cacheRevision: data.cacheRevision || null,
     edgesCanon: data.edgesCanon || [],
     edgesDisplay: data.edgesDisplay || [],
-    search: data.search || [],
+    search: qualifyRepeatedWorldNames(data.search || [], byId),
     byId,
     polityByStem,
   }
