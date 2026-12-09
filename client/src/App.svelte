@@ -276,14 +276,14 @@
           }),
         )
       }
-      if (!galaxy.search?.length) {
-        tasks.push(
-          loadWithRetry(() => loadGalaxySearch()).then((search) => {
-            galaxy = { ...galaxy, search }
-            if (revision) void persistGalaxySearch(revision, search)
-          }),
-        )
-      }
+      // Always revalidate search: its contents can change while the catalog
+      // revision stays stable (for example when nested bodies become indexed).
+      tasks.push(
+        loadWithRetry(() => loadGalaxySearch()).then((search) => {
+          galaxy = { ...galaxy, search }
+          if (revision) void persistGalaxySearch(revision, search)
+        }),
+      )
       if (tasks.length) await Promise.allSettled(tasks)
       return
     }
