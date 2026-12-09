@@ -11,7 +11,7 @@ from app.service.catalog_query_service import (
     CatalogQueryService,
     _apply_galaxy_ownership,
     _apply_system_ownership,
-    _with_satellite_search_entries,
+    _with_nested_body_search_entries,
 )
 
 
@@ -205,7 +205,7 @@ def test_update_system_owner_rejects_axis_well(monkeypatch):
     assert exc.value.status_code == 400
 
 
-def test_satellites_are_added_to_search_without_reseed():
+def test_nested_bodies_are_added_to_search_without_reseed():
     system = SimpleNamespace(
         id="Koty:Radiuth",
         stem="Koty",
@@ -223,13 +223,30 @@ def test_satellites_are_added_to_search_without_reseed():
                         }
                     ],
                 }
-            ]
+            ],
+            "uninhabited": [
+                {
+                    "nameEn": "Voidon",
+                    "nameRu": "Войдон",
+                    "planetTypeKey": "toxic",
+                    "satellites": [],
+                }
+            ],
         },
     )
 
-    result = _with_satellite_search_entries([], [system])
+    result = _with_nested_body_search_entries([], [system])
 
     assert result == [
+        {
+            "id": "Koty:Radiuth",
+            "kind": "uninhabited",
+            "token": "Voidon",
+            "nameEn": "Voidon",
+            "nameRu": "Войдон",
+            "stem": "Koty",
+            "planetTypeKey": "toxic",
+        },
         {
             "id": "Koty:Radiuth",
             "kind": "satellite",

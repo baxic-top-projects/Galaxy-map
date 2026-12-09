@@ -78,6 +78,19 @@ describe('search', () => {
       satellite,
     ])
   })
+
+  test('finds uninhabited planets by name', () => {
+    const body = {
+      id: 'Miradin_Empire:Aethelneel',
+      kind: 'uninhabited',
+      token: 'Voidon',
+      nameEn: 'Voidon',
+      nameRu: 'Войдон',
+      stem: 'Miradin_Empire',
+    }
+    expect(filterSearch([body], 'Voidon', { locale: 'en' })).toEqual([body])
+    expect(filterSearch([body], 'Войдон', { locale: 'ru' })).toEqual([body])
+  })
 })
 
 describe('label LOD', () => {

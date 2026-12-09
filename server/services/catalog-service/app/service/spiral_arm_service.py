@@ -343,6 +343,28 @@ def apply_spiral_extension() -> dict[str, int]:
                             },
                         )
                     )
+            for body in canonical.get("uninhabited") or []:
+                body_name_en = body.get("nameEn") or ""
+                if not body_name_en:
+                    continue
+                body_token = body.get("token") or body_name_en
+                session.add(
+                    SearchEntryRow(
+                        entry_key=f"uninhabited:{system_id}:{body_token}",
+                        payload={
+                            "id": system_id,
+                            "kind": "uninhabited",
+                            "token": body_token,
+                            "nameEn": body_name_en,
+                            "nameRu": body.get("nameRu") or body_name_en,
+                            "stem": stem,
+                            "planetTypeKey": body.get(
+                                "planetTypeKey",
+                                "barren",
+                            ),
+                        },
+                    )
+                )
 
         stale_ids = {
             row.id

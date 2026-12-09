@@ -82,14 +82,21 @@
           ? locale === 'en'
             ? 'satellite'
             : 'спутник'
-          : locale === 'en'
-            ? 'system'
-            : 'система'
+          : entry.kind === 'uninhabited'
+            ? locale === 'en'
+              ? 'uninhabited planet'
+              : 'необитаемая планета'
+            : locale === 'en'
+              ? 'system'
+              : 'система'
     const polity = entry.stem ? galaxy?.polityByStem?.get(entry.stem) : null
     const polityName = polity
       ? polityLabel(polity, locale)
       : entry.stem || ''
-    const isBody = entry.kind === 'world' || entry.kind === 'satellite'
+    const isBody =
+      entry.kind === 'world' ||
+      entry.kind === 'satellite' ||
+      entry.kind === 'uninhabited'
     const hostToken =
       isBody && String(entry.id || '').includes(':')
         ? String(entry.id).split(':').slice(1).join(':')

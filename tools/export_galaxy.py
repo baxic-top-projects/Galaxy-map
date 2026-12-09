@@ -509,6 +509,40 @@ def main() -> None:
                         "planetTypeKey": satellite.get("planetTypeKey", "moon"),
                     }
                 )
+        for body in uninhabited:
+            body_name_en = body.get("nameEn") or ""
+            if not body_name_en:
+                continue
+            body_token = body.get("token") or body_name_en
+            search.append(
+                {
+                    "id": key,
+                    "kind": "uninhabited",
+                    "token": body_token,
+                    "nameEn": body_name_en,
+                    "nameRu": body.get("nameRu") or body_name_en,
+                    "stem": sys["stem"],
+                    "planetTypeKey": body.get("planetTypeKey", "barren"),
+                }
+            )
+            for satellite in body.get("satellites") or []:
+                satellite_name_en = satellite.get("nameEn") or ""
+                if not satellite_name_en:
+                    continue
+                search.append(
+                    {
+                        "id": key,
+                        "kind": "satellite",
+                        "token": satellite.get("token") or satellite_name_en,
+                        "nameEn": satellite_name_en,
+                        "nameRu": satellite.get("nameRu") or satellite_name_en,
+                        "stem": sys["stem"],
+                        "parentWorldToken": body_token,
+                        "parentWorldNameEn": body_name_en,
+                        "parentWorldNameRu": body.get("nameRu") or body_name_en,
+                        "planetTypeKey": satellite.get("planetTypeKey", "moon"),
+                    }
+                )
 
     payload = {
         "meta": {

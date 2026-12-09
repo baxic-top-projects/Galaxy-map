@@ -110,11 +110,11 @@ def _system_index_row(row: SystemRow) -> dict:
     }
 
 
-def _with_satellite_search_entries(
+def _with_nested_body_search_entries(
     search: list[dict],
     system_rows: list[SystemRow],
 ) -> list[dict]:
-    """Include nested natural satellites without requiring a catalog reseed."""
+    """Include uninhabited planets and satellites without a catalog reseed."""
     result = list(search)
     seen = {
         (
@@ -127,6 +127,25 @@ def _with_satellite_search_entries(
     }
     for row in system_rows:
         detail = row.detail or {}
+        for body in detail.get("uninhabited") or []:
+            name_en = body.get("nameEn") or ""
+            if not name_en:
+                continue
+            token = body.get("token") or name_en
+            key = (row.id, "uninhabited", None, token)
+            if key not in seen:
+                seen.add(key)
+                result.append(
+                    {
+                        "id": row.id,
+                        "kind": "uninhabited",
+                        "token": token,
+                        "nameEn": name_en,
+                        "nameRu": body.get("nameRu") or name_en,
+                        "stem": row.stem,
+                        "planetTypeKey": body.get("planetTypeKey", "barren"),
+                    }
+                )
         parents = [
             *(detail.get("worlds") or []),
             *(detail.get("uninhabited") or []),
@@ -338,7 +357,7 @@ class CatalogQueryService:
             {"a": row.a, "b": row.b}
             for row in session.scalars(select(EdgeRow).where(EdgeRow.graph == "display"))
         ]
-        search = _with_satellite_search_entries(
+        search = _with_nested_body_search_entries(
             [
                 row.payload
                 for row in session.scalars(
@@ -514,7 +533,7 @@ class CatalogQueryService:
                     cached = {"search": full.get("search") or []}
             if cached is not None:
                 result = {
-                    "search": _with_satellite_search_entries(
+                    "search": _with_nested_body_search_entries(
                         cached.get("search") or [],
                         list(session.scalars(select(SystemRow).order_by(SystemRow.id))),
                     )
@@ -529,7 +548,7 @@ class CatalogQueryService:
                 return _apply_galaxy_ownership(result, manual=manual)
 
             result = {
-                "search": _with_satellite_search_entries(
+                "search": _with_nested_body_search_entries(
                     [
                         row.payload
                         for row in session.scalars(
