@@ -499,7 +499,7 @@ def main() -> None:
                     {
                         "id": key,
                         "kind": "satellite",
-                        "token": satellite.get("token") or satellite_name_en,
+                        "token": satellite.get("token") or sys["token"],
                         "nameEn": satellite_name_en,
                         "nameRu": satellite.get("nameRu") or satellite_name_en,
                         "stem": sys["stem"],
@@ -513,7 +513,7 @@ def main() -> None:
             body_name_en = body.get("nameEn") or ""
             if not body_name_en:
                 continue
-            body_token = body.get("token") or body_name_en
+            body_token = body.get("token") or sys["token"]
             search.append(
                 {
                     "id": key,
@@ -533,7 +533,7 @@ def main() -> None:
                     {
                         "id": key,
                         "kind": "satellite",
-                        "token": satellite.get("token") or satellite_name_en,
+                        "token": satellite.get("token") or sys["token"],
                         "nameEn": satellite_name_en,
                         "nameRu": satellite.get("nameRu") or satellite_name_en,
                         "stem": sys["stem"],

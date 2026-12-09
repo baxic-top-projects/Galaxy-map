@@ -208,6 +208,7 @@ def test_update_system_owner_rejects_axis_well(monkeypatch):
 def test_nested_bodies_are_added_to_search_without_reseed():
     system = SimpleNamespace(
         id="Koty:Radiuth",
+        token="Radiuth",
         stem="Koty",
         detail={
             "worlds": [
@@ -241,7 +242,7 @@ def test_nested_bodies_are_added_to_search_without_reseed():
         {
             "id": "Koty:Radiuth",
             "kind": "uninhabited",
-            "token": "Voidon",
+            "token": "Radiuth",
             "nameEn": "Voidon",
             "nameRu": "Войдон",
             "stem": "Koty",
@@ -250,7 +251,7 @@ def test_nested_bodies_are_added_to_search_without_reseed():
         {
             "id": "Koty:Radiuth",
             "kind": "satellite",
-            "token": "UlnCrown II",
+            "token": "Radiuth",
             "nameEn": "UlnCrown II",
             "nameRu": "УлнКраун II",
             "stem": "Koty",

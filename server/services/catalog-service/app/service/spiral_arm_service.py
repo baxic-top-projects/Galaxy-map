@@ -317,12 +317,14 @@ def apply_spiral_extension() -> dict[str, int]:
                     satellite_name_en = satellite.get("nameEn") or ""
                     if not satellite_name_en:
                         continue
-                    satellite_token = satellite.get("token") or satellite_name_en
+                    satellite_token = (
+                        satellite.get("token") or canonical["token"]
+                    )
                     session.add(
                         SearchEntryRow(
                             entry_key=(
                                 f"satellite:{system_id}:{world['token']}:"
-                                f"{satellite_token}"
+                                f"{satellite_name_en}"
                             ),
                             payload={
                                 "id": system_id,
@@ -347,10 +349,10 @@ def apply_spiral_extension() -> dict[str, int]:
                 body_name_en = body.get("nameEn") or ""
                 if not body_name_en:
                     continue
-                body_token = body.get("token") or body_name_en
+                body_token = body.get("token") or canonical["token"]
                 session.add(
                     SearchEntryRow(
-                        entry_key=f"uninhabited:{system_id}:{body_token}",
+                        entry_key=f"uninhabited:{system_id}:{body_name_en}",
                         payload={
                             "id": system_id,
                             "kind": "uninhabited",

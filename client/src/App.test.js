@@ -65,7 +65,7 @@ describe('search', () => {
     const satellite = {
       id: 'Koty:Radiuth',
       kind: 'satellite',
-      token: 'UlnCrown II',
+      token: 'Radiuth',
       nameEn: 'UlnCrown II',
       nameRu: 'УлнКраун II',
       stem: 'Koty',
@@ -83,13 +83,14 @@ describe('search', () => {
     const body = {
       id: 'Miradin_Empire:Aethelneel',
       kind: 'uninhabited',
-      token: 'Voidon',
+      token: 'Aethelneel',
       nameEn: 'Voidon',
       nameRu: 'Войдон',
       stem: 'Miradin_Empire',
     }
     expect(filterSearch([body], 'Voidon', { locale: 'en' })).toEqual([body])
     expect(filterSearch([body], 'Войдон', { locale: 'ru' })).toEqual([body])
+    expect(searchResultLabel(body, 'Aethelneel', 'en')).toBe('Voidon')
   })
 })
 

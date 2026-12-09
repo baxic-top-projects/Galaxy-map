@@ -115,13 +115,24 @@ def _with_nested_body_search_entries(
     system_rows: list[SystemRow],
 ) -> list[dict]:
     """Include uninhabited planets and satellites without a catalog reseed."""
-    result = list(search)
+    rows_by_id = {row.id: row for row in system_rows}
+    result = []
+    for entry in search:
+        row = rows_by_id.get(entry.get("id"))
+        if (
+            row is not None
+            and entry.get("kind") in {"uninhabited", "satellite"}
+            and row.token
+        ):
+            result.append({**entry, "token": row.token})
+        else:
+            result.append(entry)
     seen = {
         (
             entry.get("id"),
             entry.get("kind"),
             entry.get("parentWorldToken"),
-            entry.get("token"),
+            entry.get("nameEn"),
         )
         for entry in result
     }
@@ -131,8 +142,8 @@ def _with_nested_body_search_entries(
             name_en = body.get("nameEn") or ""
             if not name_en:
                 continue
-            token = body.get("token") or name_en
-            key = (row.id, "uninhabited", None, token)
+            token = body.get("token") or row.token or name_en
+            key = (row.id, "uninhabited", None, name_en)
             if key not in seen:
                 seen.add(key)
                 result.append(
@@ -156,8 +167,8 @@ def _with_nested_body_search_entries(
                 name_en = satellite.get("nameEn") or ""
                 if not name_en:
                     continue
-                token = satellite.get("token") or name_en
-                key = (row.id, "satellite", parent_token, token)
+                token = satellite.get("token") or row.token or name_en
+                key = (row.id, "satellite", parent_token, name_en)
                 if key in seen:
                     continue
                 seen.add(key)
@@ -538,7 +549,7 @@ class CatalogQueryService:
                         list(session.scalars(select(SystemRow).order_by(SystemRow.id))),
                     )
                 }
-                if len(result["search"]) != len(cached.get("search") or []):
+                if result["search"] != (cached.get("search") or []):
                     self.cache.set_json(
                         "galaxy:search",
                         result,
@@ -709,13 +720,13 @@ class CatalogQueryService:
                         if not satellite_name_en:
                             continue
                         satellite_token = (
-                            satellite.get("token") or satellite_name_en
+                            satellite.get("token") or row.token
                         )
                         session.add(
                             SearchEntryRow(
                                 entry_key=(
                                     f"satellite:{row.id}:{world['token']}:"
-                                    f"{satellite_token}"
+                                    f"{satellite_name_en}"
                                 ),
                                 payload={
                                     "id": row.id,
