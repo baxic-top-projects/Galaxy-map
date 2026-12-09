@@ -85,17 +85,19 @@
     const polityName = polity
       ? polityLabel(polity, locale)
       : entry.stem || ''
+    const hostToken =
+      entry.kind === 'world' && String(entry.id || '').includes(':')
+        ? String(entry.id).split(':').slice(1).join(':')
+        : ''
     const hostSystem = entry.kind === 'world'
       ? galaxy?.byId?.get(entry.id)
       : null
     const host = hostSystem
       ? systemLabel(hostSystem, locale)
-      : entry.kind === 'world' && String(entry.id || '').includes(':')
-        ? String(entry.id).split(':').slice(1).join(':')
-        : ''
+      : hostToken
     const destroyed =
       entry.kind === 'world' &&
-      isDestroyedWorld(entry, entry.stem || null, host || null)
+      isDestroyedWorld(entry, entry.stem || null, hostToken || null)
     return { kindLabel, polityName, host, destroyed }
   }
 
