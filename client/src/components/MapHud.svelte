@@ -78,18 +78,23 @@
         ? locale === 'en'
           ? 'world'
           : 'мир'
-        : locale === 'en'
-          ? 'system'
-          : 'система'
+        : entry.kind === 'satellite'
+          ? locale === 'en'
+            ? 'satellite'
+            : 'спутник'
+          : locale === 'en'
+            ? 'system'
+            : 'система'
     const polity = entry.stem ? galaxy?.polityByStem?.get(entry.stem) : null
     const polityName = polity
       ? polityLabel(polity, locale)
       : entry.stem || ''
+    const isBody = entry.kind === 'world' || entry.kind === 'satellite'
     const hostToken =
-      entry.kind === 'world' && String(entry.id || '').includes(':')
+      isBody && String(entry.id || '').includes(':')
         ? String(entry.id).split(':').slice(1).join(':')
         : ''
-    const hostSystem = entry.kind === 'world'
+    const hostSystem = isBody
       ? galaxy?.byId?.get(entry.id)
       : null
     const host = hostSystem

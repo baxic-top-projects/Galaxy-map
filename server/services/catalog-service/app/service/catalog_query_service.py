@@ -110,6 +110,59 @@ def _system_index_row(row: SystemRow) -> dict:
     }
 
 
+def _with_satellite_search_entries(
+    search: list[dict],
+    system_rows: list[SystemRow],
+) -> list[dict]:
+    """Include nested natural satellites without requiring a catalog reseed."""
+    result = list(search)
+    seen = {
+        (
+            entry.get("id"),
+            entry.get("kind"),
+            entry.get("parentWorldToken"),
+            entry.get("token"),
+        )
+        for entry in result
+    }
+    for row in system_rows:
+        detail = row.detail or {}
+        parents = [
+            *(detail.get("worlds") or []),
+            *(detail.get("uninhabited") or []),
+        ]
+        for parent in parents:
+            parent_token = parent.get("token") or parent.get("nameEn") or ""
+            for satellite in parent.get("satellites") or []:
+                name_en = satellite.get("nameEn") or ""
+                if not name_en:
+                    continue
+                token = satellite.get("token") or name_en
+                key = (row.id, "satellite", parent_token, token)
+                if key in seen:
+                    continue
+                seen.add(key)
+                result.append(
+                    {
+                        "id": row.id,
+                        "kind": "satellite",
+                        "token": token,
+                        "nameEn": name_en,
+                        "nameRu": satellite.get("nameRu") or name_en,
+                        "stem": row.stem,
+                        "parentWorldToken": parent_token,
+                        "parentWorldNameEn": parent.get("nameEn") or parent_token,
+                        "parentWorldNameRu": (
+                            parent.get("nameRu")
+                            or parent.get("nameEn")
+                            or parent_token
+                        ),
+                        "planetTypeKey": satellite.get("planetTypeKey", "moon"),
+                    }
+                )
+    return result
+
+
 TILE_GRID_SIZE = 16
 DEFAULT_MAP_LIM = 1.06
 
@@ -273,10 +326,10 @@ class CatalogQueryService:
         polities = [
             row.payload for row in session.scalars(select(PolityRow).order_by(PolityRow.stem))
         ]
-        systems = [
-            _system_index_row(row)
-            for row in session.scalars(select(SystemRow).order_by(SystemRow.id))
-        ]
+        system_rows = list(
+            session.scalars(select(SystemRow).order_by(SystemRow.id))
+        )
+        systems = [_system_index_row(row) for row in system_rows]
         edges_canon = [
             {"a": row.a, "b": row.b}
             for row in session.scalars(select(EdgeRow).where(EdgeRow.graph == "canon"))
@@ -285,10 +338,15 @@ class CatalogQueryService:
             {"a": row.a, "b": row.b}
             for row in session.scalars(select(EdgeRow).where(EdgeRow.graph == "display"))
         ]
-        search = [
-            row.payload
-            for row in session.scalars(select(SearchEntryRow).order_by(SearchEntryRow.id))
-        ]
+        search = _with_satellite_search_entries(
+            [
+                row.payload
+                for row in session.scalars(
+                    select(SearchEntryRow).order_by(SearchEntryRow.id)
+                )
+            ],
+            system_rows,
+        )
         return {
             "meta": meta.payload if meta else {},
             "polities": polities,
@@ -455,15 +513,31 @@ class CatalogQueryService:
                 if full is not None:
                     cached = {"search": full.get("search") or []}
             if cached is not None:
-                return _apply_galaxy_ownership(cached, manual=manual)
+                result = {
+                    "search": _with_satellite_search_entries(
+                        cached.get("search") or [],
+                        list(session.scalars(select(SystemRow).order_by(SystemRow.id))),
+                    )
+                }
+                if len(result["search"]) != len(cached.get("search") or []):
+                    self.cache.set_json(
+                        "galaxy:search",
+                        result,
+                        settings.redis_galaxy_ttl_seconds,
+                        expected_generation=cache_generation,
+                    )
+                return _apply_galaxy_ownership(result, manual=manual)
 
             result = {
-                "search": [
-                    row.payload
-                    for row in session.scalars(
-                        select(SearchEntryRow).order_by(SearchEntryRow.id)
-                    )
-                ]
+                "search": _with_satellite_search_entries(
+                    [
+                        row.payload
+                        for row in session.scalars(
+                            select(SearchEntryRow).order_by(SearchEntryRow.id)
+                        )
+                    ],
+                    list(session.scalars(select(SystemRow).order_by(SystemRow.id))),
+                )
             }
             self.cache.set_json(
                 "galaxy:search",
@@ -611,6 +685,39 @@ class CatalogQueryService:
                             },
                         )
                     )
+                    for satellite in world.get("satellites") or []:
+                        satellite_name_en = satellite.get("nameEn") or ""
+                        if not satellite_name_en:
+                            continue
+                        satellite_token = (
+                            satellite.get("token") or satellite_name_en
+                        )
+                        session.add(
+                            SearchEntryRow(
+                                entry_key=(
+                                    f"satellite:{row.id}:{world['token']}:"
+                                    f"{satellite_token}"
+                                ),
+                                payload={
+                                    "id": row.id,
+                                    "kind": "satellite",
+                                    "token": satellite_token,
+                                    "nameEn": satellite_name_en,
+                                    "nameRu": (
+                                        satellite.get("nameRu")
+                                        or satellite_name_en
+                                    ),
+                                    "stem": stem,
+                                    "parentWorldToken": world["token"],
+                                    "parentWorldNameEn": world["nameEn"],
+                                    "parentWorldNameRu": world["nameRu"],
+                                    "planetTypeKey": satellite.get(
+                                        "planetTypeKey",
+                                        "moon",
+                                    ),
+                                },
+                            )
+                        )
             session.commit()
 
             self.cache.clear()

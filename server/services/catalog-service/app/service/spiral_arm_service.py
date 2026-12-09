@@ -313,6 +313,36 @@ def apply_spiral_extension() -> dict[str, int]:
                         },
                     )
                 )
+                for satellite in world.get("satellites") or []:
+                    satellite_name_en = satellite.get("nameEn") or ""
+                    if not satellite_name_en:
+                        continue
+                    satellite_token = satellite.get("token") or satellite_name_en
+                    session.add(
+                        SearchEntryRow(
+                            entry_key=(
+                                f"satellite:{system_id}:{world['token']}:"
+                                f"{satellite_token}"
+                            ),
+                            payload={
+                                "id": system_id,
+                                "kind": "satellite",
+                                "token": satellite_token,
+                                "nameEn": satellite_name_en,
+                                "nameRu": (
+                                    satellite.get("nameRu") or satellite_name_en
+                                ),
+                                "stem": stem,
+                                "parentWorldToken": world["token"],
+                                "parentWorldNameEn": world["nameEn"],
+                                "parentWorldNameRu": world["nameRu"],
+                                "planetTypeKey": satellite.get(
+                                    "planetTypeKey",
+                                    "moon",
+                                ),
+                            },
+                        )
+                    )
 
         stale_ids = {
             row.id

@@ -491,6 +491,24 @@ def main() -> None:
                     "planetTypeKey": world.get("planetTypeKey", "continental"),
                 }
             )
+            for satellite in world.get("satellites") or []:
+                satellite_name_en = satellite.get("nameEn") or ""
+                if not satellite_name_en:
+                    continue
+                search.append(
+                    {
+                        "id": key,
+                        "kind": "satellite",
+                        "token": satellite.get("token") or satellite_name_en,
+                        "nameEn": satellite_name_en,
+                        "nameRu": satellite.get("nameRu") or satellite_name_en,
+                        "stem": sys["stem"],
+                        "parentWorldToken": world["token"],
+                        "parentWorldNameEn": world["nameEn"],
+                        "parentWorldNameRu": world["nameRu"],
+                        "planetTypeKey": satellite.get("planetTypeKey", "moon"),
+                    }
+                )
 
     payload = {
         "meta": {

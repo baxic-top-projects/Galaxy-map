@@ -60,6 +60,24 @@ describe('search', () => {
     }
     expect(searchResultLabel(row, 'ulncrown', 'ru')).toBe('UlnCrown')
   })
+
+  test('finds natural satellites by their full name', () => {
+    const satellite = {
+      id: 'Koty:Radiuth',
+      kind: 'satellite',
+      token: 'UlnCrown II',
+      nameEn: 'UlnCrown II',
+      nameRu: 'УлнКраун II',
+      stem: 'Koty',
+      parentWorldToken: 'UlnCrown',
+    }
+    expect(filterSearch([satellite], 'UlnCrown II', { locale: 'en' })).toEqual([
+      satellite,
+    ])
+    expect(filterSearch([satellite], 'УлнКраун II', { locale: 'ru' })).toEqual([
+      satellite,
+    ])
+  })
 })
 
 describe('label LOD', () => {

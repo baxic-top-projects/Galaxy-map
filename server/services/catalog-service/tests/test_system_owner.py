@@ -11,6 +11,7 @@ from app.service.catalog_query_service import (
     CatalogQueryService,
     _apply_galaxy_ownership,
     _apply_system_ownership,
+    _with_satellite_search_entries,
 )
 
 
@@ -202,3 +203,43 @@ def test_update_system_owner_rejects_axis_well(monkeypatch):
     with pytest.raises(HTTPException) as exc:
         catalog.update_system_owner("AxisWell", "Miradin_Empire")
     assert exc.value.status_code == 400
+
+
+def test_satellites_are_added_to_search_without_reseed():
+    system = SimpleNamespace(
+        id="Koty:Radiuth",
+        stem="Koty",
+        detail={
+            "worlds": [
+                {
+                    "token": "UlnCrown",
+                    "nameEn": "UlnCrown",
+                    "nameRu": "УлнКраун",
+                    "satellites": [
+                        {
+                            "nameEn": "UlnCrown II",
+                            "nameRu": "УлнКраун II",
+                            "planetTypeKey": "moon",
+                        }
+                    ],
+                }
+            ]
+        },
+    )
+
+    result = _with_satellite_search_entries([], [system])
+
+    assert result == [
+        {
+            "id": "Koty:Radiuth",
+            "kind": "satellite",
+            "token": "UlnCrown II",
+            "nameEn": "UlnCrown II",
+            "nameRu": "УлнКраун II",
+            "stem": "Koty",
+            "parentWorldToken": "UlnCrown",
+            "parentWorldNameEn": "UlnCrown",
+            "parentWorldNameRu": "УлнКраун",
+            "planetTypeKey": "moon",
+        }
+    ]
