@@ -1,6 +1,9 @@
 name: Client CI/CD
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     paths:
       - "client/**"
@@ -65,7 +68,9 @@ jobs:
         run: npm run build
 
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-latest
 
