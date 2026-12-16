@@ -1,4 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
 
 Sitemap: https://galaxy.baxic.ru/sitemap.xml
+Host: galaxy.baxic.ru

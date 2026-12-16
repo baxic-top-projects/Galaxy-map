@@ -395,6 +395,17 @@
         {locale === 'en' ? 'Galaxy view' : 'К галактике'}
       </button>
     {/if}
+    <a
+      class="channel-link"
+      href="https://www.youtube.com/channel/UCVjyGi0umkVzu0wOcdKu-tg"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={locale === 'en'
+        ? 'Open TheUniverseOfStories YouTube channel'
+        : 'Открыть YouTube-канал TheUniverseOfStories'}
+    >
+      {locale === 'en' ? 'Channel' : 'Канал'}
+    </a>
     <UserMenu {user} {locale} {onLogin} {onProfile} {onAdmin} {onLogout} />
   </div>
 </header>
@@ -902,6 +913,7 @@
 
   .brand,
   .controls,
+  .channel-link,
   .panel,
   .search,
   .results,
@@ -943,7 +955,8 @@
 
   input,
   select,
-  button {
+  button,
+  .channel-link {
     box-sizing: border-box;
     border: 1px solid rgba(170, 200, 255, 0.25);
     background: rgba(8, 14, 28, 0.82);
@@ -951,6 +964,12 @@
     border-radius: 10px;
     padding: 0.55rem 0.8rem;
     font: inherit;
+  }
+
+  .channel-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
 
   input {
@@ -968,6 +987,7 @@
 
   button.ghost:hover,
   button.ghost.active,
+  .channel-link:hover,
   select:hover,
   input:focus {
     border-color: rgba(190, 220, 255, 0.55);

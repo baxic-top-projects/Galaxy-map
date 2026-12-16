@@ -75,6 +75,13 @@
   let detail = $state(null)
   let polityFilter = $state('')
   let mode = $state('galaxy')
+
+  $effect(() => {
+    document.title =
+      locale === 'en'
+        ? 'Galaxy Map TheUniverseOfStories'
+        : 'Карта галактики TheUniverseOfStories'
+  })
   let bodiesPaused = $state(false)
   let labels = $state([])
   let showPoliticalMap = $state(true)
