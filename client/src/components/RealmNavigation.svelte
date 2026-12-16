@@ -1,5 +1,5 @@
 <script>
-  import { REALMS } from '../lib/realms/realmCatalog.js'
+  // import { REALMS } from '../lib/realms/realmCatalog.js'
 
   let {
     current = 'universe',
@@ -9,7 +9,10 @@
 
   const items = [
     { id: 'universe', path: '/', nameRu: 'Вселенная', nameEn: 'Universe' },
-    ...Object.entries(REALMS).map(([id, realm]) => ({ id, ...realm })),
+    // { id: 'heaven', ...REALMS.heaven },
+    // { id: 'hell', ...REALMS.hell },
+    // { id: 'void', ...REALMS.void },
+    // { id: 'astral', ...REALMS.astral },
   ]
 </script>
 
