@@ -92,11 +92,20 @@
   let mode = $state('galaxy')
 
   $effect(() => {
+    const english = locale === 'en'
+    const title = english
+      ? 'Galaxy Map TheUniverseOfStories'
+      : 'Карта галактики TheUniverseOfStories'
+    const description = english
+      ? 'Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors.'
+      : 'Интерактивная карта галактики TheUniverseOfStories: звёздные системы, миры, государства и гиперкоридоры.'
     document.documentElement.lang = locale
-    document.title =
-      locale === 'en'
-        ? 'Galaxy Map TheUniverseOfStories'
-        : 'Карта галактики TheUniverseOfStories'
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description)
     try {
       sessionStorage.setItem('galaxy-locale', locale)
     } catch {
