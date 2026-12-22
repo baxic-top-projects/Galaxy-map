@@ -14,9 +14,13 @@ COPY . .
 RUN --mount=type=secret,id=client_env,target=/app/.env,required=false \
     npm run build
 
+RUN npm install -g serve
+
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -qO- http://localhost:3000/ > /dev/null || exit 1
 
-CMD ["node", "scripts/serve-dist.mjs"]
+# serve resolves --config relative to the served directory (`dist/`),
+# so pass `serve.json` (copied from public/) rather than `dist/serve.json`.
+CMD ["serve", "dist", "-l", "3000", "-c", "serve.json"]
