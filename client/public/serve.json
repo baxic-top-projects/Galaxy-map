@@ -1,4 +1,21 @@
 {
+  "rewrites": [
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/", "destination": "/en/index.html" },
+    { "source": "/en/**", "destination": "/en/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/register", "destination": "/index.html" },
+    { "source": "/forgot-password", "destination": "/index.html" },
+    { "source": "/reset-password", "destination": "/index.html" },
+    { "source": "/verify-email", "destination": "/index.html" },
+    { "source": "/auth/callback", "destination": "/index.html" },
+    { "source": "/profile", "destination": "/index.html" },
+    { "source": "/admin/roles", "destination": "/index.html" },
+    { "source": "/heaven", "destination": "/index.html" },
+    { "source": "/hell", "destination": "/index.html" },
+    { "source": "/void", "destination": "/index.html" },
+    { "source": "/astral", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "**",

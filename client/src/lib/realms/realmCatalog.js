@@ -42,7 +42,8 @@ export const REALMS = {
 }
 
 export function pageFromPath(pathname = '/') {
-  const normalized = pathname.replace(/\/+$/, '') || '/'
+  const stripped = pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+  const normalized = stripped.replace(/\/+$/, '') || '/'
   if (normalized === '/') return 'universe'
   return Object.entries(REALMS).find(([, realm]) => realm.path === normalized)?.[0] || 'universe'
 }

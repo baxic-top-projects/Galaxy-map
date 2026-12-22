@@ -23,4 +23,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 # serve resolves --config relative to the served directory (`dist/`),
 # so pass `serve.json` (copied from public/) rather than `dist/serve.json`.
-CMD ["serve", "-s", "dist", "-l", "3000", "-c", "serve.json"]
+CMD ["serve", "dist", "-l", "3000", "-c", "serve.json"]

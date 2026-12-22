@@ -43,13 +43,18 @@
   } from './lib/galaxy/hymnPlayer.js'
   import { pageFromPath } from './lib/realms/realmCatalog.js'
   import {
+    localeFromPath,
+    localizedPath,
+    stripLocalePrefix,
+  } from './lib/i18n/localePath.js'
+  import {
     bootstrapSession,
     exchangeGoogleCode,
     logout as logoutAccount,
   } from './lib/auth/authApi.js'
 
   function authPageFromPath(pathname) {
-    const path = pathname.replace(/\/+$/, '') || '/'
+    const path = stripLocalePrefix(pathname)
     return {
       '/login': 'login',
       '/register': 'register',
@@ -65,7 +70,17 @@
   let galaxy = $state(null)
   let error = $state('')
   let loading = $state(true)
-  let locale = $state('ru')
+  function initialLocale() {
+    const pathLocale = localeFromPath(window.location.pathname)
+    if (stripLocalePrefix(window.location.pathname) !== '/auth/callback') return pathLocale
+    try {
+      return sessionStorage.getItem('galaxy-locale') === 'en' ? 'en' : pathLocale
+    } catch {
+      return pathLocale
+    }
+  }
+
+  let locale = $state(initialLocale())
   let page = $state(pageFromPath(window.location.pathname))
   let authPage = $state(authPageFromPath(window.location.pathname))
   let user = $state(null)
@@ -77,10 +92,16 @@
   let mode = $state('galaxy')
 
   $effect(() => {
+    document.documentElement.lang = locale
     document.title =
       locale === 'en'
         ? 'Galaxy Map TheUniverseOfStories'
         : 'Карта галактики TheUniverseOfStories'
+    try {
+      sessionStorage.setItem('galaxy-locale', locale)
+    } catch {
+      // Ignore private-mode storage failures.
+    }
   })
   let bodiesPaused = $state(false)
   let labels = $state([])
@@ -104,20 +125,41 @@
   const selectedStorm = $derived(stormForSystem(stormSnapshot, selected?.id))
 
   function handleRouteChange() {
+    const pathLocale = localeFromPath(window.location.pathname)
+    const callbackPath = stripLocalePrefix(window.location.pathname) === '/auth/callback'
+    if (!callbackPath) locale = pathLocale
+    else {
+      try {
+        locale = sessionStorage.getItem('galaxy-locale') === 'en' ? 'en' : pathLocale
+      } catch {
+        locale = pathLocale
+      }
+    }
     page = pageFromPath(window.location.pathname)
     authPage = authPageFromPath(window.location.pathname)
   }
 
   function navigatePath(path) {
-    if (window.location.pathname !== path) window.history.pushState({}, '', path)
+    const localized = localizedPath(locale, path)
+    const current = `${window.location.pathname}${window.location.search}`
+    if (current !== localized) window.history.pushState({}, '', localized)
     handleRouteChange()
   }
 
   function navigate(nextPage, path) {
-    if (window.location.pathname !== path) window.history.pushState({}, '', path)
+    const localized = localizedPath(locale, path)
+    if (window.location.pathname !== localized) window.history.pushState({}, '', localized)
     page = nextPage
     authPage = null
     if (nextPage === 'universe') mode = 'galaxy'
+  }
+
+  function setLocale(nextLocale) {
+    locale = nextLocale === 'en' ? 'en' : 'ru'
+    const nextPath = `${localizedPath(locale, stripLocalePrefix(window.location.pathname))}${window.location.search}`
+    const current = `${window.location.pathname}${window.location.search}`
+    if (current !== nextPath) window.history.pushState({}, '', nextPath)
+    handleRouteChange()
   }
 
   async function loadWithRetry(loader, attempts = 3) {
@@ -827,7 +869,7 @@
       storm={selectedStorm}
       stormCount={stormSnapshot?.storms?.length || 0}
       {stormStatus}
-      onLocale={(value) => (locale = value)}
+      onLocale={setLocale}
       onPoliticalMap={(value) => (showPoliticalMap = value)}
       onPolityFilter={(value) => {
         polityFilter = value
