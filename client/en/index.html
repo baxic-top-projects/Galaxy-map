@@ -46,15 +46,1331 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://galaxy.baxic.ru/en#website",
-        "url": "https://galaxy.baxic.ru/en",
-        "name": "Galaxy Map TheUniverseOfStories",
-        "alternateName": "Карта галактики TheUniverseOfStories",
-        "description": "Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors.",
-        "inLanguage": "en",
-        "sameAs": [
-          "https://www.youtube.com/channel/UCVjyGi0umkVzu0wOcdKu-tg"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://galaxy.baxic.ru/en#website",
+            "url": "https://galaxy.baxic.ru/en",
+            "name": "Galaxy Map TheUniverseOfStories",
+            "alternateName": "Карта галактики TheUniverseOfStories",
+            "description": "Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@type": "CreativeWork",
+              "name": "TheUniverseOfStories"
+            },
+            "sameAs": [
+              "https://www.youtube.com/channel/UCVjyGi0umkVzu0wOcdKu-tg"
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://galaxy.baxic.ru/en#app",
+            "name": "Galaxy Map TheUniverseOfStories",
+            "url": "https://galaxy.baxic.ru/en",
+            "description": "Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript and WebGL",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://galaxy.baxic.ru/en#website"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 0,
+              "priceCurrency": "USD"
+            },
+            "featureList": "Interactive galaxy map, star systems, worlds, polities, hypercorridors"
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://galaxy.baxic.ru/en#polities",
+            "name": "Polities of TheUniverseOfStories",
+            "numberOfItems": 256,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Alkali Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Amber Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Amber Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Ampere Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Antiphon Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "Anvil Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "Anviloak League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "name": "Aquarian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "name": "Arc Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "name": "Arcgrid Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "name": "Archive Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "name": "Arden Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 13,
+                "name": "Ash Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 14,
+                "name": "Ashridge Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 15,
+                "name": "Astrean Consortium"
+              },
+              {
+                "@type": "ListItem",
+                "position": 16,
+                "name": "Auric Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 17,
+                "name": "Aurin Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 18,
+                "name": "Basalt Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 19,
+                "name": "Basalt March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 20,
+                "name": "Basaltpit Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 21,
+                "name": "Bloom Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 22,
+                "name": "Bloomfield Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 23,
+                "name": "Bloomstem Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 24,
+                "name": "Blossom Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 25,
+                "name": "Bolt Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 26,
+                "name": "Brassian Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 27,
+                "name": "Bridge League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 28,
+                "name": "Brine Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 29,
+                "name": "Brinepool Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 30,
+                "name": "Brumal Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 31,
+                "name": "Busbar Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 32,
+                "name": "Cablearc League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 33,
+                "name": "Caldris Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 34,
+                "name": "Cantor Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 35,
+                "name": "Cascade Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 36,
+                "name": "Celestar Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 37,
+                "name": "Ceryn League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 38,
+                "name": "Chant Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 39,
+                "name": "Choir Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 40,
+                "name": "Chronokeep Plutonian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 41,
+                "name": "Cinder Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 42,
+                "name": "Cinderfall Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 43,
+                "name": "Cinderforge League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 44,
+                "name": "Cinderhill Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 45,
+                "name": "Cobble Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 46,
+                "name": "Codex Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 47,
+                "name": "Cog Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 48,
+                "name": "Coil Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 49,
+                "name": "Copperwire Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 50,
+                "name": "Coral Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 51,
+                "name": "Corvel Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 52,
+                "name": "Coulomb Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 53,
+                "name": "Courtmark Aldebaran Empire"
+              },
+              {
+                "@type": "ListItem",
+                "position": 54,
+                "name": "Crag March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 55,
+                "name": "Cryoforge Plutonian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 56,
+                "name": "Crystal League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 57,
+                "name": "Cyberlins"
+              },
+              {
+                "@type": "ListItem",
+                "position": 58,
+                "name": "Dalian Federation"
+              },
+              {
+                "@type": "ListItem",
+                "position": 59,
+                "name": "Damar Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 60,
+                "name": "Daybook Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 61,
+                "name": "Dewfall Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 62,
+                "name": "Dravorn Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 63,
+                "name": "Drift Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 64,
+                "name": "Dune Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 65,
+                "name": "Dunehaul Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 66,
+                "name": "Dunespan Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 67,
+                "name": "Dustcaravan Martian Republica"
+              },
+              {
+                "@type": "ListItem",
+                "position": 68,
+                "name": "Eddy Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 69,
+                "name": "Efol Raih"
+              },
+              {
+                "@type": "ListItem",
+                "position": 70,
+                "name": "Eidar Commune"
+              },
+              {
+                "@type": "ListItem",
+                "position": 71,
+                "name": "Ember Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 72,
+                "name": "Emberslope Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 73,
+                "name": "Extragroks"
+              },
+              {
+                "@type": "ListItem",
+                "position": 74,
+                "name": "Facet Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 75,
+                "name": "Faraday Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 76,
+                "name": "Feedseal Veronian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 77,
+                "name": "Filament Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 78,
+                "name": "Fjorn Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 79,
+                "name": "Flint Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 80,
+                "name": "Flintquarry Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 81,
+                "name": "Flue Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 82,
+                "name": "Folio Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 83,
+                "name": "Frost Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 84,
+                "name": "Frostpeak Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 85,
+                "name": "Gear Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 86,
+                "name": "Gem Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 87,
+                "name": "Glacelock Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 88,
+                "name": "Glacier Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 89,
+                "name": "Glass League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 90,
+                "name": "Glasswell League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 91,
+                "name": "Glyph Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 92,
+                "name": "Glyphvault Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 93,
+                "name": "Grainthrone Zemlyania"
+              },
+              {
+                "@type": "ListItem",
+                "position": 94,
+                "name": "Granite March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 95,
+                "name": "Grindar Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 96,
+                "name": "Grit March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 97,
+                "name": "Grove Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 98,
+                "name": "Grove Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 99,
+                "name": "Hail Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 100,
+                "name": "Hailvault Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 101,
+                "name": "Haldor Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 102,
+                "name": "Hammer Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 103,
+                "name": "Harbor Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 104,
+                "name": "Helion League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 105,
+                "name": "Hex Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 106,
+                "name": "Hinge Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 107,
+                "name": "Hoarfrost Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 108,
+                "name": "Houseward Aldebaran Empire"
+              },
+              {
+                "@type": "ListItem",
+                "position": 109,
+                "name": "Icehelm Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 110,
+                "name": "Illorian Coronate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 111,
+                "name": "Ilyr Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 112,
+                "name": "Inkpress Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 113,
+                "name": "Ironbark League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 114,
+                "name": "Ivory Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 115,
+                "name": "Jade Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 116,
+                "name": "Jetty Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 117,
+                "name": "Jewel Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 118,
+                "name": "Kair Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 119,
+                "name": "Kassar League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 120,
+                "name": "Kelpweave Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 121,
+                "name": "Kerven Federation"
+              },
+              {
+                "@type": "ListItem",
+                "position": 122,
+                "name": "Kharad March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 123,
+                "name": "Khelar Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 124,
+                "name": "Koty"
+              },
+              {
+                "@type": "ListItem",
+                "position": 125,
+                "name": "Landbook Zemlyania"
+              },
+              {
+                "@type": "ListItem",
+                "position": 126,
+                "name": "Latch Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 127,
+                "name": "Ledger Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 128,
+                "name": "Lens Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 129,
+                "name": "Lensforge Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 130,
+                "name": "Leyfield Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 131,
+                "name": "Lichen Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 132,
+                "name": "Lin Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 133,
+                "name": "Liorian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 134,
+                "name": "Loamhaul Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 135,
+                "name": "Lumenar Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 136,
+                "name": "Marblepit Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 137,
+                "name": "Matins Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 138,
+                "name": "Meadow Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 139,
+                "name": "Meridian Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 140,
+                "name": "Miradin Empire"
+              },
+              {
+                "@type": "ListItem",
+                "position": 141,
+                "name": "Mirror League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 142,
+                "name": "Mirrorwell League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 143,
+                "name": "Mistfall Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 144,
+                "name": "Mole Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 145,
+                "name": "Morat Syndicate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 146,
+                "name": "Moss Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 147,
+                "name": "Myrtle Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 148,
+                "name": "Nacre Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 149,
+                "name": "Needle Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 150,
+                "name": "Needlehall Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 151,
+                "name": "Nerite Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 152,
+                "name": "Nivor Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 153,
+                "name": "Noctis Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 154,
+                "name": "Oakiron League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 155,
+                "name": "Obsidian Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 156,
+                "name": "Ohm Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 157,
+                "name": "Onyx Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 158,
+                "name": "Opal Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 159,
+                "name": "Orchard Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 160,
+                "name": "Oris Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 161,
+                "name": "Ortel Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 162,
+                "name": "Ortheon Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 163,
+                "name": "Ossirian Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 164,
+                "name": "Packclear Nhar Corporation"
+              },
+              {
+                "@type": "ListItem",
+                "position": 165,
+                "name": "Palimpsest Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 166,
+                "name": "Parch Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 167,
+                "name": "Parchment Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 168,
+                "name": "Pasture Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 169,
+                "name": "Pearl Charter"
+              },
+              {
+                "@type": "ListItem",
+                "position": 170,
+                "name": "Pebble March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 171,
+                "name": "Petal Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 172,
+                "name": "Petalfold Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 173,
+                "name": "Petalstem Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 174,
+                "name": "Pierhead Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 175,
+                "name": "Pin Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 176,
+                "name": "Pinpoint Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 177,
+                "name": "Prism Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 178,
+                "name": "Prismforge Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 179,
+                "name": "Prismglass Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 180,
+                "name": "Psalm Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 181,
+                "name": "Pyralis Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 182,
+                "name": "Quarto Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 183,
+                "name": "Quartz Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 184,
+                "name": "Quaystep Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 185,
+                "name": "Quiet Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 186,
+                "name": "Quill Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 187,
+                "name": "Rapids Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 188,
+                "name": "Ratchet Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 189,
+                "name": "Redjournal Martian Republica"
+              },
+              {
+                "@type": "ListItem",
+                "position": 190,
+                "name": "Reedweave Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 191,
+                "name": "Reflect League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 192,
+                "name": "Relays Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 193,
+                "name": "Remar Federation"
+              },
+              {
+                "@type": "ListItem",
+                "position": 194,
+                "name": "Ridge March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 195,
+                "name": "Rime Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 196,
+                "name": "Rimefall Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 197,
+                "name": "Rimehelm Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 198,
+                "name": "Rimepeak Crown"
+              },
+              {
+                "@type": "ListItem",
+                "position": 199,
+                "name": "Rimevault Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 200,
+                "name": "Rivet Guild Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 201,
+                "name": "Ronar Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 202,
+                "name": "Runevault Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 203,
+                "name": "Salt Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 204,
+                "name": "Saltern Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 205,
+                "name": "Scoriater Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 206,
+                "name": "Scroll Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 207,
+                "name": "Selqari Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 208,
+                "name": "Serrin Cordon"
+              },
+              {
+                "@type": "ListItem",
+                "position": 209,
+                "name": "Shale March"
+              },
+              {
+                "@type": "ListItem",
+                "position": 210,
+                "name": "Shalequarry Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 211,
+                "name": "Sharevault Nhar Corporation"
+              },
+              {
+                "@type": "ListItem",
+                "position": 212,
+                "name": "Sigil Mandate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 213,
+                "name": "Silt Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 214,
+                "name": "Slag Dominion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 215,
+                "name": "Slagforge League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 216,
+                "name": "Slotfair Veronian Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 217,
+                "name": "Smoke Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 218,
+                "name": "Snowlock Ward"
+              },
+              {
+                "@type": "ListItem",
+                "position": 219,
+                "name": "Solvian Commune"
+              },
+              {
+                "@type": "ListItem",
+                "position": 220,
+                "name": "Soot Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 221,
+                "name": "Span League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 222,
+                "name": "Spanbridge League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 223,
+                "name": "Spanlink League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 224,
+                "name": "Spark Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 225,
+                "name": "Sparkgrid Array"
+              },
+              {
+                "@type": "ListItem",
+                "position": 226,
+                "name": "Specular League"
+              },
+              {
+                "@type": "ListItem",
+                "position": 227,
+                "name": "Spindle Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 228,
+                "name": "Spireglass Assembly"
+              },
+              {
+                "@type": "ListItem",
+                "position": 229,
+                "name": "Spring Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 230,
+                "name": "Stack Directorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 231,
+                "name": "Surian Coronate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 232,
+                "name": "Switch Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 233,
+                "name": "Talaris Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 234,
+                "name": "Tally Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 235,
+                "name": "Teimar Union"
+              },
+              {
+                "@type": "ListItem",
+                "position": 236,
+                "name": "Tessar Syndicate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 237,
+                "name": "Thalassian Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 238,
+                "name": "Theros Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 239,
+                "name": "Threadhall Covenant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 240,
+                "name": "Tide Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 241,
+                "name": "Topaz Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 242,
+                "name": "Trail Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 243,
+                "name": "Typeset Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 244,
+                "name": "Varis Republic"
+              },
+              {
+                "@type": "ListItem",
+                "position": 245,
+                "name": "Velan Commonwealth"
+              },
+              {
+                "@type": "ListItem",
+                "position": 246,
+                "name": "Vellum Compact"
+              },
+              {
+                "@type": "ListItem",
+                "position": 247,
+                "name": "Vespar Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 248,
+                "name": "Vespers Synod"
+              },
+              {
+                "@type": "ListItem",
+                "position": 249,
+                "name": "Veyran Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 250,
+                "name": "Vhalian Caravanate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 251,
+                "name": "Volt Chamber"
+              },
+              {
+                "@type": "ListItem",
+                "position": 252,
+                "name": "Wharf Protectorate"
+              },
+              {
+                "@type": "ListItem",
+                "position": 253,
+                "name": "Willow Communion"
+              },
+              {
+                "@type": "ListItem",
+                "position": 254,
+                "name": "Wren Accord"
+              },
+              {
+                "@type": "ListItem",
+                "position": 255,
+                "name": "Yssarian Concordat"
+              },
+              {
+                "@type": "ListItem",
+                "position": 256,
+                "name": "Zergs"
+              }
+            ]
+          }
         ]
       }
     </script>
@@ -67,6 +1383,18 @@
         object-fit: cover;
         background: #05070f;
       }
+
+      .seo-index {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
     </style>
   </head>
   <body>
@@ -75,11 +1403,270 @@
       src="https://storage.yandexcloud.net/galaxybucket/textures/galaxy_base_plate.png?v=2"
       alt="Galaxy Map TheUniverseOfStories"
     />
-    <noscript>
+    <section class="seo-index">
       <h1>Galaxy Map TheUniverseOfStories</h1>
-      <p>Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors.</p>
+      <p>Interactive galaxy map of TheUniverseOfStories: star systems, worlds, polities and hypercorridors. The map is part of the TheUniverseOfStories universe.</p>
+      <h2>Polities of the galaxy</h2>
+      <ul>
+        <li>Alkali Accord</li>
+        <li>Amber Accord</li>
+        <li>Amber Charter</li>
+        <li>Ampere Chamber</li>
+        <li>Antiphon Synod</li>
+        <li>Anvil Covenant</li>
+        <li>Anviloak League</li>
+        <li>Aquarian Republic</li>
+        <li>Arc Array</li>
+        <li>Arcgrid Array</li>
+        <li>Archive Chamber</li>
+        <li>Arden Protectorate</li>
+        <li>Ash Directorate</li>
+        <li>Ashridge Dominion</li>
+        <li>Astrean Consortium</li>
+        <li>Auric Charter</li>
+        <li>Aurin Charter</li>
+        <li>Basalt Mandate</li>
+        <li>Basalt March</li>
+        <li>Basaltpit Mandate</li>
+        <li>Bloom Concordat</li>
+        <li>Bloomfield Concordat</li>
+        <li>Bloomstem Concordat</li>
+        <li>Blossom Concordat</li>
+        <li>Bolt Guild Republic</li>
+        <li>Brassian Charter</li>
+        <li>Bridge League</li>
+        <li>Brine Accord</li>
+        <li>Brinepool Accord</li>
+        <li>Brumal Crown</li>
+        <li>Busbar Array</li>
+        <li>Cablearc League</li>
+        <li>Caldris Compact</li>
+        <li>Cantor Synod</li>
+        <li>Cascade Protectorate</li>
+        <li>Celestar Covenant</li>
+        <li>Ceryn League</li>
+        <li>Chant Synod</li>
+        <li>Choir Synod</li>
+        <li>Chronokeep Plutonian Republic</li>
+        <li>Cinder Dominion</li>
+        <li>Cinderfall Dominion</li>
+        <li>Cinderforge League</li>
+        <li>Cinderhill Dominion</li>
+        <li>Cobble Mandate</li>
+        <li>Codex Union</li>
+        <li>Cog Guild Republic</li>
+        <li>Coil Protectorate</li>
+        <li>Copperwire Array</li>
+        <li>Coral Charter</li>
+        <li>Corvel Republic</li>
+        <li>Coulomb Chamber</li>
+        <li>Courtmark Aldebaran Empire</li>
+        <li>Crag March</li>
+        <li>Cryoforge Plutonian Republic</li>
+        <li>Crystal League</li>
+        <li>Cyberlins</li>
+        <li>Dalian Federation</li>
+        <li>Damar Covenant</li>
+        <li>Daybook Chamber</li>
+        <li>Dewfall Protectorate</li>
+        <li>Dravorn Dominion</li>
+        <li>Drift Caravanate</li>
+        <li>Dune Caravanate</li>
+        <li>Dunehaul Caravanate</li>
+        <li>Dunespan Caravanate</li>
+        <li>Dustcaravan Martian Republica</li>
+        <li>Eddy Protectorate</li>
+        <li>Efol Raih</li>
+        <li>Eidar Commune</li>
+        <li>Ember Array</li>
+        <li>Emberslope Dominion</li>
+        <li>Extragroks</li>
+        <li>Facet Compact</li>
+        <li>Faraday Chamber</li>
+        <li>Feedseal Veronian Republic</li>
+        <li>Filament Covenant</li>
+        <li>Fjorn Dominion</li>
+        <li>Flint Mandate</li>
+        <li>Flintquarry Mandate</li>
+        <li>Flue Directorate</li>
+        <li>Folio Union</li>
+        <li>Frost Ward</li>
+        <li>Frostpeak Crown</li>
+        <li>Gear Guild Republic</li>
+        <li>Gem Compact</li>
+        <li>Glacelock Ward</li>
+        <li>Glacier Ward</li>
+        <li>Glass League</li>
+        <li>Glasswell League</li>
+        <li>Glyph Mandate</li>
+        <li>Glyphvault Mandate</li>
+        <li>Grainthrone Zemlyania</li>
+        <li>Granite March</li>
+        <li>Grindar Union</li>
+        <li>Grit March</li>
+        <li>Grove Accord</li>
+        <li>Grove Communion</li>
+        <li>Hail Crown</li>
+        <li>Hailvault Ward</li>
+        <li>Haldor Compact</li>
+        <li>Hammer Covenant</li>
+        <li>Harbor Protectorate</li>
+        <li>Helion League</li>
+        <li>Hex Mandate</li>
+        <li>Hinge Guild Republic</li>
+        <li>Hoarfrost Crown</li>
+        <li>Houseward Aldebaran Empire</li>
+        <li>Icehelm Crown</li>
+        <li>Illorian Coronate</li>
+        <li>Ilyr Assembly</li>
+        <li>Inkpress Compact</li>
+        <li>Ironbark League</li>
+        <li>Ivory Charter</li>
+        <li>Jade Compact</li>
+        <li>Jetty Protectorate</li>
+        <li>Jewel Compact</li>
+        <li>Kair Republic</li>
+        <li>Kassar League</li>
+        <li>Kelpweave Communion</li>
+        <li>Kerven Federation</li>
+        <li>Kharad March</li>
+        <li>Khelar Union</li>
+        <li>Koty</li>
+        <li>Landbook Zemlyania</li>
+        <li>Latch Guild Republic</li>
+        <li>Ledger Chamber</li>
+        <li>Lens Assembly</li>
+        <li>Lensforge Assembly</li>
+        <li>Leyfield Accord</li>
+        <li>Lichen Communion</li>
+        <li>Lin Republic</li>
+        <li>Liorian Republic</li>
+        <li>Loamhaul Caravanate</li>
+        <li>Lumenar Chamber</li>
+        <li>Marblepit Mandate</li>
+        <li>Matins Synod</li>
+        <li>Meadow Accord</li>
+        <li>Meridian Chamber</li>
+        <li>Miradin Empire</li>
+        <li>Mirror League</li>
+        <li>Mirrorwell League</li>
+        <li>Mistfall Protectorate</li>
+        <li>Mole Protectorate</li>
+        <li>Morat Syndicate</li>
+        <li>Moss Communion</li>
+        <li>Myrtle Communion</li>
+        <li>Nacre Charter</li>
+        <li>Needle Union</li>
+        <li>Needlehall Covenant</li>
+        <li>Nerite Concordat</li>
+        <li>Nivor Protectorate</li>
+        <li>Noctis Assembly</li>
+        <li>Oakiron League</li>
+        <li>Obsidian Compact</li>
+        <li>Ohm Chamber</li>
+        <li>Onyx Compact</li>
+        <li>Opal Charter</li>
+        <li>Orchard Accord</li>
+        <li>Oris Directorate</li>
+        <li>Ortel Republic</li>
+        <li>Ortheon Guild Republic</li>
+        <li>Ossirian Mandate</li>
+        <li>Packclear Nhar Corporation</li>
+        <li>Palimpsest Union</li>
+        <li>Parch Compact</li>
+        <li>Parchment Compact</li>
+        <li>Pasture Accord</li>
+        <li>Pearl Charter</li>
+        <li>Pebble March</li>
+        <li>Petal Concordat</li>
+        <li>Petalfold Concordat</li>
+        <li>Petalstem Concordat</li>
+        <li>Pierhead Protectorate</li>
+        <li>Pin Covenant</li>
+        <li>Pinpoint Covenant</li>
+        <li>Prism Assembly</li>
+        <li>Prismforge Assembly</li>
+        <li>Prismglass Assembly</li>
+        <li>Psalm Synod</li>
+        <li>Pyralis Directorate</li>
+        <li>Quarto Union</li>
+        <li>Quartz Assembly</li>
+        <li>Quaystep Protectorate</li>
+        <li>Quiet Chamber</li>
+        <li>Quill Compact</li>
+        <li>Rapids Protectorate</li>
+        <li>Ratchet Guild Republic</li>
+        <li>Redjournal Martian Republica</li>
+        <li>Reedweave Communion</li>
+        <li>Reflect League</li>
+        <li>Relays Chamber</li>
+        <li>Remar Federation</li>
+        <li>Ridge March</li>
+        <li>Rime Crown</li>
+        <li>Rimefall Ward</li>
+        <li>Rimehelm Crown</li>
+        <li>Rimepeak Crown</li>
+        <li>Rimevault Ward</li>
+        <li>Rivet Guild Republic</li>
+        <li>Ronar Protectorate</li>
+        <li>Runevault Mandate</li>
+        <li>Salt Accord</li>
+        <li>Saltern Accord</li>
+        <li>Scoriater Dominion</li>
+        <li>Scroll Union</li>
+        <li>Selqari Synod</li>
+        <li>Serrin Cordon</li>
+        <li>Shale March</li>
+        <li>Shalequarry Mandate</li>
+        <li>Sharevault Nhar Corporation</li>
+        <li>Sigil Mandate</li>
+        <li>Silt Caravanate</li>
+        <li>Slag Dominion</li>
+        <li>Slagforge League</li>
+        <li>Slotfair Veronian Republic</li>
+        <li>Smoke Directorate</li>
+        <li>Snowlock Ward</li>
+        <li>Solvian Commune</li>
+        <li>Soot Directorate</li>
+        <li>Span League</li>
+        <li>Spanbridge League</li>
+        <li>Spanlink League</li>
+        <li>Spark Array</li>
+        <li>Sparkgrid Array</li>
+        <li>Specular League</li>
+        <li>Spindle Union</li>
+        <li>Spireglass Assembly</li>
+        <li>Spring Protectorate</li>
+        <li>Stack Directorate</li>
+        <li>Surian Coronate</li>
+        <li>Switch Chamber</li>
+        <li>Talaris Communion</li>
+        <li>Tally Chamber</li>
+        <li>Teimar Union</li>
+        <li>Tessar Syndicate</li>
+        <li>Thalassian Concordat</li>
+        <li>Theros Compact</li>
+        <li>Threadhall Covenant</li>
+        <li>Tide Protectorate</li>
+        <li>Topaz Compact</li>
+        <li>Trail Caravanate</li>
+        <li>Typeset Compact</li>
+        <li>Varis Republic</li>
+        <li>Velan Commonwealth</li>
+        <li>Vellum Compact</li>
+        <li>Vespar Chamber</li>
+        <li>Vespers Synod</li>
+        <li>Veyran Accord</li>
+        <li>Vhalian Caravanate</li>
+        <li>Volt Chamber</li>
+        <li>Wharf Protectorate</li>
+        <li>Willow Communion</li>
+        <li>Wren Accord</li>
+        <li>Yssarian Concordat</li>
+        <li>Zergs</li>
+      </ul>
       <p><a href="https://galaxy.baxic.ru/">Карта галактики TheUniverseOfStories</a></p>
-    </noscript>
+    </section>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

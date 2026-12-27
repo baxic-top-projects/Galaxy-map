@@ -46,15 +46,1331 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://galaxy.baxic.ru/#website",
-        "url": "https://galaxy.baxic.ru/",
-        "name": "Карта галактики TheUniverseOfStories",
-        "alternateName": "Galaxy Map TheUniverseOfStories",
-        "description": "Интерактивная карта галактики TheUniverseOfStories со звёздными системами, мирами, государствами и гиперкоридорами.",
-        "inLanguage": "ru",
-        "sameAs": [
-          "https://www.youtube.com/channel/UCVjyGi0umkVzu0wOcdKu-tg"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://galaxy.baxic.ru/#website",
+            "url": "https://galaxy.baxic.ru/",
+            "name": "Карта галактики TheUniverseOfStories",
+            "alternateName": "Galaxy Map TheUniverseOfStories",
+            "description": "Интерактивная карта галактики TheUniverseOfStories: звёздные системы, миры, государства и гиперкоридоры.",
+            "inLanguage": "ru",
+            "isPartOf": {
+              "@type": "CreativeWork",
+              "name": "TheUniverseOfStories"
+            },
+            "sameAs": [
+              "https://www.youtube.com/channel/UCVjyGi0umkVzu0wOcdKu-tg"
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://galaxy.baxic.ru/#app",
+            "name": "Карта галактики TheUniverseOfStories",
+            "url": "https://galaxy.baxic.ru/",
+            "description": "Интерактивная карта галактики TheUniverseOfStories: звёздные системы, миры, государства и гиперкоридоры.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript and WebGL",
+            "inLanguage": "ru",
+            "isPartOf": {
+              "@id": "https://galaxy.baxic.ru/#website"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 0,
+              "priceCurrency": "USD"
+            },
+            "featureList": "Интерактивная карта галактики, звёздные системы, миры, державы, гиперкоридоры"
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://galaxy.baxic.ru/#polities",
+            "name": "Державы TheUniverseOfStories",
+            "numberOfItems": 256,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Айвори Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Айронбаркская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Айсхельмская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Акварианская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Алкалийский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "Амберский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "Амперная Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "name": "Анвильский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "name": "Антифонный Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "name": "Арденский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "name": "Аркгридовый Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "name": "Арковский Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 13,
+                "name": "Архивная Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 14,
+                "name": "Астрейский Консорциум"
+              },
+              {
+                "@type": "ListItem",
+                "position": 15,
+                "name": "Аурикская Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 16,
+                "name": "Ауринская Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 17,
+                "name": "Базальтовый Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 18,
+                "name": "Базальтовый Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 19,
+                "name": "Базальтпитовый Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 20,
+                "name": "Блоссомский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 21,
+                "name": "Блумстемский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 22,
+                "name": "Блумфилдский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 23,
+                "name": "Болтовая Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 24,
+                "name": "Брайновый Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 25,
+                "name": "Брайнпуловый Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 26,
+                "name": "Брассийская Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 27,
+                "name": "Бриджская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 28,
+                "name": "Брумальная Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 29,
+                "name": "Варисская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 30,
+                "name": "Варфский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 31,
+                "name": "Вейранский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 32,
+                "name": "Веланское Содружество"
+              },
+              {
+                "@type": "ListItem",
+                "position": 33,
+                "name": "Веллумский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 34,
+                "name": "Веспарская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 35,
+                "name": "Весперовый Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 36,
+                "name": "Виллоуская Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 37,
+                "name": "Вольтовая Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 38,
+                "name": "Вренский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 39,
+                "name": "Вхалийский Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 40,
+                "name": "Гекс Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 41,
+                "name": "Гемский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 42,
+                "name": "Гировая Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 43,
+                "name": "Глассвеллская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 44,
+                "name": "Глейслокский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 45,
+                "name": "Глейшерский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 46,
+                "name": "Глифволтский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 47,
+                "name": "Глифский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 48,
+                "name": "Гранёный Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 49,
+                "name": "Гранитный Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 50,
+                "name": "Грейнтронская Земляния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 51,
+                "name": "Гритский Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 52,
+                "name": "Гроувская Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 53,
+                "name": "Далийская Федерация"
+              },
+              {
+                "@type": "ListItem",
+                "position": 54,
+                "name": "Дамарский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 55,
+                "name": "Дасткараванская Марсианская Республица"
+              },
+              {
+                "@type": "ListItem",
+                "position": 56,
+                "name": "Дейбукская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 57,
+                "name": "Джеттийский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 58,
+                "name": "Джуэльный Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 59,
+                "name": "Драворнский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 60,
+                "name": "Дрифтовый Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 61,
+                "name": "Дымоходная Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 62,
+                "name": "Дьюфолльский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 63,
+                "name": "Дюнный Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 64,
+                "name": "Дюнспанский Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 65,
+                "name": "Дюнхоловый Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 66,
+                "name": "Жемчужная Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 67,
+                "name": "Затворная Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 68,
+                "name": "Заутренний Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 69,
+                "name": "Зерги"
+              },
+              {
+                "@type": "ListItem",
+                "position": 70,
+                "name": "Зеркальная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 71,
+                "name": "Зольнокузнечная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 72,
+                "name": "Зольнохолмский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 73,
+                "name": "Игольный Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 74,
+                "name": "Илирская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 75,
+                "name": "Иллорийский Коронат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 76,
+                "name": "Инеевая Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 77,
+                "name": "Инкпрессный Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 78,
+                "name": "Иссарийский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 79,
+                "name": "Кайрская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 80,
+                "name": "Калдрисский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 81,
+                "name": "Канторский Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 82,
+                "name": "Каскадный Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 83,
+                "name": "Кассарская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 84,
+                "name": "Катушечный Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 85,
+                "name": "Кварто Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 86,
+                "name": "Кварцевая Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 87,
+                "name": "Квилльский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 88,
+                "name": "Кейбларкская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 89,
+                "name": "Кейстепский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 90,
+                "name": "Келпвивная Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 91,
+                "name": "Киберлины"
+              },
+              {
+                "@type": "ListItem",
+                "position": 92,
+                "name": "Кобблский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 93,
+                "name": "Кодексный Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 94,
+                "name": "Коммутаторная Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 95,
+                "name": "Коралловая Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 96,
+                "name": "Корвельская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 97,
+                "name": "Кортмаркская Альдебаранская Империя"
+              },
+              {
+                "@type": "ListItem",
+                "position": 98,
+                "name": "Коты"
+              },
+              {
+                "@type": "ListItem",
+                "position": 99,
+                "name": "Криофорджская Плутонская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 100,
+                "name": "Кристальная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 101,
+                "name": "Крэгский Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 102,
+                "name": "Кулоновая Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 103,
+                "name": "Леджерская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 104,
+                "name": "Лейфилдовый Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 105,
+                "name": "Ленсская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 106,
+                "name": "Ленсфорджская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 107,
+                "name": "Линская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 108,
+                "name": "Лиорийская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 109,
+                "name": "Лишайниковая Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 110,
+                "name": "Лоумхоловый Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 111,
+                "name": "Лэндбукская Земляния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 112,
+                "name": "Люменарская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 113,
+                "name": "Меднопроводный Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 114,
+                "name": "Медоуский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 115,
+                "name": "Меридианская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 116,
+                "name": "Мирадинская империя"
+              },
+              {
+                "@type": "ListItem",
+                "position": 117,
+                "name": "Миррорвеллская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 118,
+                "name": "Миртовая Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 119,
+                "name": "Мистфолльский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 120,
+                "name": "Мольный Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 121,
+                "name": "Моратский Синдикат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 122,
+                "name": "Моховая Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 123,
+                "name": "Мраморный Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 124,
+                "name": "Наборный Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 125,
+                "name": "Наковальнедубовая Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 126,
+                "name": "Неритский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 127,
+                "name": "Нефритовый Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 128,
+                "name": "Ниворский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 129,
+                "name": "Нидлхоллский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 130,
+                "name": "Ноктисская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 131,
+                "name": "Оакайронская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 132,
+                "name": "Обсидиановый Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 133,
+                "name": "Омовая Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 134,
+                "name": "Ониксовый Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 135,
+                "name": "Опаловая Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 136,
+                "name": "Орисская Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 137,
+                "name": "Ортельская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 138,
+                "name": "Ортеонская Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 139,
+                "name": "Орчардский Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 140,
+                "name": "Оссирийский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 141,
+                "name": "Пакклирская Корпорация Нхар"
+              },
+              {
+                "@type": "ListItem",
+                "position": 142,
+                "name": "Палимпсестный Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 143,
+                "name": "Парчский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 144,
+                "name": "Пастбищный Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 145,
+                "name": "Пебблский Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 146,
+                "name": "Пепельная Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 147,
+                "name": "Пергаментный Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 148,
+                "name": "Перламутровая Хартия"
+              },
+              {
+                "@type": "ListItem",
+                "position": 149,
+                "name": "Петалский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 150,
+                "name": "Петалстемский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 151,
+                "name": "Петалфолдский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 152,
+                "name": "Пинпойнтский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 153,
+                "name": "Пинский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 154,
+                "name": "Пиралисская Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 155,
+                "name": "Пирхедский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 156,
+                "name": "Призмгласская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 157,
+                "name": "Призменная Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 158,
+                "name": "Призмфорджская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 159,
+                "name": "Приливный Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 160,
+                "name": "Пролётная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 161,
+                "name": "Псалмовый Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 162,
+                "name": "Раймволтский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 163,
+                "name": "Раймпикская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 164,
+                "name": "Раймхельмская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 165,
+                "name": "Рапидный Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 166,
+                "name": "Редджорнальская Марсианская Республица"
+              },
+              {
+                "@type": "ListItem",
+                "position": 167,
+                "name": "Релейная Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 168,
+                "name": "Рефлектская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 169,
+                "name": "Риветовая Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 170,
+                "name": "Ридвивная Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 171,
+                "name": "Римфолльский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 172,
+                "name": "Ронарский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 173,
+                "name": "Рощевой Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 174,
+                "name": "Рунволтский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 175,
+                "name": "Селестарский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 176,
+                "name": "Селкарийский Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 177,
+                "name": "Серринский Кордон"
+              },
+              {
+                "@type": "ListItem",
+                "position": 178,
+                "name": "Сигильский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 179,
+                "name": "Силтовый Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 180,
+                "name": "Синдерский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 181,
+                "name": "Синдерфолльский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 182,
+                "name": "Скориатеррасный Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 183,
+                "name": "Скролльский Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 184,
+                "name": "Сланцевый Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 185,
+                "name": "Сланцекарьерный Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 186,
+                "name": "Слотфэрская Веронская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 187,
+                "name": "Смоукская Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 188,
+                "name": "Сноулокский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 189,
+                "name": "Солвийская Коммуна"
+              },
+              {
+                "@type": "ListItem",
+                "position": 190,
+                "name": "Солеварный Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 191,
+                "name": "Соляной Аккорд"
+              },
+              {
+                "@type": "ListItem",
+                "position": 192,
+                "name": "Союз Гриндар"
+              },
+              {
+                "@type": "ListItem",
+                "position": 193,
+                "name": "Спанбриджская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 194,
+                "name": "Спанлинкская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 195,
+                "name": "Спаркгридовый Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 196,
+                "name": "Спаркский Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 197,
+                "name": "Спекулярная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 198,
+                "name": "Спиндельский Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 199,
+                "name": "Спрингский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 200,
+                "name": "Стеклянная Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 201,
+                "name": "Сурийский Коронат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 202,
+                "name": "Сутовая Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 203,
+                "name": "Таларисская Коммуния"
+              },
+              {
+                "@type": "ListItem",
+                "position": 204,
+                "name": "Талассийский Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 205,
+                "name": "Таллийская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 206,
+                "name": "Теймарский Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 207,
+                "name": "Теросский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 208,
+                "name": "Тессарский Синдикат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 209,
+                "name": "Тихая Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 210,
+                "name": "Топазовый Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 211,
+                "name": "Тредхоллский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 212,
+                "name": "Трейловый Караванат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 213,
+                "name": "Трещоточная Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 214,
+                "name": "Фарадеевская Палата"
+              },
+              {
+                "@type": "ListItem",
+                "position": 215,
+                "name": "Федерация Кервен"
+              },
+              {
+                "@type": "ListItem",
+                "position": 216,
+                "name": "Федерация Ремар"
+              },
+              {
+                "@type": "ListItem",
+                "position": 217,
+                "name": "Фидсильская Веронская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 218,
+                "name": "Филиментный Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 219,
+                "name": "Флинткарьерный Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 220,
+                "name": "Флинтский Мандат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 221,
+                "name": "Флюйская Директория"
+              },
+              {
+                "@type": "ListItem",
+                "position": 222,
+                "name": "Фолио Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 223,
+                "name": "Фростпикская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 224,
+                "name": "Фростский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 225,
+                "name": "Фьорнский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 226,
+                "name": "Халдорский Компакт"
+              },
+              {
+                "@type": "ListItem",
+                "position": 227,
+                "name": "Хаммерский Ковенант"
+              },
+              {
+                "@type": "ListItem",
+                "position": 228,
+                "name": "Харадский Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 229,
+                "name": "Харборский Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 230,
+                "name": "Хаусвардская Альдебаранская Империя"
+              },
+              {
+                "@type": "ListItem",
+                "position": 231,
+                "name": "Хейлволтский Дозор"
+              },
+              {
+                "@type": "ListItem",
+                "position": 232,
+                "name": "Хейльская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 233,
+                "name": "Хеларский Союз"
+              },
+              {
+                "@type": "ListItem",
+                "position": 234,
+                "name": "Хелионская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 235,
+                "name": "Хинджевая Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 236,
+                "name": "Хоарфростская Корона"
+              },
+              {
+                "@type": "ListItem",
+                "position": 237,
+                "name": "Хоровой Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 238,
+                "name": "Хребтовый Марш"
+              },
+              {
+                "@type": "ListItem",
+                "position": 239,
+                "name": "Хронокипская Плутонская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 240,
+                "name": "Цветочный Конкордат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 241,
+                "name": "Церинская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 242,
+                "name": "Чайтовый Синод"
+              },
+              {
+                "@type": "ListItem",
+                "position": 243,
+                "name": "Шерволтская Корпорация Нхар"
+              },
+              {
+                "@type": "ListItem",
+                "position": 244,
+                "name": "Шестерёночная Гильдейская Республика"
+              },
+              {
+                "@type": "ListItem",
+                "position": 245,
+                "name": "Шинный Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 246,
+                "name": "Шлаковый Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 247,
+                "name": "Шлакфорджская Лига"
+              },
+              {
+                "@type": "ListItem",
+                "position": 248,
+                "name": "Шпилегассская Ассамблея"
+              },
+              {
+                "@type": "ListItem",
+                "position": 249,
+                "name": "Эдди Протекторат"
+              },
+              {
+                "@type": "ListItem",
+                "position": 250,
+                "name": "Эйдарская Коммуна"
+              },
+              {
+                "@type": "ListItem",
+                "position": 251,
+                "name": "Экстрагроксы"
+              },
+              {
+                "@type": "ListItem",
+                "position": 252,
+                "name": "Эмберский Массив"
+              },
+              {
+                "@type": "ListItem",
+                "position": 253,
+                "name": "Эмберслоупский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 254,
+                "name": "Эфолский Райх"
+              },
+              {
+                "@type": "ListItem",
+                "position": 255,
+                "name": "Эшриджский Доминион"
+              },
+              {
+                "@type": "ListItem",
+                "position": 256,
+                "name": "Янтарная Хартия"
+              }
+            ]
+          }
         ]
       }
     </script>
@@ -67,6 +1383,18 @@
         object-fit: cover;
         background: #05070f;
       }
+
+      .seo-index {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
     </style>
   </head>
   <body>
@@ -75,11 +1403,270 @@
       src="https://storage.yandexcloud.net/galaxybucket/textures/galaxy_base_plate.png?v=2"
       alt="Карта галактики TheUniverseOfStories"
     />
-    <noscript>
+    <section class="seo-index">
       <h1>Карта галактики TheUniverseOfStories</h1>
-      <p>Интерактивная карта галактики TheUniverseOfStories: звёздные системы, миры, государства и гиперкоридоры.</p>
+      <p>Интерактивная карта галактики TheUniverseOfStories: звёздные системы, миры, государства и гиперкоридоры. Карта входит во вселенную TheUniverseOfStories.</p>
+      <h2>Державы галактики</h2>
+      <ul>
+        <li>Айвори Хартия</li>
+        <li>Айронбаркская Лига</li>
+        <li>Айсхельмская Корона</li>
+        <li>Акварианская Республика</li>
+        <li>Алкалийский Аккорд</li>
+        <li>Амберский Аккорд</li>
+        <li>Амперная Палата</li>
+        <li>Анвильский Ковенант</li>
+        <li>Антифонный Синод</li>
+        <li>Арденский Протекторат</li>
+        <li>Аркгридовый Массив</li>
+        <li>Арковский Массив</li>
+        <li>Архивная Палата</li>
+        <li>Астрейский Консорциум</li>
+        <li>Аурикская Хартия</li>
+        <li>Ауринская Хартия</li>
+        <li>Базальтовый Мандат</li>
+        <li>Базальтовый Марш</li>
+        <li>Базальтпитовый Мандат</li>
+        <li>Блоссомский Конкордат</li>
+        <li>Блумстемский Конкордат</li>
+        <li>Блумфилдский Конкордат</li>
+        <li>Болтовая Гильдейская Республика</li>
+        <li>Брайновый Аккорд</li>
+        <li>Брайнпуловый Аккорд</li>
+        <li>Брассийская Хартия</li>
+        <li>Бриджская Лига</li>
+        <li>Брумальная Корона</li>
+        <li>Варисская Республика</li>
+        <li>Варфский Протекторат</li>
+        <li>Вейранский Аккорд</li>
+        <li>Веланское Содружество</li>
+        <li>Веллумский Компакт</li>
+        <li>Веспарская Палата</li>
+        <li>Весперовый Синод</li>
+        <li>Виллоуская Коммуния</li>
+        <li>Вольтовая Палата</li>
+        <li>Вренский Аккорд</li>
+        <li>Вхалийский Караванат</li>
+        <li>Гекс Мандат</li>
+        <li>Гемский Компакт</li>
+        <li>Гировая Гильдейская Республика</li>
+        <li>Глассвеллская Лига</li>
+        <li>Глейслокский Дозор</li>
+        <li>Глейшерский Дозор</li>
+        <li>Глифволтский Мандат</li>
+        <li>Глифский Мандат</li>
+        <li>Гранёный Компакт</li>
+        <li>Гранитный Марш</li>
+        <li>Грейнтронская Земляния</li>
+        <li>Гритский Марш</li>
+        <li>Гроувская Коммуния</li>
+        <li>Далийская Федерация</li>
+        <li>Дамарский Ковенант</li>
+        <li>Дасткараванская Марсианская Республица</li>
+        <li>Дейбукская Палата</li>
+        <li>Джеттийский Протекторат</li>
+        <li>Джуэльный Компакт</li>
+        <li>Драворнский Доминион</li>
+        <li>Дрифтовый Караванат</li>
+        <li>Дымоходная Директория</li>
+        <li>Дьюфолльский Протекторат</li>
+        <li>Дюнный Караванат</li>
+        <li>Дюнспанский Караванат</li>
+        <li>Дюнхоловый Караванат</li>
+        <li>Жемчужная Хартия</li>
+        <li>Затворная Гильдейская Республика</li>
+        <li>Заутренний Синод</li>
+        <li>Зерги</li>
+        <li>Зеркальная Лига</li>
+        <li>Зольнокузнечная Лига</li>
+        <li>Зольнохолмский Доминион</li>
+        <li>Игольный Союз</li>
+        <li>Илирская Ассамблея</li>
+        <li>Иллорийский Коронат</li>
+        <li>Инеевая Корона</li>
+        <li>Инкпрессный Компакт</li>
+        <li>Иссарийский Конкордат</li>
+        <li>Кайрская Республика</li>
+        <li>Калдрисский Компакт</li>
+        <li>Канторский Синод</li>
+        <li>Каскадный Протекторат</li>
+        <li>Кассарская Лига</li>
+        <li>Катушечный Протекторат</li>
+        <li>Кварто Союз</li>
+        <li>Кварцевая Ассамблея</li>
+        <li>Квилльский Компакт</li>
+        <li>Кейбларкская Лига</li>
+        <li>Кейстепский Протекторат</li>
+        <li>Келпвивная Коммуния</li>
+        <li>Киберлины</li>
+        <li>Кобблский Мандат</li>
+        <li>Кодексный Союз</li>
+        <li>Коммутаторная Палата</li>
+        <li>Коралловая Хартия</li>
+        <li>Корвельская Республика</li>
+        <li>Кортмаркская Альдебаранская Империя</li>
+        <li>Коты</li>
+        <li>Криофорджская Плутонская Республика</li>
+        <li>Кристальная Лига</li>
+        <li>Крэгский Марш</li>
+        <li>Кулоновая Палата</li>
+        <li>Леджерская Палата</li>
+        <li>Лейфилдовый Аккорд</li>
+        <li>Ленсская Ассамблея</li>
+        <li>Ленсфорджская Ассамблея</li>
+        <li>Линская Республика</li>
+        <li>Лиорийская Республика</li>
+        <li>Лишайниковая Коммуния</li>
+        <li>Лоумхоловый Караванат</li>
+        <li>Лэндбукская Земляния</li>
+        <li>Люменарская Палата</li>
+        <li>Меднопроводный Массив</li>
+        <li>Медоуский Аккорд</li>
+        <li>Меридианская Палата</li>
+        <li>Мирадинская империя</li>
+        <li>Миррорвеллская Лига</li>
+        <li>Миртовая Коммуния</li>
+        <li>Мистфолльский Протекторат</li>
+        <li>Мольный Протекторат</li>
+        <li>Моратский Синдикат</li>
+        <li>Моховая Коммуния</li>
+        <li>Мраморный Мандат</li>
+        <li>Наборный Компакт</li>
+        <li>Наковальнедубовая Лига</li>
+        <li>Неритский Конкордат</li>
+        <li>Нефритовый Компакт</li>
+        <li>Ниворский Протекторат</li>
+        <li>Нидлхоллский Ковенант</li>
+        <li>Ноктисская Ассамблея</li>
+        <li>Оакайронская Лига</li>
+        <li>Обсидиановый Компакт</li>
+        <li>Омовая Палата</li>
+        <li>Ониксовый Компакт</li>
+        <li>Опаловая Хартия</li>
+        <li>Орисская Директория</li>
+        <li>Ортельская Республика</li>
+        <li>Ортеонская Гильдейская Республика</li>
+        <li>Орчардский Аккорд</li>
+        <li>Оссирийский Мандат</li>
+        <li>Пакклирская Корпорация Нхар</li>
+        <li>Палимпсестный Союз</li>
+        <li>Парчский Компакт</li>
+        <li>Пастбищный Аккорд</li>
+        <li>Пебблский Марш</li>
+        <li>Пепельная Директория</li>
+        <li>Пергаментный Компакт</li>
+        <li>Перламутровая Хартия</li>
+        <li>Петалский Конкордат</li>
+        <li>Петалстемский Конкордат</li>
+        <li>Петалфолдский Конкордат</li>
+        <li>Пинпойнтский Ковенант</li>
+        <li>Пинский Ковенант</li>
+        <li>Пиралисская Директория</li>
+        <li>Пирхедский Протекторат</li>
+        <li>Призмгласская Ассамблея</li>
+        <li>Призменная Ассамблея</li>
+        <li>Призмфорджская Ассамблея</li>
+        <li>Приливный Протекторат</li>
+        <li>Пролётная Лига</li>
+        <li>Псалмовый Синод</li>
+        <li>Раймволтский Дозор</li>
+        <li>Раймпикская Корона</li>
+        <li>Раймхельмская Корона</li>
+        <li>Рапидный Протекторат</li>
+        <li>Редджорнальская Марсианская Республица</li>
+        <li>Релейная Палата</li>
+        <li>Рефлектская Лига</li>
+        <li>Риветовая Гильдейская Республика</li>
+        <li>Ридвивная Коммуния</li>
+        <li>Римфолльский Дозор</li>
+        <li>Ронарский Протекторат</li>
+        <li>Рощевой Аккорд</li>
+        <li>Рунволтский Мандат</li>
+        <li>Селестарский Ковенант</li>
+        <li>Селкарийский Синод</li>
+        <li>Серринский Кордон</li>
+        <li>Сигильский Мандат</li>
+        <li>Силтовый Караванат</li>
+        <li>Синдерский Доминион</li>
+        <li>Синдерфолльский Доминион</li>
+        <li>Скориатеррасный Доминион</li>
+        <li>Скролльский Союз</li>
+        <li>Сланцевый Марш</li>
+        <li>Сланцекарьерный Мандат</li>
+        <li>Слотфэрская Веронская Республика</li>
+        <li>Смоукская Директория</li>
+        <li>Сноулокский Дозор</li>
+        <li>Солвийская Коммуна</li>
+        <li>Солеварный Аккорд</li>
+        <li>Соляной Аккорд</li>
+        <li>Союз Гриндар</li>
+        <li>Спанбриджская Лига</li>
+        <li>Спанлинкская Лига</li>
+        <li>Спаркгридовый Массив</li>
+        <li>Спаркский Массив</li>
+        <li>Спекулярная Лига</li>
+        <li>Спиндельский Союз</li>
+        <li>Спрингский Протекторат</li>
+        <li>Стеклянная Лига</li>
+        <li>Сурийский Коронат</li>
+        <li>Сутовая Директория</li>
+        <li>Таларисская Коммуния</li>
+        <li>Талассийский Конкордат</li>
+        <li>Таллийская Палата</li>
+        <li>Теймарский Союз</li>
+        <li>Теросский Компакт</li>
+        <li>Тессарский Синдикат</li>
+        <li>Тихая Палата</li>
+        <li>Топазовый Компакт</li>
+        <li>Тредхоллский Ковенант</li>
+        <li>Трейловый Караванат</li>
+        <li>Трещоточная Гильдейская Республика</li>
+        <li>Фарадеевская Палата</li>
+        <li>Федерация Кервен</li>
+        <li>Федерация Ремар</li>
+        <li>Фидсильская Веронская Республика</li>
+        <li>Филиментный Ковенант</li>
+        <li>Флинткарьерный Мандат</li>
+        <li>Флинтский Мандат</li>
+        <li>Флюйская Директория</li>
+        <li>Фолио Союз</li>
+        <li>Фростпикская Корона</li>
+        <li>Фростский Дозор</li>
+        <li>Фьорнский Доминион</li>
+        <li>Халдорский Компакт</li>
+        <li>Хаммерский Ковенант</li>
+        <li>Харадский Марш</li>
+        <li>Харборский Протекторат</li>
+        <li>Хаусвардская Альдебаранская Империя</li>
+        <li>Хейлволтский Дозор</li>
+        <li>Хейльская Корона</li>
+        <li>Хеларский Союз</li>
+        <li>Хелионская Лига</li>
+        <li>Хинджевая Гильдейская Республика</li>
+        <li>Хоарфростская Корона</li>
+        <li>Хоровой Синод</li>
+        <li>Хребтовый Марш</li>
+        <li>Хронокипская Плутонская Республика</li>
+        <li>Цветочный Конкордат</li>
+        <li>Церинская Лига</li>
+        <li>Чайтовый Синод</li>
+        <li>Шерволтская Корпорация Нхар</li>
+        <li>Шестерёночная Гильдейская Республика</li>
+        <li>Шинный Массив</li>
+        <li>Шлаковый Доминион</li>
+        <li>Шлакфорджская Лига</li>
+        <li>Шпилегассская Ассамблея</li>
+        <li>Эдди Протекторат</li>
+        <li>Эйдарская Коммуна</li>
+        <li>Экстрагроксы</li>
+        <li>Эмберский Массив</li>
+        <li>Эмберслоупский Доминион</li>
+        <li>Эфолский Райх</li>
+        <li>Эшриджский Доминион</li>
+        <li>Янтарная Хартия</li>
+      </ul>
       <p><a href="https://galaxy.baxic.ru/en">Galaxy Map TheUniverseOfStories</a></p>
-    </noscript>
+    </section>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

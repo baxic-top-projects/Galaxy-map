@@ -1,0 +1,1794 @@
+[
+  {
+    "stem": "Alkali_Accord",
+    "nameRu": "Алкалийский Аккорд",
+    "nameEn": "Alkali Accord",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Amber_Accord",
+    "nameRu": "Амберский Аккорд",
+    "nameEn": "Amber Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Amber_Charter",
+    "nameRu": "Янтарная Хартия",
+    "nameEn": "Amber Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ampere_Chamber",
+    "nameRu": "Амперная Палата",
+    "nameEn": "Ampere Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Antiphon_Synod",
+    "nameRu": "Антифонный Синод",
+    "nameEn": "Antiphon Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Anvil_Covenant",
+    "nameRu": "Анвильский Ковенант",
+    "nameEn": "Anvil Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Anviloak_League",
+    "nameRu": "Наковальнедубовая Лига",
+    "nameEn": "Anviloak League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Aquarian_Republic",
+    "nameRu": "Акварианская Республика",
+    "nameEn": "Aquarian Republic",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Arc_Array",
+    "nameRu": "Арковский Массив",
+    "nameEn": "Arc Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Arcgrid_Array",
+    "nameRu": "Аркгридовый Массив",
+    "nameEn": "Arcgrid Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Archive_Chamber",
+    "nameRu": "Архивная Палата",
+    "nameEn": "Archive Chamber",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Arden_Protectorate",
+    "nameRu": "Арденский Протекторат",
+    "nameEn": "Arden Protectorate",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ash_Directorate",
+    "nameRu": "Пепельная Директория",
+    "nameEn": "Ash Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ashridge_Dominion",
+    "nameRu": "Эшриджский Доминион",
+    "nameEn": "Ashridge Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Astrean_Consortium",
+    "nameRu": "Астрейский Консорциум",
+    "nameEn": "Astrean Consortium",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Auric_Charter",
+    "nameRu": "Аурикская Хартия",
+    "nameEn": "Auric Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Aurin_Charter",
+    "nameRu": "Ауринская Хартия",
+    "nameEn": "Aurin Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Basalt_Mandate",
+    "nameRu": "Базальтовый Мандат",
+    "nameEn": "Basalt Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Basalt_March",
+    "nameRu": "Базальтовый Марш",
+    "nameEn": "Basalt March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Basaltpit_Mandate",
+    "nameRu": "Базальтпитовый Мандат",
+    "nameEn": "Basaltpit Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Bloom_Concordat",
+    "nameRu": "Цветочный Конкордат",
+    "nameEn": "Bloom Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Bloomfield_Concordat",
+    "nameRu": "Блумфилдский Конкордат",
+    "nameEn": "Bloomfield Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Bloomstem_Concordat",
+    "nameRu": "Блумстемский Конкордат",
+    "nameEn": "Bloomstem Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Blossom_Concordat",
+    "nameRu": "Блоссомский Конкордат",
+    "nameEn": "Blossom Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Bolt_Guild_Republic",
+    "nameRu": "Болтовая Гильдейская Республика",
+    "nameEn": "Bolt Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Brassian_Charter",
+    "nameRu": "Брассийская Хартия",
+    "nameEn": "Brassian Charter",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Bridge_League",
+    "nameRu": "Бриджская Лига",
+    "nameEn": "Bridge League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Brine_Accord",
+    "nameRu": "Брайновый Аккорд",
+    "nameEn": "Brine Accord",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Brinepool_Accord",
+    "nameRu": "Брайнпуловый Аккорд",
+    "nameEn": "Brinepool Accord",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Brumal_Crown",
+    "nameRu": "Брумальная Корона",
+    "nameEn": "Brumal Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Busbar_Array",
+    "nameRu": "Шинный Массив",
+    "nameEn": "Busbar Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cablearc_League",
+    "nameRu": "Кейбларкская Лига",
+    "nameEn": "Cablearc League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Caldris_Compact",
+    "nameRu": "Калдрисский Компакт",
+    "nameEn": "Caldris Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cantor_Synod",
+    "nameRu": "Канторский Синод",
+    "nameEn": "Cantor Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Cascade_Protectorate",
+    "nameRu": "Каскадный Протекторат",
+    "nameEn": "Cascade Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Celestar_Covenant",
+    "nameRu": "Селестарский Ковенант",
+    "nameEn": "Celestar Covenant",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ceryn_League",
+    "nameRu": "Церинская Лига",
+    "nameEn": "Ceryn League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Chant_Synod",
+    "nameRu": "Чайтовый Синод",
+    "nameEn": "Chant Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Choir_Synod",
+    "nameRu": "Хоровой Синод",
+    "nameEn": "Choir Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Chronokeep_Plutonian_Republic",
+    "nameRu": "Хронокипская Плутонская Республика",
+    "nameEn": "Chronokeep Plutonian Republic",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cinder_Dominion",
+    "nameRu": "Синдерский Доминион",
+    "nameEn": "Cinder Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Cinderfall_Dominion",
+    "nameRu": "Синдерфолльский Доминион",
+    "nameEn": "Cinderfall Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Cinderforge_League",
+    "nameRu": "Зольнокузнечная Лига",
+    "nameEn": "Cinderforge League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cinderhill_Dominion",
+    "nameRu": "Зольнохолмский Доминион",
+    "nameEn": "Cinderhill Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Cobble_Mandate",
+    "nameRu": "Кобблский Мандат",
+    "nameEn": "Cobble Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Codex_Union",
+    "nameRu": "Кодексный Союз",
+    "nameEn": "Codex Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cog_Guild_Republic",
+    "nameRu": "Шестерёночная Гильдейская Республика",
+    "nameEn": "Cog Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Coil_Protectorate",
+    "nameRu": "Катушечный Протекторат",
+    "nameEn": "Coil Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Copperwire_Array",
+    "nameRu": "Меднопроводный Массив",
+    "nameEn": "Copperwire Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Coral_Charter",
+    "nameRu": "Коралловая Хартия",
+    "nameEn": "Coral Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Corvel_Republic",
+    "nameRu": "Корвельская Республика",
+    "nameEn": "Corvel Republic",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Coulomb_Chamber",
+    "nameRu": "Кулоновая Палата",
+    "nameEn": "Coulomb Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Courtmark_Aldebaran_Empire",
+    "nameRu": "Кортмаркская Альдебаранская Империя",
+    "nameEn": "Courtmark Aldebaran Empire",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Crag_March",
+    "nameRu": "Крэгский Марш",
+    "nameEn": "Crag March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Cryoforge_Plutonian_Republic",
+    "nameRu": "Криофорджская Плутонская Республика",
+    "nameEn": "Cryoforge Plutonian Republic",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Crystal_League",
+    "nameRu": "Кристальная Лига",
+    "nameEn": "Crystal League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Cyberlins",
+    "nameRu": "Киберлины",
+    "nameEn": "Cyberlins",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dalian_Federation",
+    "nameRu": "Далийская Федерация",
+    "nameEn": "Dalian Federation",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Damar_Covenant",
+    "nameRu": "Дамарский Ковенант",
+    "nameEn": "Damar Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Daybook_Chamber",
+    "nameRu": "Дейбукская Палата",
+    "nameEn": "Daybook Chamber",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Dewfall_Protectorate",
+    "nameRu": "Дьюфолльский Протекторат",
+    "nameEn": "Dewfall Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dravorn_Dominion",
+    "nameRu": "Драворнский Доминион",
+    "nameEn": "Dravorn Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Drift_Caravanate",
+    "nameRu": "Дрифтовый Караванат",
+    "nameEn": "Drift Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dune_Caravanate",
+    "nameRu": "Дюнный Караванат",
+    "nameEn": "Dune Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dunehaul_Caravanate",
+    "nameRu": "Дюнхоловый Караванат",
+    "nameEn": "Dunehaul Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dunespan_Caravanate",
+    "nameRu": "Дюнспанский Караванат",
+    "nameEn": "Dunespan Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Dustcaravan_Martian_Republica",
+    "nameRu": "Дасткараванская Марсианская Республица",
+    "nameEn": "Dustcaravan Martian Republica",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Eddy_Protectorate",
+    "nameRu": "Эдди Протекторат",
+    "nameEn": "Eddy Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Efol_Raih",
+    "nameRu": "Эфолский Райх",
+    "nameEn": "Efol Raih",
+    "kind": "suzerain",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Eidar_Commune",
+    "nameRu": "Эйдарская Коммуна",
+    "nameEn": "Eidar Commune",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ember_Array",
+    "nameRu": "Эмберский Массив",
+    "nameEn": "Ember Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Emberslope_Dominion",
+    "nameRu": "Эмберслоупский Доминион",
+    "nameEn": "Emberslope Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Extragroks",
+    "nameRu": "Экстрагроксы",
+    "nameEn": "Extragroks",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Facet_Compact",
+    "nameRu": "Гранёный Компакт",
+    "nameEn": "Facet Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Faraday_Chamber",
+    "nameRu": "Фарадеевская Палата",
+    "nameEn": "Faraday Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Feedseal_Veronian_Republic",
+    "nameRu": "Фидсильская Веронская Республика",
+    "nameEn": "Feedseal Veronian Republic",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Filament_Covenant",
+    "nameRu": "Филиментный Ковенант",
+    "nameEn": "Filament Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Fjorn_Dominion",
+    "nameRu": "Фьорнский Доминион",
+    "nameEn": "Fjorn Dominion",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Flint_Mandate",
+    "nameRu": "Флинтский Мандат",
+    "nameEn": "Flint Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Flintquarry_Mandate",
+    "nameRu": "Флинткарьерный Мандат",
+    "nameEn": "Flintquarry Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Flue_Directorate",
+    "nameRu": "Флюйская Директория",
+    "nameEn": "Flue Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Folio_Union",
+    "nameRu": "Фолио Союз",
+    "nameEn": "Folio Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Frost_Ward",
+    "nameRu": "Фростский Дозор",
+    "nameEn": "Frost Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Frostpeak_Crown",
+    "nameRu": "Фростпикская Корона",
+    "nameEn": "Frostpeak Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Gear_Guild_Republic",
+    "nameRu": "Гировая Гильдейская Республика",
+    "nameEn": "Gear Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Gem_Compact",
+    "nameRu": "Гемский Компакт",
+    "nameEn": "Gem Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Glacelock_Ward",
+    "nameRu": "Глейслокский Дозор",
+    "nameEn": "Glacelock Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Glacier_Ward",
+    "nameRu": "Глейшерский Дозор",
+    "nameEn": "Glacier Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Glass_League",
+    "nameRu": "Стеклянная Лига",
+    "nameEn": "Glass League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Glasswell_League",
+    "nameRu": "Глассвеллская Лига",
+    "nameEn": "Glasswell League",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Glyph_Mandate",
+    "nameRu": "Глифский Мандат",
+    "nameEn": "Glyph Mandate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Glyphvault_Mandate",
+    "nameRu": "Глифволтский Мандат",
+    "nameEn": "Glyphvault Mandate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Grainthrone_Zemlyania",
+    "nameRu": "Грейнтронская Земляния",
+    "nameEn": "Grainthrone Zemlyania",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Granite_March",
+    "nameRu": "Гранитный Марш",
+    "nameEn": "Granite March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Grindar_Union",
+    "nameRu": "Союз Гриндар",
+    "nameEn": "Grindar Union",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Grit_March",
+    "nameRu": "Гритский Марш",
+    "nameEn": "Grit March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Grove_Accord",
+    "nameRu": "Рощевой Аккорд",
+    "nameEn": "Grove Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Grove_Communion",
+    "nameRu": "Гроувская Коммуния",
+    "nameEn": "Grove Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Hail_Crown",
+    "nameRu": "Хейльская Корона",
+    "nameEn": "Hail Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Hailvault_Ward",
+    "nameRu": "Хейлволтский Дозор",
+    "nameEn": "Hailvault Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Haldor_Compact",
+    "nameRu": "Халдорский Компакт",
+    "nameEn": "Haldor Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Hammer_Covenant",
+    "nameRu": "Хаммерский Ковенант",
+    "nameEn": "Hammer Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Harbor_Protectorate",
+    "nameRu": "Харборский Протекторат",
+    "nameEn": "Harbor Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Helion_League",
+    "nameRu": "Хелионская Лига",
+    "nameEn": "Helion League",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Hex_Mandate",
+    "nameRu": "Гекс Мандат",
+    "nameEn": "Hex Mandate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Hinge_Guild_Republic",
+    "nameRu": "Хинджевая Гильдейская Республика",
+    "nameEn": "Hinge Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Hoarfrost_Crown",
+    "nameRu": "Хоарфростская Корона",
+    "nameEn": "Hoarfrost Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Houseward_Aldebaran_Empire",
+    "nameRu": "Хаусвардская Альдебаранская Империя",
+    "nameEn": "Houseward Aldebaran Empire",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Icehelm_Crown",
+    "nameRu": "Айсхельмская Корона",
+    "nameEn": "Icehelm Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Illorian_Coronate",
+    "nameRu": "Иллорийский Коронат",
+    "nameEn": "Illorian Coronate",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ilyr_Assembly",
+    "nameRu": "Илирская Ассамблея",
+    "nameEn": "Ilyr Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Inkpress_Compact",
+    "nameRu": "Инкпрессный Компакт",
+    "nameEn": "Inkpress Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ironbark_League",
+    "nameRu": "Айронбаркская Лига",
+    "nameEn": "Ironbark League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ivory_Charter",
+    "nameRu": "Айвори Хартия",
+    "nameEn": "Ivory Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Jade_Compact",
+    "nameRu": "Нефритовый Компакт",
+    "nameEn": "Jade Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Jetty_Protectorate",
+    "nameRu": "Джеттийский Протекторат",
+    "nameEn": "Jetty Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Jewel_Compact",
+    "nameRu": "Джуэльный Компакт",
+    "nameEn": "Jewel Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Kair_Republic",
+    "nameRu": "Кайрская Республика",
+    "nameEn": "Kair Republic",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Kassar_League",
+    "nameRu": "Кассарская Лига",
+    "nameEn": "Kassar League",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Kelpweave_Communion",
+    "nameRu": "Келпвивная Коммуния",
+    "nameEn": "Kelpweave Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Kerven_Federation",
+    "nameRu": "Федерация Кервен",
+    "nameEn": "Kerven Federation",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Kharad_March",
+    "nameRu": "Харадский Марш",
+    "nameEn": "Kharad March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Khelar_Union",
+    "nameRu": "Хеларский Союз",
+    "nameEn": "Khelar Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Koty",
+    "nameRu": "Коты",
+    "nameEn": "Koty",
+    "kind": "threat",
+    "bloc": "threat"
+  },
+  {
+    "stem": "Landbook_Zemlyania",
+    "nameRu": "Лэндбукская Земляния",
+    "nameEn": "Landbook Zemlyania",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Latch_Guild_Republic",
+    "nameRu": "Затворная Гильдейская Республика",
+    "nameEn": "Latch Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ledger_Chamber",
+    "nameRu": "Леджерская Палата",
+    "nameEn": "Ledger Chamber",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Lens_Assembly",
+    "nameRu": "Ленсская Ассамблея",
+    "nameEn": "Lens Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Lensforge_Assembly",
+    "nameRu": "Ленсфорджская Ассамблея",
+    "nameEn": "Lensforge Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Leyfield_Accord",
+    "nameRu": "Лейфилдовый Аккорд",
+    "nameEn": "Leyfield Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Lichen_Communion",
+    "nameRu": "Лишайниковая Коммуния",
+    "nameEn": "Lichen Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Lin_Republic",
+    "nameRu": "Линская Республика",
+    "nameEn": "Lin Republic",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Liorian_Republic",
+    "nameRu": "Лиорийская Республика",
+    "nameEn": "Liorian Republic",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Loamhaul_Caravanate",
+    "nameRu": "Лоумхоловый Караванат",
+    "nameEn": "Loamhaul Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Lumenar_Chamber",
+    "nameRu": "Люменарская Палата",
+    "nameEn": "Lumenar Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Marblepit_Mandate",
+    "nameRu": "Мраморный Мандат",
+    "nameEn": "Marblepit Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Matins_Synod",
+    "nameRu": "Заутренний Синод",
+    "nameEn": "Matins Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Meadow_Accord",
+    "nameRu": "Медоуский Аккорд",
+    "nameEn": "Meadow Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Meridian_Chamber",
+    "nameRu": "Меридианская Палата",
+    "nameEn": "Meridian Chamber",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Miradin_Empire",
+    "nameRu": "Мирадинская империя",
+    "nameEn": "Miradin Empire",
+    "kind": "suzerain",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Mirror_League",
+    "nameRu": "Зеркальная Лига",
+    "nameEn": "Mirror League",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Mirrorwell_League",
+    "nameRu": "Миррорвеллская Лига",
+    "nameEn": "Mirrorwell League",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Mistfall_Protectorate",
+    "nameRu": "Мистфолльский Протекторат",
+    "nameEn": "Mistfall Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Mole_Protectorate",
+    "nameRu": "Мольный Протекторат",
+    "nameEn": "Mole Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Morat_Syndicate",
+    "nameRu": "Моратский Синдикат",
+    "nameEn": "Morat Syndicate",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Moss_Communion",
+    "nameRu": "Моховая Коммуния",
+    "nameEn": "Moss Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Myrtle_Communion",
+    "nameRu": "Миртовая Коммуния",
+    "nameEn": "Myrtle Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Nacre_Charter",
+    "nameRu": "Перламутровая Хартия",
+    "nameEn": "Nacre Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Needle_Union",
+    "nameRu": "Игольный Союз",
+    "nameEn": "Needle Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Needlehall_Covenant",
+    "nameRu": "Нидлхоллский Ковенант",
+    "nameEn": "Needlehall Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Nerite_Concordat",
+    "nameRu": "Неритский Конкордат",
+    "nameEn": "Nerite Concordat",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Nivor_Protectorate",
+    "nameRu": "Ниворский Протекторат",
+    "nameEn": "Nivor Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Noctis_Assembly",
+    "nameRu": "Ноктисская Ассамблея",
+    "nameEn": "Noctis Assembly",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Oakiron_League",
+    "nameRu": "Оакайронская Лига",
+    "nameEn": "Oakiron League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Obsidian_Compact",
+    "nameRu": "Обсидиановый Компакт",
+    "nameEn": "Obsidian Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ohm_Chamber",
+    "nameRu": "Омовая Палата",
+    "nameEn": "Ohm Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Onyx_Compact",
+    "nameRu": "Ониксовый Компакт",
+    "nameEn": "Onyx Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Opal_Charter",
+    "nameRu": "Опаловая Хартия",
+    "nameEn": "Opal Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Orchard_Accord",
+    "nameRu": "Орчардский Аккорд",
+    "nameEn": "Orchard Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Oris_Directorate",
+    "nameRu": "Орисская Директория",
+    "nameEn": "Oris Directorate",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ortel_Republic",
+    "nameRu": "Ортельская Республика",
+    "nameEn": "Ortel Republic",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ortheon_Guild_Republic",
+    "nameRu": "Ортеонская Гильдейская Республика",
+    "nameEn": "Ortheon Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ossirian_Mandate",
+    "nameRu": "Оссирийский Мандат",
+    "nameEn": "Ossirian Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Packclear_Nhar_Corporation",
+    "nameRu": "Пакклирская Корпорация Нхар",
+    "nameEn": "Packclear Nhar Corporation",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Palimpsest_Union",
+    "nameRu": "Палимпсестный Союз",
+    "nameEn": "Palimpsest Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Parch_Compact",
+    "nameRu": "Парчский Компакт",
+    "nameEn": "Parch Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Parchment_Compact",
+    "nameRu": "Пергаментный Компакт",
+    "nameEn": "Parchment Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Pasture_Accord",
+    "nameRu": "Пастбищный Аккорд",
+    "nameEn": "Pasture Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Pearl_Charter",
+    "nameRu": "Жемчужная Хартия",
+    "nameEn": "Pearl Charter",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Pebble_March",
+    "nameRu": "Пебблский Марш",
+    "nameEn": "Pebble March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Petal_Concordat",
+    "nameRu": "Петалский Конкордат",
+    "nameEn": "Petal Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Petalfold_Concordat",
+    "nameRu": "Петалфолдский Конкордат",
+    "nameEn": "Petalfold Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Petalstem_Concordat",
+    "nameRu": "Петалстемский Конкордат",
+    "nameEn": "Petalstem Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Pierhead_Protectorate",
+    "nameRu": "Пирхедский Протекторат",
+    "nameEn": "Pierhead Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Pin_Covenant",
+    "nameRu": "Пинский Ковенант",
+    "nameEn": "Pin Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Pinpoint_Covenant",
+    "nameRu": "Пинпойнтский Ковенант",
+    "nameEn": "Pinpoint Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Prism_Assembly",
+    "nameRu": "Призменная Ассамблея",
+    "nameEn": "Prism Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Prismforge_Assembly",
+    "nameRu": "Призмфорджская Ассамблея",
+    "nameEn": "Prismforge Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Prismglass_Assembly",
+    "nameRu": "Призмгласская Ассамблея",
+    "nameEn": "Prismglass Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Psalm_Synod",
+    "nameRu": "Псалмовый Синод",
+    "nameEn": "Psalm Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Pyralis_Directorate",
+    "nameRu": "Пиралисская Директория",
+    "nameEn": "Pyralis Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Quarto_Union",
+    "nameRu": "Кварто Союз",
+    "nameEn": "Quarto Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Quartz_Assembly",
+    "nameRu": "Кварцевая Ассамблея",
+    "nameEn": "Quartz Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Quaystep_Protectorate",
+    "nameRu": "Кейстепский Протекторат",
+    "nameEn": "Quaystep Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Quiet_Chamber",
+    "nameRu": "Тихая Палата",
+    "nameEn": "Quiet Chamber",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Quill_Compact",
+    "nameRu": "Квилльский Компакт",
+    "nameEn": "Quill Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Rapids_Protectorate",
+    "nameRu": "Рапидный Протекторат",
+    "nameEn": "Rapids Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ratchet_Guild_Republic",
+    "nameRu": "Трещоточная Гильдейская Республика",
+    "nameEn": "Ratchet Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Redjournal_Martian_Republica",
+    "nameRu": "Редджорнальская Марсианская Республица",
+    "nameEn": "Redjournal Martian Republica",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Reedweave_Communion",
+    "nameRu": "Ридвивная Коммуния",
+    "nameEn": "Reedweave Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Reflect_League",
+    "nameRu": "Рефлектская Лига",
+    "nameEn": "Reflect League",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Relays_Chamber",
+    "nameRu": "Релейная Палата",
+    "nameEn": "Relays Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Remar_Federation",
+    "nameRu": "Федерация Ремар",
+    "nameEn": "Remar Federation",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Ridge_March",
+    "nameRu": "Хребтовый Марш",
+    "nameEn": "Ridge March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Rime_Crown",
+    "nameRu": "Инеевая Корона",
+    "nameEn": "Rime Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Rimefall_Ward",
+    "nameRu": "Римфолльский Дозор",
+    "nameEn": "Rimefall Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Rimehelm_Crown",
+    "nameRu": "Раймхельмская Корона",
+    "nameEn": "Rimehelm Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Rimepeak_Crown",
+    "nameRu": "Раймпикская Корона",
+    "nameEn": "Rimepeak Crown",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Rimevault_Ward",
+    "nameRu": "Раймволтский Дозор",
+    "nameEn": "Rimevault Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Rivet_Guild_Republic",
+    "nameRu": "Риветовая Гильдейская Республика",
+    "nameEn": "Rivet Guild Republic",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Ronar_Protectorate",
+    "nameRu": "Ронарский Протекторат",
+    "nameEn": "Ronar Protectorate",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Runevault_Mandate",
+    "nameRu": "Рунволтский Мандат",
+    "nameEn": "Runevault Mandate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Salt_Accord",
+    "nameRu": "Соляной Аккорд",
+    "nameEn": "Salt Accord",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Saltern_Accord",
+    "nameRu": "Солеварный Аккорд",
+    "nameEn": "Saltern Accord",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Scoriater_Dominion",
+    "nameRu": "Скориатеррасный Доминион",
+    "nameEn": "Scoriater Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Scroll_Union",
+    "nameRu": "Скролльский Союз",
+    "nameEn": "Scroll Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Selqari_Synod",
+    "nameRu": "Селкарийский Синод",
+    "nameEn": "Selqari Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Serrin_Cordon",
+    "nameRu": "Серринский Кордон",
+    "nameEn": "Serrin Cordon",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Shale_March",
+    "nameRu": "Сланцевый Марш",
+    "nameEn": "Shale March",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Shalequarry_Mandate",
+    "nameRu": "Сланцекарьерный Мандат",
+    "nameEn": "Shalequarry Mandate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Sharevault_Nhar_Corporation",
+    "nameRu": "Шерволтская Корпорация Нхар",
+    "nameEn": "Sharevault Nhar Corporation",
+    "kind": "split_half",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Sigil_Mandate",
+    "nameRu": "Сигильский Мандат",
+    "nameEn": "Sigil Mandate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Silt_Caravanate",
+    "nameRu": "Силтовый Караванат",
+    "nameEn": "Silt Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Slag_Dominion",
+    "nameRu": "Шлаковый Доминион",
+    "nameEn": "Slag Dominion",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Slagforge_League",
+    "nameRu": "Шлакфорджская Лига",
+    "nameEn": "Slagforge League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Slotfair_Veronian_Republic",
+    "nameRu": "Слотфэрская Веронская Республика",
+    "nameEn": "Slotfair Veronian Republic",
+    "kind": "split_half",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Smoke_Directorate",
+    "nameRu": "Смоукская Директория",
+    "nameEn": "Smoke Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Snowlock_Ward",
+    "nameRu": "Сноулокский Дозор",
+    "nameEn": "Snowlock Ward",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Solvian_Commune",
+    "nameRu": "Солвийская Коммуна",
+    "nameEn": "Solvian Commune",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Soot_Directorate",
+    "nameRu": "Сутовая Директория",
+    "nameEn": "Soot Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Span_League",
+    "nameRu": "Пролётная Лига",
+    "nameEn": "Span League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Spanbridge_League",
+    "nameRu": "Спанбриджская Лига",
+    "nameEn": "Spanbridge League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Spanlink_League",
+    "nameRu": "Спанлинкская Лига",
+    "nameEn": "Spanlink League",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Spark_Array",
+    "nameRu": "Спаркский Массив",
+    "nameEn": "Spark Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Sparkgrid_Array",
+    "nameRu": "Спаркгридовый Массив",
+    "nameEn": "Sparkgrid Array",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Specular_League",
+    "nameRu": "Спекулярная Лига",
+    "nameEn": "Specular League",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Spindle_Union",
+    "nameRu": "Спиндельский Союз",
+    "nameEn": "Spindle Union",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Spireglass_Assembly",
+    "nameRu": "Шпилегассская Ассамблея",
+    "nameEn": "Spireglass Assembly",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Spring_Protectorate",
+    "nameRu": "Спрингский Протекторат",
+    "nameEn": "Spring Protectorate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Stack_Directorate",
+    "nameRu": "Дымоходная Директория",
+    "nameEn": "Stack Directorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Surian_Coronate",
+    "nameRu": "Сурийский Коронат",
+    "nameEn": "Surian Coronate",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Switch_Chamber",
+    "nameRu": "Коммутаторная Палата",
+    "nameEn": "Switch Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Talaris_Communion",
+    "nameRu": "Таларисская Коммуния",
+    "nameEn": "Talaris Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Tally_Chamber",
+    "nameRu": "Таллийская Палата",
+    "nameEn": "Tally Chamber",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Teimar_Union",
+    "nameRu": "Теймарский Союз",
+    "nameEn": "Teimar Union",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Tessar_Syndicate",
+    "nameRu": "Тессарский Синдикат",
+    "nameEn": "Tessar Syndicate",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Thalassian_Concordat",
+    "nameRu": "Талассийский Конкордат",
+    "nameEn": "Thalassian Concordat",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Theros_Compact",
+    "nameRu": "Теросский Компакт",
+    "nameEn": "Theros Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Threadhall_Covenant",
+    "nameRu": "Тредхоллский Ковенант",
+    "nameEn": "Threadhall Covenant",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Tide_Protectorate",
+    "nameRu": "Приливный Протекторат",
+    "nameEn": "Tide Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Topaz_Compact",
+    "nameRu": "Топазовый Компакт",
+    "nameEn": "Topaz Compact",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Trail_Caravanate",
+    "nameRu": "Трейловый Караванат",
+    "nameEn": "Trail Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Typeset_Compact",
+    "nameRu": "Наборный Компакт",
+    "nameEn": "Typeset Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Varis_Republic",
+    "nameRu": "Варисская Республика",
+    "nameEn": "Varis Republic",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Velan_Commonwealth",
+    "nameRu": "Веланское Содружество",
+    "nameEn": "Velan Commonwealth",
+    "kind": "regular",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Vellum_Compact",
+    "nameRu": "Веллумский Компакт",
+    "nameEn": "Vellum Compact",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Vespar_Chamber",
+    "nameRu": "Веспарская Палата",
+    "nameEn": "Vespar Chamber",
+    "kind": "regular",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Vespers_Synod",
+    "nameRu": "Весперовый Синод",
+    "nameEn": "Vespers Synod",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Veyran_Accord",
+    "nameRu": "Вейранский Аккорд",
+    "nameEn": "Veyran Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Vhalian_Caravanate",
+    "nameRu": "Вхалийский Караванат",
+    "nameEn": "Vhalian Caravanate",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Volt_Chamber",
+    "nameRu": "Вольтовая Палата",
+    "nameEn": "Volt Chamber",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Wharf_Protectorate",
+    "nameRu": "Варфский Протекторат",
+    "nameEn": "Wharf Protectorate",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Willow_Communion",
+    "nameRu": "Виллоуская Коммуния",
+    "nameEn": "Willow Communion",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Wren_Accord",
+    "nameRu": "Вренский Аккорд",
+    "nameEn": "Wren Accord",
+    "kind": "vassal",
+    "bloc": "miradin"
+  },
+  {
+    "stem": "Yssarian_Concordat",
+    "nameRu": "Иссарийский Конкордат",
+    "nameEn": "Yssarian Concordat",
+    "kind": "vassal",
+    "bloc": "raih"
+  },
+  {
+    "stem": "Zergs",
+    "nameRu": "Зерги",
+    "nameEn": "Zergs",
+    "kind": "threat",
+    "bloc": "threat"
+  }
+]

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test": "node scripts/test.mjs",
-    "build": "vite build",
+    "build": "node scripts/inject-seo.mjs && vite build",
     "preview": "vite preview",
     "export:galaxy": "python ../tools/export_galaxy.py",
     "sync:assets": "node scripts/sync-assets.mjs"
